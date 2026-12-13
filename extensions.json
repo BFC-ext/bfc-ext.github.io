@@ -6,7 +6,7 @@
    "reference": "Odoo-16",
    "dossier": "odoo-16",
    "nom": "Outils DB",
-   "politique": null
+   "politique": "https://bfc-ext.github.io/odoo-16/confidentialite/"
   },
   {
    "reference": "Odoo-28",
