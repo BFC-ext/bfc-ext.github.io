@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<!--
+  Accueil du site des extensions du cabinet : https://bfc-ext.github.io/
+  Dépôt GitHub « bfc-ext.github.io » du compte bfc-ext. Liste les extensions de
+  extensions.json ; pour chacune, lit <dossier>/nouveautes.json et montre sa
+  dernière version. Ajouter une extension : une entrée dans extensions.json et
+  son dossier. Autonome : ni script ni police chargés d'ailleurs.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extensions Auren</title>
+<link rel="icon" href="icone.png">
+<style>
+  :root {
+    --paper: #fbfbfa; --panel: #ffffff; --ink: #1d1e1c; --ink-soft: #6b6f72;
+    --line: #e4e6e7; --line-strong: #ccd1d4; --accent: #1780b4; --accent-bright: #157caf;
+    --on-accent: #ffffff; --ok: #147a5c; --warn: #a8721a; --err: #b23a4e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #15181a; --panel: #1c2023; --ink: #eceeed; --ink-soft: #99a1a6;
+      --line: #2a3033; --line-strong: #3b4348; --accent: #4fb8ea; --accent-bright: #6cc7f2;
+      --on-accent: #10151a; --ok: #46bd97; --warn: #d9a648; --err: #e8708a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.55 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .page { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  header img { height: 34px; width: auto; display: block; }
+  .titre { flex: 1 1 260px; }
+  h1 { margin: 0; font-size: 22px; line-height: 1.25; }
+  .intro { margin: 2px 0 0; color: var(--ink-soft); font-size: 13px; }
+  label.langue { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+  select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 8px; }
+  ul.liste { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
+  a.carte { display: block; text-decoration: none; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+  a.carte:hover { border-color: var(--accent); }
+  .carte.attente { display: block; background: var(--panel); border: 1px dashed var(--line-strong); border-radius: 8px; padding: 14px 18px; color: var(--ink-soft); }
+  a:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .nom { font-weight: 600; font-size: 16px; }
+  .ref { color: var(--ink-soft); font-size: 13px; margin-left: 6px; }
+  .derniere { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-soft); }
+  .chiffres { font-variant-numeric: tabular-nums; }
+  .retour { display: inline-block; margin-top: 28px; color: var(--accent); }
+  footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <picture>
+      <source srcset="auren-logo-sombre.png" media="(prefers-color-scheme: dark)">
+      <img src="auren-logo.png" alt="Auren" width="122" height="34">
+    </picture>
+    <div class="titre">
+      <h1 id="titre"></h1>
+      <p class="intro" id="intro"></p>
+    </div>
+    <label class="langue"><span id="libLangue"></span>
+      <select id="langue">
+        <option value="fr">Français</option>
+        <option value="nl">Nederlands</option>
+        <option value="de">Deutsch</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </header>
+  <ul class="liste" id="liste"></ul>
+  <a class="retour" id="retour" href="#" target="_blank" rel="noopener"></a>
+  <footer id="pied"></footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var T = {
+    fr: { titre: "Extensions de navigateur du cabinet", intro: "Choisissez une extension : ses nouveautés, version par version, et son mode d'emploi.",
+          langue: "Langue", derniere: "Dernière version : {v}", retour: "Signaler une erreur ou proposer une idée", preparation: "Page en préparation", pied: "Auren — extensions Odoo et AdminPulse" },
+    nl: { titre: "Browserextensies van het kantoor", intro: "Kies een extensie: haar nieuwigheden, versie per versie, en haar handleiding.",
+          langue: "Taal", derniere: "Laatste versie: {v}", retour: "Een fout melden of een idee voorstellen", preparation: "Pagina in voorbereiding", pied: "Auren — extensies voor Odoo en AdminPulse" },
+    en: { titre: "The firm's browser extensions", intro: "Choose an extension: what's new, version by version, and its user guide.",
+          langue: "Language", derniere: "Latest version: {v}", retour: "Report a problem or suggest an idea", preparation: "Page in preparation", pied: "Auren — extensions for Odoo and AdminPulse" },
+    de: { titre: "Browsererweiterungen der Kanzlei", intro: "Wählen Sie eine Erweiterung: ihre Neuerungen, Version für Version, und ihre Bedienungsanleitung.",
+          langue: "Sprache", derniere: "Neueste Version: {v}", retour: "Fehler melden oder Idee vorschlagen", preparation: "Seite in Vorbereitung", pied: "Auren — Erweiterungen für Odoo und AdminPulse" }
+  };
+  var LOCALES = { fr: "fr-BE", nl: "nl-BE", de: "de-BE", en: "en-GB" };
+  var params = new URLSearchParams(location.search);
+  var nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
+  var langue = T[params.get("lang")] ? params.get("lang") : (T[nav] ? nav : "fr");
+  var donnees = { extensions: [] }, dernieres = {};
+  var $ = function (id) { return document.getElementById(id); };
+  var t = function (k, v) { return (T[langue][k] || T.fr[k]).replace(/\{(\w)\}/g, function (_, x) { return v && x in v ? v[x] : ""; }); };
+
+  function date(iso) {
+    if (!iso) return "";
+    var p = iso.split("-");
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(LOCALES[langue], { day: "numeric", month: "long", year: "numeric" });
+  }
+
+  function rendre() {
+    document.documentElement.lang = langue;
+    $("langue").value = langue;
+    $("titre").textContent = t("titre");
+    $("intro").textContent = t("intro");
+    $("libLangue").textContent = t("langue");
+    $("retour").textContent = t("retour");
+    $("retour").href = donnees.formulaire || "#";
+    $("pied").textContent = t("pied");
+    var ul = $("liste");
+    ul.innerHTML = "";
+    donnees.extensions.forEach(function (e) {
+      var li = document.createElement("li");
+      // Tant que le dossier de l'extension n'est pas en ligne, la carte n'est pas un lien.
+      var d = dernieres[e.dossier];
+      var a = document.createElement(d ? "a" : "div");
+      a.className = "carte" + (d ? "" : " attente");
+      if (d) a.href = e.dossier + "/?lang=" + langue;
+      var n = document.createElement("span"); n.className = "nom"; n.textContent = e.nom; a.appendChild(n);
+      var r = document.createElement("span"); r.className = "ref"; r.textContent = e.reference; a.appendChild(r);
+      var s = document.createElement("span"); s.className = "derniere chiffres";
+      s.textContent = d ? t("derniere", { v: d.version }) + (d.date ? " · " + date(d.date) : "") : t("preparation");
+      a.appendChild(s);
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+  }
+
+  $("langue").addEventListener("change", function (e) {
+    langue = e.target.value;
+    params.set("lang", langue);
+    history.replaceState(null, "", "?" + params.toString());
+    rendre();
+  });
+
+  fetch("extensions.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    donnees = d;
+    rendre();
+    // La dernière version de chaque extension, lue dans son dossier : la liste se tient à jour seule.
+    d.extensions.forEach(function (e) {
+      fetch(e.dossier + "/nouveautes.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (n) {
+        if (n.versions && n.versions[0]) { dernieres[e.dossier] = n.versions[0]; rendre(); }
+      }).catch(function () {});
+    });
+  });
+  rendre();
+})();
+</script>
+</body>
+</html>

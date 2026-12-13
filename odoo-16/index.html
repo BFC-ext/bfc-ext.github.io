@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!--
+  Page des nouveautés d'une extension — modèle commun (NOUVEAUTES-et-RETOURS-extensions.md, 1.3).
+  Copiée telle quelle dans le dossier de chaque extension du site bfc-ext.github.io
+  (odoo-16/, odoo-28/, ap-10/…), à côté de son nouveautes.json. Les PDF du mode d'emploi
+  sont joints à une « release » GitHub (modeEmploi.adresse), ou à défaut dans mode-emploi/.
+  Autonome : ni script ni police chargés d'ailleurs. Tout ce qui change d'une
+  extension à l'autre est dans nouveautes.json ; l'adresse du formulaire et celle de
+  la politique de chaque extension, dans ../extensions.json.
+  Paramètres : ?lang=fr|nl|en|de (sinon la langue du navigateur, sinon le français),
+               ?v=<version installée> (ancre et mention « Votre version »).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouveautés</title>
+<link rel="icon" href="../icone.png">
+<style>
+  :root {
+    --paper: #fbfbfa; --panel: #ffffff; --ink: #1d1e1c; --ink-soft: #6b6f72;
+    --line: #e4e6e7; --line-strong: #ccd1d4; --accent: #1780b4; --accent-bright: #157caf;
+    --on-accent: #ffffff; --ok: #147a5c; --warn: #a8721a; --err: #b23a4e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #15181a; --panel: #1c2023; --ink: #eceeed; --ink-soft: #99a1a6;
+      --line: #2a3033; --line-strong: #3b4348; --accent: #4fb8ea; --accent-bright: #6cc7f2;
+      --on-accent: #10151a; --ok: #46bd97; --warn: #d9a648; --err: #e8708a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.55 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+  .page { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  header img { height: 34px; width: auto; display: block; }
+  .titre { flex: 1 1 260px; }
+  h1 { margin: 0; font-size: 22px; line-height: 1.25; }
+  .ref { margin: 2px 0 0; color: var(--ink-soft); font-size: 13px; }
+  label.langue { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+  select {
+    font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong);
+    border-radius: 6px; padding: 4px 8px;
+  }
+  .actions { display: grid; gap: 10px; margin: 24px 0 8px; }
+  a.bouton {
+    display: block; text-decoration: none; border-radius: 8px; padding: 14px 18px; font-weight: 600;
+    border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink);
+  }
+  a.bouton.primary { background: var(--accent-bright); color: var(--on-accent); border-color: var(--accent-bright); font-size: 17px; }
+  a.bouton.primary:hover { background: var(--accent); border-color: var(--accent); }
+  a.bouton:not(.primary):hover { border-color: var(--accent); }
+  a.bouton small { display: block; font-weight: 400; font-size: 13px; margin-top: 2px; }
+  a:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  h2 { font-size: 17px; margin: 32px 0 8px; }
+  .version { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 10px 0; scroll-margin-top: 16px; }
+  .version.votre { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .version h3 { margin: 0; font-size: 15px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .chiffres { font-variant-numeric: tabular-nums; }
+  .date { color: var(--ink-soft); font-weight: 400; font-size: 13px; }
+  .marque { font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 6px; border: 1px solid var(--line-strong); color: var(--ink-soft); }
+  .marque.votre { border-color: var(--accent); color: var(--accent); }
+  .version ul { margin: 6px 0 0; padding-left: 20px; }
+  .version li { margin: 2px 0; }
+  footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--accent); }
+  .erreur { color: var(--err); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <picture>
+      <source srcset="../auren-logo-sombre.png" media="(prefers-color-scheme: dark)">
+      <img src="../auren-logo.png" alt="Auren" width="122" height="34">
+    </picture>
+    <div class="titre">
+      <h1 id="nom">…</h1>
+      <p class="ref" id="ref"></p>
+    </div>
+    <label class="langue"><span id="libLangue"></span>
+      <select id="langue">
+        <option value="fr">Français</option>
+        <option value="nl">Nederlands</option>
+        <option value="de">Deutsch</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </header>
+
+  <div class="actions">
+    <a id="modeEmploi" class="bouton primary" href="#" download><span id="libModeEmploi"></span><small id="detailModeEmploi"></small></a>
+    <a id="retour" class="bouton" href="#" target="_blank" rel="noopener"><span id="libRetour"></span></a>
+  </div>
+
+  <h2 id="libVersions"></h2>
+  <div id="versions"></div>
+
+  <footer>
+    <p id="equipe"></p>
+    <p><a id="politique" href="#"></a> · <a id="accueil" href="../"></a></p>
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var T = {
+    fr: { modeEmploi: "Télécharger le mode d'emploi (PDF)", enFrancais: "en français", retour: "Signaler une erreur ou proposer une idée",
+          versions: "Historique des versions", corrective: "Version corrective", votreVersion: "Votre version", langue: "Langue",
+          version: "Version", modeEmploiVersion: "Mode d'emploi, version {v}", equipe: "Développé par {e}",
+          politique: "Politique de confidentialité", accueil: "Toutes les extensions", indisponible: "Mode d'emploi pas encore en ligne",
+          erreur: "Impossible de lire les nouveautés de cette extension." },
+    nl: { modeEmploi: "Handleiding downloaden (pdf)", enFrancais: "in het Frans", retour: "Een fout melden of een idee voorstellen",
+          versions: "Versiegeschiedenis", corrective: "Correctieve versie", votreVersion: "Uw versie", langue: "Taal",
+          version: "Versie", modeEmploiVersion: "Handleiding, versie {v}", equipe: "Ontwikkeld door {e}",
+          politique: "Privacybeleid", accueil: "Alle extensies", indisponible: "Handleiding nog niet online",
+          erreur: "De nieuwigheden van deze extensie kunnen niet worden gelezen." },
+    en: { modeEmploi: "Download the user guide (PDF)", enFrancais: "in French", retour: "Report a problem or suggest an idea",
+          versions: "Version history", corrective: "Bug-fix release", votreVersion: "Your version", langue: "Language",
+          version: "Version", modeEmploiVersion: "User guide, version {v}", equipe: "Developed by {e}",
+          politique: "Privacy policy", accueil: "All extensions", indisponible: "User guide not online yet",
+          erreur: "This extension's news cannot be read." },
+    de: { modeEmploi: "Bedienungsanleitung herunterladen (PDF)", enFrancais: "auf Französisch", retour: "Fehler melden oder Idee vorschlagen",
+          versions: "Versionsverlauf", corrective: "Fehlerbehebung", votreVersion: "Ihre Version", langue: "Sprache",
+          version: "Version", modeEmploiVersion: "Bedienungsanleitung, Version {v}", equipe: "Entwickelt von {e}",
+          politique: "Datenschutzerklärung", accueil: "Alle Erweiterungen", indisponible: "Bedienungsanleitung noch nicht online",
+          erreur: "Die Neuerungen dieser Erweiterung können nicht gelesen werden." }
+  };
+  var LOCALES = { fr: "fr-BE", nl: "nl-BE", de: "de-BE", en: "en-GB" };
+  var params = new URLSearchParams(location.search);
+  var nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
+  var langue = T[params.get("lang")] ? params.get("lang") : (T[nav] ? nav : "fr");
+  var votre = params.get("v") || "";
+  var donnees = null, commun = {};
+  var $ = function (id) { return document.getElementById(id); };
+  var t = function (k, v) { return (T[langue][k] || T.fr[k]).replace(/\{(\w)\}/g, function (_, x) { return v && x in v ? v[x] : ""; }); };
+  var ancre = function (v) { return "v" + String(v).replace(/\./g, "-"); };
+  var dossier = location.pathname.replace(/\/[^/]*$/, "").split("/").pop();
+
+  function date(iso) {
+    if (!iso) return "";
+    var p = iso.split("-");
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(LOCALES[langue], { day: "numeric", month: "long", year: "numeric" });
+  }
+
+  function rendre() {
+    document.documentElement.lang = langue;
+    $("langue").value = langue;
+    $("libLangue").textContent = t("langue");
+    $("libRetour").textContent = t("retour");
+    $("libVersions").textContent = t("versions");
+    $("accueil").textContent = t("accueil");
+    $("politique").textContent = t("politique");
+    if (!donnees) return;
+    document.title = donnees.nom;
+    $("nom").textContent = donnees.nom;
+    $("ref").textContent = donnees.reference;
+    $("equipe").textContent = donnees.equipe ? t("equipe", { e: donnees.equipe }) : "";
+    var ext = (commun.extensions || []).filter(function (e) { return e.dossier === dossier; })[0] || {};
+    if (ext.politique) $("politique").href = ext.politique; else $("politique").parentNode.hidden = true;
+    $("retour").href = commun.formulaire || "#";
+
+    // Gros bouton : la langue choisie si son PDF existe, sinon le français, et il le dit.
+    var me = donnees.modeEmploi || { fichiers: {} };
+    var fichier = me.fichiers[langue], enFr = false;
+    if (!fichier) { fichier = me.fichiers.fr; enFr = langue !== "fr" && !!fichier; }
+    var lien = $("modeEmploi");
+    $("libModeEmploi").textContent = t("modeEmploi");
+    if (fichier) {
+      // PDF publiés en « release » GitHub (adresse) ; à défaut, dossier mode-emploi/ voisin.
+      lien.href = (me.adresse || "mode-emploi/") + encodeURIComponent(fichier);
+      lien.removeAttribute("aria-disabled");
+      $("detailModeEmploi").textContent = t("modeEmploiVersion", { v: me.version }) + (enFr ? " — " + t("enFrancais") : "");
+    } else {
+      lien.removeAttribute("href");
+      lien.setAttribute("aria-disabled", "true");
+      $("detailModeEmploi").textContent = t("indisponible");
+    }
+
+    var c = $("versions");
+    c.innerHTML = "";
+    (donnees.versions || []).forEach(function (v) {
+      var bloc = document.createElement("section");
+      bloc.className = "version" + (v.version === votre ? " votre" : "");
+      bloc.id = ancre(v.version);
+      var h = document.createElement("h3");
+      var n = document.createElement("span"); n.className = "chiffres"; n.textContent = t("version") + " " + v.version; h.appendChild(n);
+      if (v.date) { var d = document.createElement("span"); d.className = "date"; d.textContent = date(v.date); h.appendChild(d); }
+      if (v.corrective) { var m = document.createElement("span"); m.className = "marque"; m.textContent = t("corrective"); h.appendChild(m); }
+      if (v.version === votre) { var y = document.createElement("span"); y.className = "marque votre"; y.textContent = t("votreVersion"); h.appendChild(y); }
+      bloc.appendChild(h);
+      var ul = document.createElement("ul");
+      ((v.textes && (v.textes[langue] || v.textes.fr)) || []).forEach(function (l) { var li = document.createElement("li"); li.textContent = l; ul.appendChild(li); });
+      bloc.appendChild(ul);
+      c.appendChild(bloc);
+    });
+  }
+
+  $("langue").addEventListener("change", function (e) {
+    langue = e.target.value;
+    params.set("lang", langue);
+    history.replaceState(null, "", "?" + params.toString() + location.hash);
+    rendre();
+  });
+
+  rendre();
+  Promise.all([
+    fetch("nouveautes.json", { cache: "no-cache" }).then(function (r) { return r.json(); }),
+    fetch("../extensions.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; })
+  ]).then(function (res) {
+    donnees = res[0]; commun = res[1];
+    rendre();
+    var cible = location.hash && document.getElementById(location.hash.slice(1));
+    if (cible) cible.scrollIntoView();
+  }).catch(function () {
+    $("versions").innerHTML = '<p class="erreur"></p>';
+    $("versions").firstChild.textContent = t("erreur");
+  });
+})();
+</script>
+</body>
+</html>

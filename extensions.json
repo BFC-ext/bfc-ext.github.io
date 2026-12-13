@@ -1,0 +1,30 @@
+{
+ "_note": "Liste des extensions du site. Ajouter une extension : une entrée ici, et son dossier à côté (index.html du modèle, nouveautes.json, mode-emploi/). « politique » : l'adresse de sa politique de confidentialité, celle déclarée au store.",
+ "formulaire": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EN7OfF8ZXEqHq2vNdI7_YYVPremhGTVOlUBqqv-FxmVURUZCOVZTUTZDNENIRDRSSURYVDdCQ0RDVi4u",
+ "extensions": [
+  {
+   "reference": "Odoo-16",
+   "dossier": "odoo-16",
+   "nom": "Outils DB",
+   "politique": null
+  },
+  {
+   "reference": "Odoo-28",
+   "dossier": "odoo-28",
+   "nom": "Outils DB Multi",
+   "politique": "https://bfc-ext.github.io/outildbmulti/"
+  },
+  {
+   "reference": "AP-10",
+   "dossier": "ap-10",
+   "nom": "Outils AP Multi",
+   "politique": null
+  },
+  {
+   "reference": "Odoo-2",
+   "dossier": "odoo-2",
+   "nom": "Annexe IPP",
+   "politique": null
+  }
+ ]
+}

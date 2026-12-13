@@ -1,0 +1,535 @@
+{
+ "reference": "Odoo-16",
+ "nom": "Outils DB",
+ "modeEmploi": {
+  "version": "1.22.1",
+  "adresse": "https://github.com/bfc-ext/bfc-ext.github.io/releases/download/odoo-16-1.22.1/",
+  "fichiers": {
+   "fr": "EXTN-Odoo-16_-_Mode-emploi-Outils-DB-Odoo_1_22_1.pdf",
+   "nl": "EXTN-Odoo-16_-_Mode-emploi-Outils-DB-Odoo_1_22_1_NL.pdf",
+   "en": "EXTN-Odoo-16_-_Mode-emploi-Outils-DB-Odoo_1_22_1_EN.pdf",
+   "de": "EXTN-Odoo-16_-_Mode-emploi-Outils-DB-Odoo_1_22_1_DE.pdf"
+  }
+ },
+ "versions": [
+  {
+   "version": "1.22.1",
+   "date": "2026-12-13",
+   "corrective": true,
+   "textes": {
+    "fr": [
+     "Le mode d'emploi existe maintenant en néerlandais, en anglais et en allemand, à télécharger depuis la page des nouveautés.",
+     "Suivi d'utilisation suit lui aussi la langue du navigateur ; les tailles de fichiers s'affichent en Ko ou en KB selon la langue."
+    ],
+    "nl": [
+     "De handleiding bestaat nu ook in het Nederlands, Engels en Duits, te downloaden via de pagina met de nieuwigheden.",
+     "Gebruiksopvolging volgt nu ook de taal van de browser; bestandsgroottes worden in KB getoond."
+    ],
+    "en": [
+     "The user guide is now available in Dutch, English and German, to download from the what's new page.",
+     "Usage tracking also follows the browser's language; file sizes are shown in KB."
+    ],
+    "de": [
+     "Die Bedienungsanleitung gibt es jetzt auch auf Niederländisch, Englisch und Deutsch, zum Herunterladen auf der Seite mit den Neuerungen.",
+     "Die Nutzungsverfolgung folgt nun ebenfalls der Sprache des Browsers; Dateigrößen werden in KB angezeigt."
+    ]
+   }
+  },
+  {
+   "version": "1.22.0",
+   "date": "2026-12-13",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Boutons « Nouveautés » et « Signaler ou proposer » au pied du panneau : ce qui change à chaque version, le mode d'emploi, et un moyen de nous écrire.",
+     "Après chaque mise à jour, un message en tête du panneau dit ce qui a changé.",
+     "Le panneau existe aussi en allemand, et suit par défaut la langue du navigateur (« Automatique »)."
+    ],
+    "nl": [
+     "Knoppen „Nieuw” en „Melden of voorstellen” onderaan het paneel: wat er bij elke versie verandert, de handleiding, en een manier om ons te schrijven.",
+     "Na elke update vertelt een bericht bovenaan het paneel wat er veranderd is.",
+     "Het paneel bestaat nu ook in het Duits en volgt standaard de taal van de browser („Automatisch”)."
+    ],
+    "en": [
+     "“What's new” and “Report or suggest” buttons at the foot of the panel: what changes with each version, the user guide, and a way to write to us.",
+     "After each update, a message at the top of the panel tells what has changed.",
+     "The panel is now also in German, and follows the browser's language by default (“Automatic”)."
+    ],
+    "de": [
+     "Schaltflächen „Neuerungen“ und „Melden oder vorschlagen“ unten im Panel: was sich mit jeder Version ändert, die Bedienungsanleitung und ein Weg, uns zu schreiben.",
+     "Nach jedem Update sagt eine Meldung oben im Panel, was sich geändert hat.",
+     "Das Panel gibt es jetzt auch auf Deutsch, und es folgt standardmäßig der Sprache des Browsers („Automatisch“)."
+    ]
+   }
+  },
+  {
+   "version": "1.21.1",
+   "date": "2026-12-12",
+   "corrective": true,
+   "textes": {
+    "fr": [
+     "Mode d'emploi : chaque rapport de Rapports comptables est expliqué, avec un exemple commenté."
+    ],
+    "nl": [
+     "Handleiding: elk rapport van Boekhoudrapporten wordt uitgelegd, met een toegelicht voorbeeld."
+    ],
+    "en": [
+     "User guide: each report of Accounting reports is explained, with an annotated example."
+    ],
+    "de": [
+     "Bedienungsanleitung: Jeder Bericht der Buchhaltungsberichte wird erklärt, mit einem kommentierten Beispiel."
+    ]
+   }
+  },
+  {
+   "version": "1.21.0",
+   "date": "2026-12-12",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Quand le dossier contient des rapports à mettre à jour, la ligne de Rapports comptables passe au rouge dans la liste, sans qu'il faille ouvrir l'outil."
+    ],
+    "nl": [
+     "Als het dossier bij te werken rapporten bevat, wordt de regel van Boekhoudrapporten rood in de lijst, zonder dat u de tool hoeft te openen."
+    ],
+    "en": [
+     "When the file contains reports to update, the Accounting reports line turns red in the list, without opening the tool."
+    ],
+    "de": [
+     "Enthält das Dossier zu aktualisierende Berichte, wird die Zeile der Buchhaltungsberichte in der Liste rot, ohne dass Sie das Werkzeug öffnen müssen."
+    ]
+   }
+  },
+  {
+   "version": "1.20.0",
+   "date": "2026-12-12",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Rapports comptables : neuf rapports, dont la trésorerie et la santé du dossier.",
+     "Les rapports déjà installés dans une version ancienne sont signalés en rouge et se mettent à jour d'un clic."
+    ],
+    "nl": [
+     "Boekhoudrapporten: negen rapporten, waaronder de thesaurie en de gezondheid van het dossier.",
+     "Al geïnstalleerde rapporten in een oudere versie worden rood gemeld en worden met één klik bijgewerkt."
+    ],
+    "en": [
+     "Accounting reports: nine reports, including cash and the file's health check.",
+     "Reports already installed in an older version are flagged in red and are updated in one click."
+    ],
+    "de": [
+     "Buchhaltungsberichte: neun Berichte, darunter Liquidität und Zustand des Dossiers.",
+     "Bereits in einer älteren Version installierte Berichte werden rot gemeldet und mit einem Klick aktualisiert."
+    ]
+   }
+  },
+  {
+   "version": "1.19.0",
+   "date": "2026-12-09",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil, Rapports comptables : installe dans le dossier Odoo des tableaux de bord prêts à l'emploi — grand livre, bilan, résultat, annexes fiscales —, paramétrés pour lui."
+    ],
+    "nl": [
+     "Nieuwe tool, Boekhoudrapporten: installeert kant-en-klare dashboards in het Odoo-dossier — grootboek, balans, resultaat, fiscale bijlagen —, ervoor ingesteld."
+    ],
+    "en": [
+     "New tool, Accounting reports: installs ready-made dashboards in the Odoo file — general ledger, balance sheet, result, tax schedules —, set up for it."
+    ],
+    "de": [
+     "Neues Werkzeug, Buchhaltungsberichte: installiert fertige Dashboards im Odoo-Dossier — Hauptbuch, Bilanz, Ergebnis, Steueranlagen —, dafür eingerichtet."
+    ]
+   }
+  },
+  {
+   "version": "1.18.0",
+   "date": "2026-12-09",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Un bouton à côté du dossier active ou désactive le mode développeur d'Odoo ; un scarabée montre qu'il est actif. Au clavier : Alt+Maj+D."
+    ],
+    "nl": [
+     "Een knop naast het dossier zet de ontwikkelaarsmodus van Odoo aan of uit; een kever toont dat hij actief is. Met het toetsenbord: Alt+Shift+D."
+    ],
+    "en": [
+     "A button next to the file turns Odoo's developer mode on or off; a beetle shows it is active. Keyboard: Alt+Shift+D."
+    ],
+    "de": [
+     "Eine Schaltfläche neben dem Dossier schaltet den Entwicklermodus von Odoo ein oder aus; ein Käfer zeigt, dass er aktiv ist. Per Tastatur: Alt+Umschalt+D."
+    ]
+   }
+  },
+  {
+   "version": "1.17.0",
+   "date": "2026-12-04",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil, Rapports financiers : bilan, EBIT(DA), cash-flow, analyse financière et rapport de gestion, en PDF et en Excel.",
+     "Silverfin, Archives, Analyse des journaux, Langues et Mise à jour des applications passent à leur dernière version."
+    ],
+    "nl": [
+     "Nieuwe tool, Financiële rapporten: balans, EBIT(DA), cashflow, financiële analyse en jaarverslag, in pdf en Excel.",
+     "Silverfin, Archieven, Dagboekanalyse, Talen en Applicaties bijwerken krijgen hun laatste versie."
+    ],
+    "en": [
+     "New tool, Financial reports: balance sheet, EBIT(DA), cash flow, financial analysis and management report, as PDF and Excel.",
+     "Silverfin, Archives, Journal analysis, Languages and Update applications move to their latest version."
+    ],
+    "de": [
+     "Neues Werkzeug, Finanzberichte: Bilanz, EBIT(DA), Cashflow, Finanzanalyse und Lagebericht, als PDF und Excel.",
+     "Silverfin, Archive, Journalanalyse, Sprachen und Applikationen aktualisieren erhalten ihre neueste Version."
+    ]
+   }
+  },
+  {
+   "version": "1.16.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil, Migration vers Odoo : reprend les balances, les postes ouverts et l'historique d'un ancien logiciel comptable."
+    ],
+    "nl": [
+     "Nieuwe tool, Migratie naar Odoo: neemt de saldi, openstaande posten en historiek van een vorig boekhoudprogramma over."
+    ],
+    "en": [
+     "New tool, Migration to Odoo: takes over balances, open items and history from a previous accounting software."
+    ],
+    "de": [
+     "Neues Werkzeug, Migration nach Odoo: übernimmt Salden, offene Posten und Verlauf aus einer früheren Buchhaltungssoftware."
+    ]
+   }
+  },
+  {
+   "version": "1.15.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil, Cotisations dirigeants : estime la régularisation des cotisations sociales d'un dirigeant, avec un rapport PDF."
+    ],
+    "nl": [
+     "Nieuwe tool, Bijdragen bedrijfsleiders: schat de regularisatie van de sociale bijdragen van een bedrijfsleider, met een pdf-rapport."
+    ],
+    "en": [
+     "New tool, Directors' contributions: estimates the adjustment of a company director's social contributions, with a PDF report."
+    ],
+    "de": [
+     "Neues Werkzeug, Beiträge der Unternehmensleiter: schätzt die Regularisierung der Sozialbeiträge eines Unternehmensleiters, mit PDF-Bericht."
+    ]
+   }
+  },
+  {
+   "version": "1.14.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil, Postes ouverts : lettrages, apurements, reclassements et demandes de documents, chaque opération après aperçu et confirmation."
+    ],
+    "nl": [
+     "Nieuwe tool, Openstaande posten: afletteringen, afboekingen, herklasseringen en documentaanvragen, elke bewerking na voorbeeld en bevestiging."
+    ],
+    "en": [
+     "New tool, Open items: reconciliations, write-offs, reclassifications and document requests, each operation after a preview and a confirmation."
+    ],
+    "de": [
+     "Neues Werkzeug, Offene Posten: Abstimmungen, Ausbuchungen, Umbuchungen und Beleganforderungen, jeder Vorgang nach Vorschau und Bestätigung."
+    ]
+   }
+  },
+  {
+   "version": "1.13.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil, Aide PO : doublons, paiements à affecter et lettrages possibles parmi les postes ouverts clients et fournisseurs, en lecture seule."
+    ],
+    "nl": [
+     "Nieuwe tool, Aide PO: dubbels, toe te wijzen betalingen en mogelijke afletteringen bij de openstaande posten van klanten en leveranciers, alleen lezen."
+    ],
+    "en": [
+     "New tool, Aide PO: duplicates, payments to allocate and possible reconciliations among open customer and supplier items, read-only."
+    ],
+    "de": [
+     "Neues Werkzeug, Aide PO: Dubletten, zuzuordnende Zahlungen und mögliche Abstimmungen bei offenen Posten von Kunden und Lieferanten, nur lesend."
+    ]
+   }
+  },
+  {
+   "version": "1.12.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "L'autorisation d'une base hors odoo.com et odoo.sh ne se propose plus que sur demande, par le lien « Autoriser ce site… »."
+    ],
+    "nl": [
+     "De toestemming voor een database buiten odoo.com en odoo.sh wordt alleen nog op verzoek voorgesteld, via de link „Deze site toestaan…”."
+    ],
+    "en": [
+     "Allowing a database outside odoo.com and odoo.sh is now offered only on request, through the “Allow this site…” link."
+    ],
+    "de": [
+     "Die Freigabe einer Datenbank außerhalb von odoo.com und odoo.sh wird nur noch auf Wunsch angeboten, über den Link „Diese Website zulassen…“."
+    ]
+   }
+  },
+  {
+   "version": "1.11.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Une base sur un domaine personnalisé se reconnaît par un clic droit sur la page Odoo, ou en collant son adresse ; une aide détaillée explique comment."
+    ],
+    "nl": [
+     "Een database op een eigen domein wordt herkend via een rechtermuisklik op de Odoo-pagina, of door het adres te plakken; een uitgebreide hulp legt uit hoe."
+    ],
+    "en": [
+     "A database on a custom domain is recognised by right-clicking the Odoo page, or by pasting its address; detailed help explains how."
+    ],
+    "de": [
+     "Eine Datenbank auf einer eigenen Domain wird per Rechtsklick auf die Odoo-Seite erkannt oder durch Einfügen ihrer Adresse; eine ausführliche Hilfe erklärt, wie."
+    ]
+   }
+  },
+  {
+   "version": "1.10.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Les outils fonctionnent aussi sur les bases Odoo.sh et sur un domaine personnalisé, une fois le site autorisé."
+    ],
+    "nl": [
+     "De tools werken ook op Odoo.sh-databases en op een eigen domein, zodra de site is toegestaan."
+    ],
+    "en": [
+     "The tools also work on Odoo.sh databases and on a custom domain, once the site is allowed."
+    ],
+    "de": [
+     "Die Werkzeuge funktionieren auch mit Odoo.sh-Datenbanken und auf einer eigenen Domain, sobald die Website zugelassen ist."
+    ]
+   }
+  },
+  {
+   "version": "1.9.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Le bureau du cabinet se choisit une fois, au pied du panneau, pour tous les outils qui l'impriment sur leurs rapports."
+    ],
+    "nl": [
+     "Het kantoor wordt één keer gekozen, onderaan het paneel, voor alle tools die het op hun rapporten afdrukken."
+    ],
+    "en": [
+     "The firm's office is chosen once, at the foot of the panel, for all the tools that print it on their reports."
+    ],
+    "de": [
+     "Das Büro der Kanzlei wird einmal unten im Panel gewählt, für alle Werkzeuge, die es auf ihre Berichte drucken."
+    ]
+   }
+  },
+  {
+   "version": "1.8.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Calcul VAI - ISOC : les versements anticipés déjà faits sont déduits de l'impôt estimé."
+    ],
+    "nl": [
+     "Berekening VA - Ven.B: de reeds gedane voorafbetalingen worden van de geschatte belasting afgetrokken."
+    ],
+    "en": [
+     "Advance tax (corporate): advance payments already made are deducted from the estimated tax."
+    ],
+    "de": [
+     "Vorauszahlungen (Gesellschaften): Bereits geleistete Vorauszahlungen werden von der geschätzten Steuer abgezogen."
+    ]
+   }
+  },
+  {
+   "version": "1.7.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Calcul VAI - ISOC existe dans les quatre langues."
+    ],
+    "nl": [
+     "Berekening VA - Ven.B bestaat in de vier talen."
+    ],
+    "en": [
+     "Advance tax (corporate) is available in all four languages."
+    ],
+    "de": [
+     "Vorauszahlungen (Gesellschaften) gibt es in allen vier Sprachen."
+    ]
+   }
+  },
+  {
+   "version": "1.6.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Calculs VAI : résultats marqués provisoires, majoration facultative et montant à verser estimé pour l'ISOC."
+    ],
+    "nl": [
+     "VA-berekeningen: resultaten gemarkeerd als voorlopig, facultatieve vermeerdering en geschat te storten bedrag voor de Ven.B."
+    ],
+    "en": [
+     "Advance tax calculations: results marked provisional, optional surcharge and estimated amount to pay for corporate tax."
+    ],
+    "de": [
+     "Vorauszahlungsberechnungen: Ergebnisse als vorläufig markiert, optionaler Zuschlag und geschätzter Zahlbetrag für die Körperschaftsteuer."
+    ]
+   }
+  },
+  {
+   "version": "1.5.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil, Mise à jour des applications : liste les applications installées et les met toutes à jour, après confirmation."
+    ],
+    "nl": [
+     "Nieuwe tool, Applicaties bijwerken: toont de geïnstalleerde applicaties en werkt ze allemaal bij, na bevestiging."
+    ],
+    "en": [
+     "New tool, Update applications: lists the installed applications and updates them all, after confirmation."
+    ],
+    "de": [
+     "Neues Werkzeug, Applikationen aktualisieren: listet die installierten Applikationen auf und aktualisiert sie alle, nach Bestätigung."
+    ]
+   }
+  },
+  {
+   "version": "1.4.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Calculs VAI : simulation de la déclaration IPP, et reprise de la déclaration ISOC précédente."
+    ],
+    "nl": [
+     "VA-berekeningen: simulatie van de aangifte PB, en overname van de vorige aangifte Ven.B."
+    ],
+    "en": [
+     "Advance tax calculations: simulation of the personal income tax return, and reuse of the previous corporate tax return."
+    ],
+    "de": [
+     "Vorauszahlungsberechnungen: Simulation der Einkommensteuererklärung und Übernahme der vorherigen Körperschaftsteuererklärung."
+    ]
+   }
+  },
+  {
+   "version": "1.3.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil, Analyse light du dossier : score d'automatisation, configuration, plan d'action et rapport complet."
+    ],
+    "nl": [
+     "Nieuwe tool, Lichte dossieranalyse: automatiseringsscore, configuratie, actieplan en volledig rapport."
+    ],
+    "en": [
+     "New tool, Light file analysis: automation score, configuration, action plan and full report."
+    ],
+    "de": [
+     "Neues Werkzeug, Kurzanalyse des Dossiers: Automatisierungsgrad, Konfiguration, Aktionsplan und vollständiger Bericht."
+    ]
+   }
+  },
+  {
+   "version": "1.2.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Calcul VAI - ISOC existe en néerlandais et en anglais."
+    ],
+    "nl": [
+     "Berekening VA - Ven.B bestaat in het Nederlands en het Engels."
+    ],
+    "en": [
+     "Advance tax (corporate) is available in Dutch and English."
+    ],
+    "de": [
+     "Vorauszahlungen (Gesellschaften) gibt es auf Niederländisch und Englisch."
+    ]
+   }
+  },
+  {
+   "version": "1.1.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Deux nouveaux outils, Calcul VAI - IPP et Calcul VAI - ISOC : les versements anticipés estimés sur une période.",
+     "Les pourcentages professionnels corrigés valent aussi pour l'annexe IPP, pour les mêmes écritures."
+    ],
+    "nl": [
+     "Twee nieuwe tools, Berekening VA - PB en Berekening VA - Ven.B: de voorafbetalingen geschat over een periode.",
+     "De verbeterde beroepspercentages gelden ook voor de bijlage PB, voor dezelfde boekingen."
+    ],
+    "en": [
+     "Two new tools, Advance tax (IPP) and Advance tax (corporate): advance payments estimated over a period.",
+     "Business-use percentages corrected there also apply to the IPP schedule, for the same entries."
+    ],
+    "de": [
+     "Zwei neue Werkzeuge, Vorauszahlungen (IPP) und Vorauszahlungen (Gesellschaften): über einen Zeitraum geschätzte Vorauszahlungen.",
+     "Die dort korrigierten beruflichen Anteile gelten auch für die IPP-Anlage, für dieselben Buchungen."
+    ]
+   }
+  },
+  {
+   "version": "1.0.1",
+   "date": null,
+   "corrective": true,
+   "textes": {
+    "fr": [
+     "Vers Silverfin voit le dossier Odoo et le dossier Silverfin ouverts, sous Edge comme sous Chrome."
+    ],
+    "nl": [
+     "Naar Silverfin ziet het geopende Odoo-dossier en Silverfin-dossier, in Edge zoals in Chrome."
+    ],
+    "en": [
+     "To Silverfin sees the open Odoo file and Silverfin file, in Edge as in Chrome."
+    ],
+    "de": [
+     "Nach Silverfin erkennt das geöffnete Odoo-Dossier und Silverfin-Dossier, in Edge wie in Chrome."
+    ]
+   }
+  },
+  {
+   "version": "1.0.0",
+   "date": null,
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Première version publiée : un panneau latéral qui réunit les outils du cabinet sur le dossier Odoo de l'onglet actif."
+    ],
+    "nl": [
+     "Eerste gepubliceerde versie: een zijpaneel dat de tools van het kantoor samenbrengt op het Odoo-dossier van het actieve tabblad."
+    ],
+    "en": [
+     "First published version: a side panel that brings the firm's tools together on the Odoo file of the active tab."
+    ],
+    "de": [
+     "Erste veröffentlichte Version: ein Seitenpanel, das die Werkzeuge der Kanzlei für das Odoo-Dossier des aktiven Tabs zusammenführt."
+    ]
+   }
+  }
+ ],
+ "equipe": "Fabian BOSTEM - Alain HACON - Robert GUIAUX - Loïc GIOT - Bertrand NOEZ"
+}
