@@ -69,15 +69,28 @@
   footer p { margin: 4px 0; }
   footer a { color: var(--accent); }
   .erreur { color: var(--err); }
+  .fil { margin: 0 0 12px; font-size: 14px; }
+  .fil a { color: var(--accent); text-decoration: none; }
+  .fil a:hover { text-decoration: underline; }
+  header a.logo { display: block; border-radius: 4px; }
+  a.haut {
+    position: fixed; right: 16px; bottom: 16px; z-index: 10; display: none;
+    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong);
+    background: var(--panel); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+  }
+  a.haut.visible { display: block; }
+  a.haut:hover { border-color: var(--accent); color: var(--accent); }
 </style>
 </head>
 <body>
-<div class="page">
+<div class="page" id="haut">
+  <p class="fil"><a id="accueilHaut" href="../"></a></p>
   <header>
-    <picture>
+    <a class="logo" href="../" id="logoAccueil"><picture>
       <source srcset="../auren-logo-sombre.png" media="(prefers-color-scheme: dark)">
       <img src="../auren-logo.png" alt="Auren" width="122" height="34">
-    </picture>
+    </picture></a>
     <div class="titre">
       <h1 id="nom">…</h1>
       <p class="ref" id="ref"></p>
@@ -105,6 +118,7 @@
     <p><a id="politique" href="#"></a> · <a id="accueil" href="../"></a></p>
   </footer>
 </div>
+<a class="haut" id="retourHaut" href="#haut"></a>
 <script>
 (function () {
   "use strict";
@@ -112,22 +126,22 @@
     fr: { modeEmploi: "Télécharger le mode d'emploi (PDF)", enFrancais: "en français", retour: "Signaler une erreur ou proposer une idée",
           versions: "Historique des versions", corrective: "Version corrective", votreVersion: "Votre version", langue: "Langue",
           version: "Version", modeEmploiVersion: "Mode d'emploi, version {v}", equipe: "Développé par {e}",
-          politique: "Politique de confidentialité", accueil: "Toutes les extensions", indisponible: "Mode d'emploi pas encore en ligne",
+          politique: "Politique de confidentialité", accueil: "Toutes les extensions", haut: "Haut de page", indisponible: "Mode d'emploi pas encore en ligne",
           erreur: "Impossible de lire les nouveautés de cette extension." },
     nl: { modeEmploi: "Handleiding downloaden (pdf)", enFrancais: "in het Frans", retour: "Een fout melden of een idee voorstellen",
           versions: "Versiegeschiedenis", corrective: "Correctieve versie", votreVersion: "Uw versie", langue: "Taal",
           version: "Versie", modeEmploiVersion: "Handleiding, versie {v}", equipe: "Ontwikkeld door {e}",
-          politique: "Privacybeleid", accueil: "Alle extensies", indisponible: "Handleiding nog niet online",
+          politique: "Privacybeleid", accueil: "Alle extensies", haut: "Naar boven", indisponible: "Handleiding nog niet online",
           erreur: "De nieuwigheden van deze extensie kunnen niet worden gelezen." },
     en: { modeEmploi: "Download the user guide (PDF)", enFrancais: "in French", retour: "Report a problem or suggest an idea",
           versions: "Version history", corrective: "Bug-fix release", votreVersion: "Your version", langue: "Language",
           version: "Version", modeEmploiVersion: "User guide, version {v}", equipe: "Developed by {e}",
-          politique: "Privacy policy", accueil: "All extensions", indisponible: "User guide not online yet",
+          politique: "Privacy policy", accueil: "All extensions", haut: "Back to top", indisponible: "User guide not online yet",
           erreur: "This extension's news cannot be read." },
     de: { modeEmploi: "Bedienungsanleitung herunterladen (PDF)", enFrancais: "auf Französisch", retour: "Fehler melden oder Idee vorschlagen",
           versions: "Versionsverlauf", corrective: "Fehlerbehebung", votreVersion: "Ihre Version", langue: "Sprache",
           version: "Version", modeEmploiVersion: "Bedienungsanleitung, Version {v}", equipe: "Entwickelt von {e}",
-          politique: "Datenschutzerklärung", accueil: "Alle Erweiterungen", indisponible: "Bedienungsanleitung noch nicht online",
+          politique: "Datenschutzerklärung", accueil: "Alle Erweiterungen", haut: "Nach oben", indisponible: "Bedienungsanleitung noch nicht online",
           erreur: "Die Neuerungen dieser Erweiterung können nicht gelesen werden." }
   };
   var LOCALES = { fr: "fr-BE", nl: "nl-BE", de: "de-BE", en: "en-GB" };
@@ -154,6 +168,9 @@
     $("libRetour").textContent = t("retour");
     $("libVersions").textContent = t("versions");
     $("accueil").textContent = t("accueil");
+    $("accueilHaut").textContent = "‹ " + t("accueil");
+    $("logoAccueil").title = t("accueil");
+    $("retourHaut").textContent = "↑ " + t("haut");
     $("politique").textContent = t("politique");
     if (!donnees) return;
     document.title = donnees.nom;
@@ -205,6 +222,14 @@
     params.set("lang", langue);
     history.replaceState(null, "", "?" + params.toString() + location.hash);
     rendre();
+  });
+
+  // Bouton « Haut de page », visible dès qu'on a descendu d'un écran.
+  function bouton() { $("retourHaut").classList.toggle("visible", window.scrollY > 400); }
+  window.addEventListener("scroll", bouton, { passive: true });
+  $("retourHaut").addEventListener("click", function (e) {
+    e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" });
+    history.replaceState(null, "", location.pathname + location.search);
   });
 
   rendre();
