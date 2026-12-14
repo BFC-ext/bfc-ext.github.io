@@ -1,0 +1,238 @@
+{
+ "reference": "Odoo-28",
+ "nom": "Outils DB Multi",
+ "versions": [
+  {
+   "version": "1.8.0",
+   "date": "2026-12-14",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Au pied du panneau, à côté de la version : « Nouveautés » ouvre la page de l'extension, avec ce qui change à chaque version et le mode d'emploi en PDF.",
+     "« Signaler ou proposer » ouvre un formulaire pour nous signaler une erreur ou nous proposer une idée.",
+     "Après chaque mise à jour, un bandeau en tête du panneau résume ce qui a changé."
+    ],
+    "nl": [
+     "Onderaan het paneel, naast de versie: « Nieuw » opent de pagina van de extensie, met wat er in elke versie verandert en de handleiding in pdf.",
+     "« Melden of voorstellen » opent een formulier om ons een fout te melden of een idee voor te stellen.",
+     "Na elke update vat een banner bovenaan het paneel samen wat er veranderd is."
+    ],
+    "en": [
+     "At the foot of the panel, next to the version: “What's new” opens the extension's page, with what changes in each version and the user guide as a PDF.",
+     "“Report or suggest” opens a form to report a problem or suggest an idea to us.",
+     "After each update, a banner at the top of the panel sums up what has changed."
+    ],
+    "de": [
+     "In der Fußzeile der Seitenleiste, neben der Version: „Neuerungen“ öffnet die Seite der Erweiterung, mit den Änderungen jeder Version und der Bedienungsanleitung als PDF.",
+     "„Melden oder vorschlagen“ öffnet ein Formular, um uns einen Fehler zu melden oder eine Idee vorzuschlagen.",
+     "Nach jedem Update fasst ein Banner oben in der Seitenleiste zusammen, was sich geändert hat."
+    ]
+   }
+  },
+  {
+   "version": "1.7.2",
+   "date": "2026-12-05",
+   "corrective": true,
+   "textes": {
+    "fr": [
+     "Dans le Chrome Web Store, l'extension s'appelle désormais « Outils DB Multi »."
+    ],
+    "nl": [
+     "In de Chrome Web Store heet de extensie voortaan « Outils DB Multi »."
+    ],
+    "en": [
+     "In the Chrome Web Store, the extension is now called “Outils DB Multi”."
+    ],
+    "de": [
+     "Im Chrome Web Store heißt die Erweiterung jetzt „Outils DB Multi“."
+    ]
+   }
+  },
+  {
+   "version": "1.7.1",
+   "date": "2026-12-04",
+   "corrective": true,
+   "textes": {
+    "fr": [
+     "Dates de clôture : dans le panneau latéral, l'échéance proche d'un verrou ne déborde plus du tableau."
+    ],
+    "nl": [
+     "Afsluitdata: in het zijpaneel loopt de naderende vervaldatum van een vergrendeling niet meer buiten de tabel."
+    ],
+    "en": [
+     "Closing dates: in the side panel, a lock's upcoming deadline no longer overflows the table."
+    ],
+    "de": [
+     "Abschlussdaten: In der Seitenleiste ragt die nahe Frist einer Sperre nicht mehr über die Tabelle hinaus."
+    ]
+   }
+  },
+  {
+   "version": "1.7.0",
+   "date": "2026-11-29",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil « Statut plus client » : vérifie que les bases des clients inactifs dans AdminPulse portent l'étiquette PLUS CLIENT sur le portail odoo.com, et la pose après confirmation."
+    ],
+    "nl": [
+     "Nieuw hulpmiddel « Status plus client »: controleert of de databases van klanten die in AdminPulse inactief zijn het label PLUS CLIENT dragen op het portaal odoo.com, en plaatst het na bevestiging."
+    ],
+    "en": [
+     "New tool “Plus client status”: checks that the databases of clients inactive in AdminPulse carry the PLUS CLIENT tag on the odoo.com portal, and adds it after confirmation."
+    ],
+    "de": [
+     "Neues Werkzeug „Status Plus Client“: prüft, ob die Datenbanken der in AdminPulse inaktiven Kunden im Portal odoo.com das Stichwort PLUS CLIENT tragen, und setzt es nach Bestätigung."
+    ]
+   }
+  },
+  {
+   "version": "1.6.0",
+   "date": "2026-11-29",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil « Étiquettes des dossiers » : pose et retire les étiquettes des bases sur le portail odoo.com, à la main, d'après AdminPulse ou d'après un fichier Excel."
+    ],
+    "nl": [
+     "Nieuw hulpmiddel « Labels van de dossiers »: plaatst en verwijdert de labels van de databases op het portaal odoo.com, handmatig, volgens AdminPulse of volgens een Excel-bestand."
+    ],
+    "en": [
+     "New tool “Database tags”: adds and removes database tags on the odoo.com portal, by hand, from AdminPulse or from an Excel file."
+    ],
+    "de": [
+     "Neues Werkzeug „Stichwörter der Datenbanken“: setzt und entfernt die Stichwörter der Datenbanken im Portal odoo.com, von Hand, nach AdminPulse oder nach einer Excel-Datei."
+    ]
+   }
+  },
+  {
+   "version": "1.5.0",
+   "date": "2026-11-29",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil « Chiffre d'affaires » : par société, raison sociale, numéro d'entreprise et chiffre d'affaires des comptes 70 sur trois exercices, avec export Excel."
+    ],
+    "nl": [
+     "Nieuw hulpmiddel « Omzet »: per vennootschap naam, ondernemingsnummer en omzet van de rekeningen 70 over drie boekjaren, met export naar Excel."
+    ],
+    "en": [
+     "New tool “Revenue”: per company, name, company number and revenue of the 70 accounts over three fiscal years, with Excel export."
+    ],
+    "de": [
+     "Neues Werkzeug „Umsatz“: je Gesellschaft Firma, Unternehmensnummer und Umsatz der Konten 70 über drei Geschäftsjahre, mit Excel-Export."
+    ]
+   }
+  },
+  {
+   "version": "1.4.0",
+   "date": "2026-11-29",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil « Sauvegardes » : télécharge les sauvegardes des bases Odoo Online choisies, à la demande ou à heure fixe, et ne garde que les plus récentes."
+    ],
+    "nl": [
+     "Nieuw hulpmiddel « Sauvegardes »: downloadt de back-ups van de gekozen Odoo Online-databases, op verzoek of op een vast uur, en bewaart enkel de recentste."
+    ],
+    "en": [
+     "New tool “Sauvegardes”: downloads backups of the chosen Odoo Online databases, on demand or at a set time, and keeps only the most recent."
+    ],
+    "de": [
+     "Neues Werkzeug „Sauvegardes“: lädt die Sicherungen der gewählten Odoo-Online-Datenbanken herunter, auf Anfrage oder zu einer festen Uhrzeit, und behält nur die neuesten."
+    ]
+   }
+  },
+  {
+   "version": "1.3.0",
+   "date": "2026-11-29",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil « Dates de clôture » : dates de clôture et de verrouillage de chaque société — exercice, TVA, verrou définitif — et dossiers en retard."
+    ],
+    "nl": [
+     "Nieuw hulpmiddel « Afsluitdata »: afsluit- en vergrendelingsdata van elke vennootschap — boekjaar, btw, definitieve vergrendeling — en databases met achterstand."
+    ],
+    "en": [
+     "New tool “Closing dates”: closing and lock dates of every company — fiscal year, VAT, hard lock — and databases running late."
+    ],
+    "de": [
+     "Neues Werkzeug „Abschlussdaten“: Abschluss- und Sperrdaten jeder Gesellschaft — Geschäftsjahr, Steuer, endgültige Sperre — und Datenbanken im Rückstand."
+    ]
+   }
+  },
+  {
+   "version": "1.2.0",
+   "date": "2026-11-29",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil « Volumes des journaux » : pièces par journal et par période — mois, trimestre, année ou exercice —, avec statuts, pièces à réviser et lignes à rapprocher."
+    ],
+    "nl": [
+     "Nieuw hulpmiddel « Dagboekvolumes »: boekingen per dagboek en per periode — maand, kwartaal, jaar of boekjaar —, met status, te controleren boekingen en af te letteren lijnen."
+    ],
+    "en": [
+     "New tool “Journal volumes”: entries per journal and per period — month, quarter, year or fiscal year —, with statuses, entries to check and lines to reconcile."
+    ],
+    "de": [
+     "Neues Werkzeug „Journalvolumen“: Buchungen je Journal und Zeitraum — Monat, Quartal, Jahr oder Geschäftsjahr —, mit Status, zu prüfenden Buchungen und abzustimmenden Zeilen."
+    ]
+   }
+  },
+  {
+   "version": "1.1.0",
+   "date": "2026-11-29",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil « Langues des dossiers » : relève les langues actives des bases et recharge leurs traductions, après confirmation."
+    ],
+    "nl": [
+     "Nieuw hulpmiddel « Talen van de databases »: inventariseert de actieve talen van de databases en herlaadt hun vertalingen, na bevestiging."
+    ],
+    "en": [
+     "New tool “Database languages”: scans the active languages of the databases and reloads their translations, after confirmation."
+    ],
+    "de": [
+     "Neues Werkzeug „Sprachen der Datenbanken“: erfasst die aktiven Sprachen der Datenbanken und lädt ihre Übersetzungen neu, nach Bestätigung."
+    ]
+   }
+  },
+  {
+   "version": "1.0.0",
+   "date": "2026-11-29",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Première version : les outils sur l'ensemble des bases Odoo du cabinet, dans le panneau latéral ou en pleine page.",
+     "Premier outil, « Suivi comptable » : brouillons, pièces à réviser, rapprochements bancaires et documents de l'Inbox, base par base."
+    ],
+    "nl": [
+     "Eerste versie: de hulpmiddelen voor alle Odoo-databases van het kantoor, in het zijpaneel of op een volledige pagina.",
+     "Eerste hulpmiddel, « Boekhoudkundige opvolging »: concepten, te controleren boekingen, af te letteren bankregels en Inbox-documenten, per database."
+    ],
+    "en": [
+     "First version: tools across all the firm's Odoo databases, in the side panel or on a full page.",
+     "First tool, “Accounting monitor”: drafts, entries to check, bank lines to reconcile and Inbox documents, database by database."
+    ],
+    "de": [
+     "Erste Version: die Werkzeuge für alle Odoo-Datenbanken der Kanzlei, in der Seitenleiste oder auf einer ganzen Seite.",
+     "Erstes Werkzeug, „Buchhaltungsübersicht“: Entwürfe, zu prüfende Buchungen, offene Bankabstimmungen und Inbox-Dokumente, je Datenbank."
+    ]
+   }
+  }
+ ],
+ "modeEmploi": {
+  "version": "1.8.0",
+  "adresse": "https://github.com/bfc-ext/bfc-ext.github.io/releases/download/odoo-28-1.8.0/",
+  "fichiers": {
+   "fr": "EXTN-Odoo-28_-_Mode-emploi-Outils-DB-Odoo-Multi_1_8_0.pdf",
+   "nl": "EXTN-Odoo-28_-_Mode-emploi-Outils-DB-Odoo-Multi_1_8_0_NL.pdf",
+   "en": "EXTN-Odoo-28_-_Mode-emploi-Outils-DB-Odoo-Multi_1_8_0_EN.pdf",
+   "de": "EXTN-Odoo-28_-_Mode-emploi-Outils-DB-Odoo-Multi_1_8_0_DE.pdf"
+  }
+ },
+ "equipe": "Fabian BOSTEM - Alain HACON - Robert GUIAUX - Loïc GIOT - Bertrand NOEZ"
+}
