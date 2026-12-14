@@ -1,5 +1,5 @@
 {
- "_note": "Liste des extensions du site. Ajouter une extension : une entrée ici, et son dossier à côté (index.html du modèle, nouveautes.json, mode-emploi/). « politique » : l'adresse de sa politique de confidentialité, celle déclarée au store.",
+ "_note": "Liste des extensions du site. Ajouter une extension : une entrée ici, et son dossier à côté (index.html du modèle, nouveautes.json, confidentialite/ si la politique y est hébergée) ; ses PDF vont dans une Release <dossier>-<version>. « politique » : l'adresse de sa politique de confidentialité, celle déclarée au store.",
  "formulaire": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EN7OfF8ZXEqHq2vNdI7_YYVPremhGTVOlUBqqv-FxmVURUZCOVZTUTZDNENIRDRSSURYVDdCQ0RDVi4u",
  "extensions": [
   {
@@ -15,15 +15,21 @@
    "politique": "https://bfc-ext.github.io/outildbmulti/"
   },
   {
-   "reference": "AP-10",
-   "dossier": "ap-10",
-   "nom": "Outils AP Multi",
+   "reference": "Odoo-1",
+   "dossier": "odoo-1",
+   "nom": "Suivi comptable Odoo",
    "politique": null
   },
   {
-   "reference": "Odoo-2",
-   "dossier": "odoo-2",
-   "nom": "Annexe IPP",
+   "reference": "AP-11",
+   "dossier": "ap-11",
+   "nom": "Outils AP",
+   "politique": null
+  },
+  {
+   "reference": "AP-10",
+   "dossier": "ap-10",
+   "nom": "Outils AP Multi",
    "politique": null
   }
  ]
