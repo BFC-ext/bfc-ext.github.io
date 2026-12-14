@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<!--
+  Politique de confidentialité — Suivi comptable Odoo (Odoo-1).
+  Publiée à https://bfc-ext.github.io/odoo-1/confidentialite/ , adresse déclarée
+  au Chrome Web Store dans « URL des règles de confidentialité ».
+  Règle GitHub Pages : la page servie à l'adresse d'un dossier est son index.html.
+  Ne jamais renommer ce fichier, ni déplacer ce dossier, sans changer l'adresse
+  déclarée au magasin au même envoi (PUBLICATION-Odoo-28.md, 3.5).
+  Autonome : ni script ni police chargés d'ailleurs. Le texte s'affiche
+  immédiatement, sans connexion ni clic intermédiaire.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité — Suivi comptable Odoo</title>
+<link rel="icon" href="../../icone.png">
+<style>
+  :root {
+    --paper: #fbfbfa; --panel: #ffffff; --ink: #1d1e1c; --ink-soft: #6b6f72;
+    --line: #e4e6e7; --line-strong: #ccd1d4; --accent: #1780b4; --accent-bright: #157caf;
+    --on-accent: #ffffff; --ok: #147a5c; --warn: #a8721a; --err: #b23a4e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #15181a; --panel: #1c2023; --ink: #eceeed; --ink-soft: #99a1a6;
+      --line: #2a3033; --line-strong: #3b4348; --accent: #4fb8ea; --accent-bright: #6cc7f2;
+      --on-accent: #10151a; --ok: #46bd97; --warn: #d9a648; --err: #e8708a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.6 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .page { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  header img { height: 34px; width: auto; display: block; }
+  .titre { flex: 1 1 260px; }
+  h1 { margin: 0; font-size: 22px; line-height: 1.25; }
+  .ref { margin: 2px 0 0; color: var(--ink-soft); font-size: 13px; }
+  label.langue { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+  select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 8px; }
+  h2 { font-size: 17px; margin: 30px 0 6px; }
+  p { margin: 8px 0; }
+  ul { margin: 8px 0; padding-left: 20px; }
+  li { margin: 3px 0; }
+  .resume { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 24px 0 0; }
+  .resume h2 { margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--panel); font-weight: 600; }
+  td code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+  a { color: var(--accent); }
+  .fil { margin: 0 0 12px; font-size: 14px; }
+  .fil a { text-decoration: none; }
+  .fil a:hover { text-decoration: underline; }
+  footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); }
+  footer p { margin: 4px 0; }
+  a:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="fil"><a id="fil" href="../"></a></p>
+  <header>
+    <picture>
+      <source srcset="../../auren-logo-sombre.png" media="(prefers-color-scheme: dark)">
+      <img src="../../auren-logo.png" alt="Auren" width="122" height="34">
+    </picture>
+    <div class="titre">
+      <h1 id="titre"></h1>
+      <p class="ref" id="sous"></p>
+    </div>
+    <label class="langue"><span id="libLangue"></span>
+      <select id="langue">
+        <option value="fr">Français</option>
+        <option value="nl">Nederlands</option>
+        <option value="de">Deutsch</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </header>
+
+  <div id="corps"></div>
+
+  <footer>
+    <p id="foi"></p>
+    <p><a id="retourExt" href="../"></a> · <a id="retourAccueil" href="../../"></a></p>
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var VERSION = "1.17.0";
+  var MAJ = "2026-12-14";
+  var MAIL = "odoo@moore.be";
+  // Le nom et l'adresse du cabinet, dans chaque langue : seuls « anciennement »
+  // et le nom du pays changent.
+  var ADR = ", Av. Franklin Roosevelt 104 bte 6, B-1330 Rixensart, ";
+  var CAB = {
+    fr: "Auren (anciennement Moore Rixensart)" + ADR + "Belgique",
+    nl: "Auren (voorheen Moore Rixensart)" + ADR + "België",
+    en: "Auren (formerly Moore Rixensart)" + ADR + "Belgium",
+    de: "Auren (vormals Moore Rixensart)" + ADR + "Belgien"
+  };
+
+  // Les permissions portent les mêmes noms techniques dans toutes les langues ;
+  // seule la justification est traduite.
+  var PERMS = ["storage", "unlimitedStorage", "tabs", "scripting", "alarms", "clipboardWrite",
+               "https://*.odoo.com/*", "https://*/*, http://*/*", "www.odoo.com"];
+
+  var T = {
+    fr: {
+      titre: "Politique de confidentialité",
+      sous: "Extension « Suivi comptable Odoo — multi-bases » (Odoo-1), version " + VERSION + " — dernière mise à jour : 14 décembre 2026",
+      langue: "Langue", fil: "‹ Suivi comptable Odoo", retourExt: "Page de l'extension", retourAccueil: "Toutes les extensions",
+      foi: "La version française de cette politique fait foi ; les autres en sont des traductions.",
+      resume: ["En bref",
+        "L'extension relève des compteurs dans les bases Odoo du cabinet et les affiche. Tout reste dans le navigateur du poste. Aucune donnée n'est envoyée au développeur ni à un tiers. Il n'y a ni publicité, ni mesure d'audience, ni profilage, ni code chargé à distance."],
+      blocs: [
+        ["Qui publie cette extension",
+         ["Elle est développée et publiée par " + CAB.fr + ", pour l'usage interne de ses équipes. Contact : " + MAIL + "."]],
+        ["Ce que l'extension fait",
+         ["Avec la session déjà ouverte dans le navigateur, elle interroge le portail odoo.com et les bases Odoo du cabinet pour y relever cinq compteurs : pièces en brouillon, pièces à réviser, transactions bancaires à rapprocher, documents en attente dans l'Inbox et pièces issues de la reconnaissance de documents.",
+          "Elle n'écrit rien dans les bases : toutes les opérations sont des lectures."]],
+        ["Les données qu'elle lit",
+         ["Sur le portail odoo.com : la liste des bases du compte — nom, adresse, étiquettes et lien de connexion.",
+          "Dans chaque base : le nombre de pièces par journal et par état, les noms des journaux, le nom des sociétés, le nombre de sociétés, la version d'Odoo et l'adresse de courriel de l'utilisateur connecté.",
+          "Elle ne lit ni montants, ni libellés d'écritures, ni noms de clients ou de fournisseurs, ni pièces jointes."]],
+        ["Où ces données sont conservées",
+         ["Dans le stockage local du navigateur, sur le poste de l'utilisateur. Rien n'est envoyé à un serveur du cabinet, du développeur ou d'un tiers. Les seuls services contactés sont odoo.com et les bases Odoo dont l'utilisateur a lui-même saisi l'adresse.",
+          "L'historique est conservé de façon dégressive : le détail quotidien pendant trois mois, puis une campagne par semaine jusqu'à treize mois."]],
+        ["Identifiants des bases hébergées hors Odoo Online",
+         ["Pour une base hébergée hors Odoo Online (Odoo.sh ou serveur propre), l'utilisateur peut saisir un identifiant et un mot de passe, ou une clé d'API Odoo. Ces valeurs sont enregistrées en clair dans le stockage local du navigateur : une extension ne dispose d'aucun coffre-fort.",
+          "Elles ne servent qu'à ouvrir la session sur l'adresse saisie et ne sont transmises à personne d'autre. Une clé d'API rattachée à un utilisateur en lecture seule est préférable à un mot de passe : elle se révoque sans toucher au compte."]],
+        ["Permissions demandées et raison de chacune", "PERMS"],
+        ["Ce que l'extension ne fait pas",
+         "LISTE", ["Aucune publicité, mesure d'audience, profilage ni traceur.",
+                   "Aucun code chargé depuis un serveur : tout le code est dans le paquet.",
+                   "Aucune vente ni aucun transfert de données à un tiers.",
+                   "Aucune donnée utilisée à une fin étrangère à l'objet de l'extension.",
+                   "Aucune donnée utilisée pour évaluer la solvabilité ni pour accorder des prêts.",
+                   "Aucune écriture dans les bases Odoo."]],
+        ["Effacer ou récupérer les données",
+         ["Les Réglages de l'extension permettent d'exporter l'ensemble des données dans un fichier, puis de les réimporter — par exemple avant de changer de poste.",
+          "Désinstaller l'extension supprime tout ce qu'elle a conservé sur le poste, identifiants compris."]],
+        ["Modifications de cette politique",
+         ["Toute modification sera publiée sur cette page, avec sa date. L'adresse de la page ne change pas."]],
+        ["Contact",
+         ["Pour toute question sur cette politique ou sur les données traitées par l'extension : " + MAIL + "."]]
+      ],
+      permsHead: ["Permission", "Pourquoi elle est demandée"],
+      perms: [
+        "Conserve sur le poste la liste des bases lue sur le portail, les résultats, leur historique et les réglages.",
+        "L'historique de plusieurs milliers de bases sur treize mois dépasse le quota de 10 Mo du stockage local.",
+        "Ouvre en arrière-plan la page des bases du portail pour en lire la liste, puis la referme ; ouvre le rapport, les réglages et les pages ouvertes depuis les boutons du pied.",
+        "Exécute, dans l'onglet odoo.com de l'utilisateur, les lectures demandées avec sa session, lorsque celle-ci n'est pas transmise autrement.",
+        "Relance une campagne interrompue sur un grand nombre de bases et vérifie qu'elle avance.",
+        "Bouton « Copier pour e-mail » du rapport.",
+        "Le portail odoo.com et les bases Odoo Online du cabinet : les seuls services avec lesquels l'extension échange des données.",
+        "Hôtes optionnels, demandés domaine par domaine et seulement quand l'utilisateur ajoute lui-même une base Odoo hébergée hors Odoo Online. Jamais demandés autrement.",
+        "Scripts de contenu : ils lisent la liste des bases que la page du portail demande elle-même au serveur. Aucune requête n'est bloquée ni modifiée."
+      ]
+    },
+    nl: {
+      titre: "Privacybeleid",
+      sous: "Extensie « Suivi comptable Odoo — multi-bases » (Odoo-1), versie " + VERSION + " — laatst bijgewerkt: 14 december 2026",
+      langue: "Taal", fil: "‹ Suivi comptable Odoo", retourExt: "Pagina van de extensie", retourAccueil: "Alle extensies",
+      foi: "De Franse versie van dit beleid is de geldende tekst; de andere zijn vertalingen.",
+      resume: ["In het kort",
+        "De extensie leest tellers in de Odoo-databases van het kantoor en toont ze. Alles blijft in de browser van de werkpost. Er worden geen gegevens naar de ontwikkelaar of naar derden gestuurd. Er is geen reclame, geen publieksmeting, geen profilering en geen code die van elders wordt geladen."],
+      blocs: [
+        ["Wie deze extensie uitgeeft",
+         ["Ze wordt ontwikkeld en uitgegeven door " + CAB.nl + ", voor intern gebruik door haar teams. Contact: " + MAIL + "."]],
+        ["Wat de extensie doet",
+         ["Met de sessie die al in de browser open staat, bevraagt ze het portaal odoo.com en de Odoo-databases van het kantoor om er vijf tellers op te halen: ontwerpen, na te zien stukken, af te punten banktransacties, documenten in de Inbox en stukken uit de documentherkenning.",
+          "Ze schrijft niets in de databases: alle bewerkingen zijn leesbewerkingen."]],
+        ["De gegevens die ze leest",
+         ["Op het portaal odoo.com: de lijst van databases van het account — naam, adres, labels en aanmeldlink.",
+          "In elke database: het aantal boekingen per dagboek en per status, de namen van de dagboeken, de naam en het aantal vennootschappen, de Odoo-versie en het e-mailadres van de aangemelde gebruiker.",
+          "Ze leest geen bedragen, geen omschrijvingen van boekingen, geen namen van klanten of leveranciers en geen bijlagen."]],
+        ["Waar die gegevens bewaard worden",
+         ["In de lokale opslag van de browser, op de werkpost van de gebruiker. Er gaat niets naar een server van het kantoor, van de ontwikkelaar of van een derde. De enige gecontacteerde diensten zijn odoo.com en de Odoo-databases waarvan de gebruiker zelf het adres heeft ingevoerd.",
+          "De geschiedenis wordt degressief bewaard: dagelijkse details gedurende drie maanden, daarna één campagne per week tot dertien maanden."]],
+        ["Aanmeldgegevens van databases buiten Odoo Online",
+         ["Voor een database buiten Odoo Online (Odoo.sh of eigen server) kan de gebruiker een gebruikersnaam en een wachtwoord, of een Odoo-API-sleutel invoeren. Die waarden worden in leesbare vorm bewaard in de lokale opslag van de browser: een extensie beschikt over geen enkele kluis.",
+          "Ze dienen alleen om de sessie te openen op het ingevoerde adres en worden aan niemand anders doorgegeven. Een API-sleutel gekoppeld aan een gebruiker met alleen leesrechten verdient de voorkeur boven een wachtwoord: ze kan worden ingetrokken zonder het account te raken."]],
+        ["Gevraagde machtigingen en de reden voor elk", "PERMS"],
+        ["Wat de extensie niet doet",
+         "LISTE", ["Geen reclame, publieksmeting, profilering of tracker.",
+                   "Geen code die van een server wordt geladen: alle code zit in het pakket.",
+                   "Geen verkoop en geen doorgifte van gegevens aan derden.",
+                   "Geen gegevens gebruikt voor een doel dat vreemd is aan de extensie.",
+                   "Geen gegevens gebruikt om kredietwaardigheid te beoordelen of leningen toe te kennen.",
+                   "Geen enkele schrijfbewerking in de Odoo-databases."]],
+        ["Gegevens wissen of terughalen",
+         ["Via de Instellingen van de extensie kunnen alle gegevens naar een bestand worden geëxporteerd en opnieuw ingelezen — bijvoorbeeld bij het wisselen van werkpost.",
+          "De extensie verwijderen wist alles wat ze op de werkpost heeft bewaard, aanmeldgegevens inbegrepen."]],
+        ["Wijzigingen van dit beleid",
+         ["Elke wijziging wordt op deze pagina gepubliceerd, met haar datum. Het adres van de pagina verandert niet."]],
+        ["Contact",
+         ["Voor elke vraag over dit beleid of over de gegevens die de extensie verwerkt: " + MAIL + "."]]
+      ],
+      permsHead: ["Machtiging", "Waarom ze gevraagd wordt"],
+      perms: [
+        "Bewaart op de werkpost de lijst van databases die op het portaal is gelezen, de resultaten, hun geschiedenis en de instellingen.",
+        "De geschiedenis van duizenden databases over dertien maanden overschrijdt het quotum van 10 MB van de lokale opslag.",
+        "Opent op de achtergrond de databasepagina van het portaal om de lijst te lezen en sluit ze weer; opent het rapport, de instellingen en de pagina's achter de knoppen onderaan.",
+        "Voert in het odoo.com-tabblad van de gebruiker de gevraagde leesbewerkingen uit met zijn sessie, wanneer die niet anders wordt doorgegeven.",
+        "Hervat een onderbroken campagne over een groot aantal databases en controleert of ze vordert.",
+        "Knop « Kopiëren voor e-mail » van het rapport.",
+        "Het portaal odoo.com en de Odoo Online-databases van het kantoor: de enige diensten waarmee de extensie gegevens uitwisselt.",
+        "Optionele hosts, domein per domein gevraagd en alleen wanneer de gebruiker zelf een Odoo-database buiten Odoo Online toevoegt. Nooit anders gevraagd.",
+        "Content scripts: ze lezen de lijst van databases die de portaalpagina zelf bij de server opvraagt. Geen enkele aanvraag wordt geblokkeerd of gewijzigd."
+      ]
+    },
+    en: {
+      titre: "Privacy policy",
+      sous: "Extension “Suivi comptable Odoo — multi-bases” (Odoo-1), version " + VERSION + " — last updated: 14 December 2026",
+      langue: "Language", fil: "‹ Suivi comptable Odoo", retourExt: "Extension page", retourAccueil: "All extensions",
+      foi: "The French version of this policy is the authoritative text; the others are translations.",
+      resume: ["In short",
+        "The extension reads counters in the firm's Odoo databases and displays them. Everything stays in the browser on the workstation. No data is sent to the developer or to a third party. There is no advertising, no analytics, no profiling and no remotely loaded code."],
+      blocs: [
+        ["Who publishes this extension",
+         ["It is developed and published by " + CAB.en + ", for internal use by its teams. Contact: " + MAIL + "."]],
+        ["What the extension does",
+         ["Using the session already open in the browser, it queries the odoo.com portal and the firm's Odoo databases to collect five counters: draft entries, entries to check, bank transactions to reconcile, documents waiting in the Inbox, and entries from document recognition.",
+          "It writes nothing to the databases: every operation is a read."]],
+        ["The data it reads",
+         ["On the odoo.com portal: the account's list of databases — name, address, tags and connection link.",
+          "In each database: the number of entries per journal and per state, the names of the journals, the name and number of companies, the Odoo version, and the e-mail address of the signed-in user.",
+          "It reads no amounts, no entry descriptions, no customer or supplier names, and no attachments."]],
+        ["Where that data is kept",
+         ["In the browser's local storage, on the user's workstation. Nothing is sent to a server belonging to the firm, to the developer or to a third party. The only services contacted are odoo.com and the Odoo databases whose address the user has entered.",
+          "History is kept on a tapering basis: daily detail for three months, then one run per week up to thirteen months."]],
+        ["Credentials for databases hosted outside Odoo Online",
+         ["For a database hosted outside Odoo Online (Odoo.sh or own server), the user may enter a login and a password, or an Odoo API key. These values are stored in clear in the browser's local storage: an extension has no vault of its own.",
+          "They are used only to open the session at the address entered and are passed to no one else. An API key tied to a read-only user is preferable to a password: it can be revoked without touching the account."]],
+        ["Permissions requested, and why", "PERMS"],
+        ["What the extension does not do",
+         "LISTE", ["No advertising, analytics, profiling or tracker.",
+                   "No code loaded from a server: all code is in the package.",
+                   "No sale and no transfer of data to third parties.",
+                   "No data used for any purpose unrelated to the extension.",
+                   "No data used to assess creditworthiness or to grant loans.",
+                   "No writes to the Odoo databases."]],
+        ["Erasing or recovering the data",
+         ["The extension's Settings let the user export all of the data to a file and read it back in — before moving to another workstation, for instance.",
+          "Uninstalling the extension deletes everything it has kept on the workstation, credentials included."]],
+        ["Changes to this policy",
+         ["Any change will be published on this page, with its date. The address of the page does not change."]],
+        ["Contact",
+         ["For any question about this policy or about the data the extension handles: " + MAIL + "."]]
+      ],
+      permsHead: ["Permission", "Why it is requested"],
+      perms: [
+        "Keeps on the workstation the list of databases read from the portal, the results, their history and the settings.",
+        "The history of several thousand databases over thirteen months exceeds the 10 MB quota of local storage.",
+        "Opens the portal's databases page in the background to read the list, then closes it; opens the report, the settings and the pages behind the buttons at the foot.",
+        "Runs, in the user's odoo.com tab, the requested reads with their session, when that session is not passed on otherwise.",
+        "Resumes a run interrupted over a large number of databases and checks that it is progressing.",
+        "The report's “Copy for e-mail” button.",
+        "The odoo.com portal and the firm's Odoo Online databases: the only services the extension exchanges data with.",
+        "Optional hosts, requested domain by domain and only when the user themselves adds an Odoo database hosted outside Odoo Online. Never requested otherwise.",
+        "Content scripts: they read the list of databases that the portal page itself asks the server for. No request is blocked or modified."
+      ]
+    },
+    de: {
+      titre: "Datenschutzerklärung",
+      sous: "Erweiterung „Suivi comptable Odoo — multi-bases“ (Odoo-1), Version " + VERSION + " — zuletzt aktualisiert: 14. Dezember 2026",
+      langue: "Sprache", fil: "‹ Suivi comptable Odoo", retourExt: "Seite der Erweiterung", retourAccueil: "Alle Erweiterungen",
+      foi: "Maßgeblich ist die französische Fassung dieser Erklärung; die übrigen sind Übersetzungen.",
+      resume: ["Kurz gefasst",
+        "Die Erweiterung liest Zähler in den Odoo-Datenbanken der Kanzlei und zeigt sie an. Alles bleibt im Browser des Arbeitsplatzes. Es werden keine Daten an den Entwickler oder an Dritte gesendet. Es gibt keine Werbung, keine Reichweitenmessung, kein Profiling und keinen von außen geladenen Code."],
+      blocs: [
+        ["Wer diese Erweiterung herausgibt",
+         ["Sie wird von " + CAB.de + " entwickelt und herausgegeben, für den internen Gebrauch der eigenen Teams. Kontakt: " + MAIL + "."]],
+        ["Was die Erweiterung tut",
+         ["Mit der im Browser bereits geöffneten Sitzung fragt sie das Portal odoo.com und die Odoo-Datenbanken der Kanzlei ab, um fünf Zähler zu erheben: Entwürfe, zu prüfende Belege, abzustimmende Bankbewegungen, Dokumente in der Inbox und Belege aus der Dokumentenerkennung.",
+          "Sie schreibt nichts in die Datenbanken: alle Vorgänge sind Lesevorgänge."]],
+        ["Welche Daten sie liest",
+         ["Im Portal odoo.com: die Liste der Datenbanken des Kontos — Name, Adresse, Stichwörter und Anmeldelink.",
+          "In jeder Datenbank: die Zahl der Buchungen je Journal und Status, die Namen der Journale, Name und Anzahl der Gesellschaften, die Odoo-Version und die E-Mail-Adresse des angemeldeten Benutzers.",
+          "Sie liest keine Beträge, keine Buchungstexte, keine Namen von Kunden oder Lieferanten und keine Anhänge."]],
+        ["Wo diese Daten bleiben",
+         ["Im lokalen Speicher des Browsers, auf dem Arbeitsplatz des Benutzers. Nichts geht an einen Server der Kanzlei, des Entwicklers oder eines Dritten. Die einzigen angesprochenen Dienste sind odoo.com und die Odoo-Datenbanken, deren Adresse der Benutzer selbst eingetragen hat.",
+          "Der Verlauf wird abgestuft aufbewahrt: tägliche Einzelheiten über drei Monate, danach ein Durchlauf pro Woche bis zu dreizehn Monaten."]],
+        ["Zugangsdaten für Datenbanken außerhalb von Odoo Online",
+         ["Für eine Datenbank außerhalb von Odoo Online (Odoo.sh oder eigener Server) kann der Benutzer einen Benutzernamen und ein Passwort oder einen Odoo-API-Schlüssel eintragen. Diese Werte werden im Klartext im lokalen Speicher des Browsers abgelegt: eine Erweiterung verfügt über keinen Tresor.",
+          "Sie dienen allein dazu, die Sitzung unter der eingetragenen Adresse zu öffnen, und werden an niemanden sonst weitergegeben. Ein API-Schlüssel, der an einen Benutzer mit Leserecht gebunden ist, ist einem Passwort vorzuziehen: er lässt sich widerrufen, ohne das Konto anzutasten."]],
+        ["Angeforderte Berechtigungen und der Grund für jede", "PERMS"],
+        ["Was die Erweiterung nicht tut",
+         "LISTE", ["Keine Werbung, keine Reichweitenmessung, kein Profiling, keine Tracker.",
+                   "Kein von einem Server geladener Code: der gesamte Code liegt im Paket.",
+                   "Kein Verkauf und keine Weitergabe von Daten an Dritte.",
+                   "Keine Daten für einen Zweck, der dem Gegenstand der Erweiterung fremd ist.",
+                   "Keine Daten zur Beurteilung der Kreditwürdigkeit oder zur Vergabe von Krediten.",
+                   "Keinerlei Schreibvorgänge in den Odoo-Datenbanken."]],
+        ["Daten löschen oder zurückholen",
+         ["In den Einstellungen der Erweiterung lassen sich alle Daten in eine Datei exportieren und wieder einlesen — etwa vor einem Wechsel des Arbeitsplatzes.",
+          "Das Entfernen der Erweiterung löscht alles, was sie auf dem Arbeitsplatz aufbewahrt hat, einschließlich der Zugangsdaten."]],
+        ["Änderungen dieser Erklärung",
+         ["Jede Änderung wird auf dieser Seite veröffentlicht, mit ihrem Datum. Die Adresse der Seite ändert sich nicht."]],
+        ["Kontakt",
+         ["Für jede Frage zu dieser Erklärung oder zu den von der Erweiterung verarbeiteten Daten: " + MAIL + "."]]
+      ],
+      permsHead: ["Berechtigung", "Warum sie angefordert wird"],
+      perms: [
+        "Bewahrt auf dem Arbeitsplatz die im Portal gelesene Liste der Datenbanken, die Ergebnisse, deren Verlauf und die Einstellungen auf.",
+        "Der Verlauf mehrerer tausend Datenbanken über dreizehn Monate übersteigt das Kontingent von 10 MB des lokalen Speichers.",
+        "Öffnet im Hintergrund die Datenbankseite des Portals, um die Liste zu lesen, und schließt sie wieder; öffnet den Bericht, die Einstellungen und die Seiten hinter den Schaltflächen am Fuß.",
+        "Führt im odoo.com-Tab des Benutzers die angeforderten Lesevorgänge mit dessen Sitzung aus, wenn diese nicht anders weitergegeben wird.",
+        "Nimmt einen unterbrochenen Durchlauf über viele Datenbanken wieder auf und prüft, ob er vorankommt.",
+        "Schaltfläche „Für E-Mail kopieren“ des Berichts.",
+        "Das Portal odoo.com und die Odoo-Online-Datenbanken der Kanzlei: die einzigen Dienste, mit denen die Erweiterung Daten austauscht.",
+        "Optionale Hosts, Domain für Domain angefordert und nur dann, wenn der Benutzer selbst eine Odoo-Datenbank außerhalb von Odoo Online hinzufügt. Sonst nie angefordert.",
+        "Content Scripts: sie lesen die Liste der Datenbanken, die die Portalseite selbst beim Server anfragt. Keine Anfrage wird blockiert oder verändert."
+      ]
+    }
+  };
+
+  var params = new URLSearchParams(location.search);
+  var nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
+  var langue = T[params.get("lang")] ? params.get("lang") : (T[nav] ? nav : "fr");
+  var $ = function (id) { return document.getElementById(id); };
+
+  function ajouter(parent, balise, texte, classe) {
+    var e = document.createElement(balise);
+    if (texte) e.textContent = texte;
+    if (classe) e.className = classe;
+    parent.appendChild(e);
+    return e;
+  }
+
+  function rendre() {
+    var t = T[langue];
+    document.documentElement.lang = langue;
+    $("langue").value = langue;
+    document.title = t.titre + " — Suivi comptable Odoo";
+    $("titre").textContent = t.titre;
+    $("sous").textContent = t.sous;
+    $("libLangue").textContent = t.langue;
+    $("fil").textContent = t.fil;
+    $("retourExt").textContent = t.retourExt;
+    $("retourAccueil").textContent = t.retourAccueil;
+    $("foi").textContent = t.foi;
+
+    var c = $("corps");
+    c.innerHTML = "";
+    var r = ajouter(c, "div", null, "resume");
+    ajouter(r, "h2", t.resume[0]);
+    ajouter(r, "p", t.resume[1]);
+
+    t.blocs.forEach(function (b) {
+      ajouter(c, "h2", b[0]);
+      if (b[1] === "PERMS") {
+        var tb = ajouter(c, "table");
+        var tr = ajouter(ajouter(tb, "thead"), "tr");
+        t.permsHead.forEach(function (h) { ajouter(tr, "th", h); });
+        var tbody = ajouter(tb, "tbody");
+        PERMS.forEach(function (p, i) {
+          var l = ajouter(tbody, "tr");
+          ajouter(ajouter(l, "td"), "code", p);
+          ajouter(l, "td", t.perms[i]);
+        });
+      } else if (b[1] === "LISTE") {
+        var ul = ajouter(c, "ul");
+        b[2].forEach(function (x) { ajouter(ul, "li", x); });
+      } else {
+        b[1].forEach(function (x) { ajouter(c, "p", x); });
+      }
+    });
+  }
+
+  $("langue").addEventListener("change", function (e) {
+    langue = e.target.value;
+    params.set("lang", langue);
+    history.replaceState(null, "", "?" + params.toString());
+    rendre();
+  });
+
+  rendre();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+{
+ "reference": "Odoo-1",
+ "nom": "Suivi comptable Odoo",
+ "versions": [
+  {
+   "version": "1.17.0",
+   "date": "2026-12-14",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Bouton « Nouveautés » au pied de la fenêtre et du rapport : ce qui change à chaque version, dans votre langue.",
+     "Bouton « Signaler ou proposer » : nous adresser une erreur, une idée ou une question.",
+     "Après une mise à jour, un bandeau annonce ce qui change à la première ouverture. Vous pouvez le reporter au lendemain ou le masquer jusqu'à la prochaine version."
+    ],
+    "nl": [
+     "Knop « Nieuw » onderaan het venster en het rapport: wat er bij elke versie verandert, in uw taal.",
+     "Knop « Melden of voorstellen »: een fout, een idee of een vraag doorgeven.",
+     "Na een update kondigt een banner bij de eerste opening aan wat er verandert. U kunt hem uitstellen tot morgen of verbergen tot de volgende versie."
+    ],
+    "en": [
+     "A \"What's new\" button at the foot of the window and of the report: what changes in each version, in your language.",
+     "A \"Report or suggest\" button: send us a problem, an idea or a question.",
+     "After an update, a banner announces what has changed the first time you open the window. You can put it off until tomorrow or hide it until the next version."
+    ],
+    "de": [
+     "Schaltfläche „Neuerungen“ am Fuß des Fensters und des Berichts: was sich mit jeder Version ändert, in Ihrer Sprache.",
+     "Schaltfläche „Melden oder vorschlagen“: einen Fehler, eine Idee oder eine Frage an uns senden.",
+     "Nach einem Update kündigt ein Banner beim ersten Öffnen an, was sich ändert. Sie können ihn auf morgen verschieben oder bis zur nächsten Version ausblenden."
+    ]
+   }
+  },
+  {
+   "version": "1.16.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "L'interface existe aussi en allemand, à côté du français, du néerlandais et de l'anglais.",
+     "À l'ouverture, l'extension suit la langue du navigateur. Le réglage « Automatique » peut être remplacé par une langue fixe dans les Réglages."
+    ],
+    "nl": [
+     "De interface bestaat nu ook in het Duits, naast het Frans, het Nederlands en het Engels.",
+     "Bij het openen volgt de extensie de taal van de browser. De instelling « Automatisch » kan in de Instellingen door een vaste taal worden vervangen."
+    ],
+    "en": [
+     "The interface is now also available in German, alongside French, Dutch and English.",
+     "On opening, the extension follows the browser's language. The \"Automatic\" setting can be replaced by a fixed language in Settings."
+    ],
+    "de": [
+     "Die Oberfläche gibt es jetzt auch auf Deutsch, neben Französisch, Niederländisch und Englisch.",
+     "Beim Öffnen folgt die Erweiterung der Sprache des Browsers. Die Einstellung „Automatisch“ kann in den Einstellungen durch eine feste Sprache ersetzt werden."
+    ]
+   }
+  },
+  {
+   "version": "1.15.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvelle identité Auren : icône de la barre d'extensions et logo en tête des pages.",
+     "Sauvegarde dans les Réglages : export et import de la liste des bases, des résultats, de l'historique et des réglages."
+    ],
+    "nl": [
+     "Nieuwe Auren-identiteit: pictogram in de extensiebalk en logo bovenaan de pagina's.",
+     "Back-up in de Instellingen: export en import van de lijst van databanken, de resultaten, de geschiedenis en de instellingen."
+    ],
+    "en": [
+     "New Auren identity: toolbar icon and logo at the top of the pages.",
+     "Backup in Settings: export and import of the database list, the results, the history and the settings."
+    ],
+    "de": [
+     "Neue Auren-Identität: Symbol in der Erweiterungsleiste und Logo am Kopf der Seiten.",
+     "Sicherung in den Einstellungen: Export und Import der Liste der Datenbanken, der Ergebnisse, des Verlaufs und der Einstellungen."
+    ]
+   }
+  },
+  {
+   "version": "1.14.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Le fond des fenêtres reprend l'animation de marque, de Moore vers Auren.",
+     "Deux curseurs dans les Réglages en règlent l'intensité et la largeur ; à zéro, le fond disparaît."
+    ],
+    "nl": [
+     "De achtergrond van de vensters toont de merkanimatie, van Moore naar Auren.",
+     "Twee schuifregelaars in de Instellingen regelen de intensiteit en de breedte; op nul verdwijnt de achtergrond."
+    ],
+    "en": [
+     "The window background now shows the brand animation, from Moore to Auren.",
+     "Two sliders in Settings control its strength and its width; at zero the background disappears."
+    ],
+    "de": [
+     "Der Hintergrund der Fenster zeigt die Markenanimation von Moore zu Auren.",
+     "Zwei Regler in den Einstellungen steuern Intensität und Breite; bei null verschwindet der Hintergrund."
+    ]
+   }
+  },
+  {
+   "version": "1.13.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Les étiquettes se combinent en ET et en OU dans une même sélection : clics successifs pour obligatoire, alternative, exclue, puis neutre.",
+     "Un encadré en tête du panneau rappelle en permanence ce que signifie chaque couleur."
+    ],
+    "nl": [
+     "Labels kunnen in één selectie met EN en OF worden gecombineerd: opeenvolgende klikken voor verplicht, alternatief, uitgesloten en dan neutraal.",
+     "Een kader bovenaan het paneel toont permanent wat elke kleur betekent."
+    ],
+    "en": [
+     "Tags can be combined with AND and OR in a single selection: successive clicks for required, alternative, excluded, then neutral.",
+     "A box at the top of the panel shows at all times what each colour means."
+    ],
+    "de": [
+     "Stichwörter lassen sich in einer Auswahl mit UND und ODER verbinden: aufeinanderfolgende Klicks für erforderlich, alternativ, ausgeschlossen und dann neutral.",
+     "Ein Kasten am Kopf des Bereichs zeigt dauerhaft, was jede Farbe bedeutet."
+    ]
+   }
+  },
+  {
+   "version": "1.12.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Le filtre par étiquettes s'applique aux chiffres déjà relevés : consulter un portefeuille n'oblige plus à relancer une analyse.",
+     "Le rapport suit le même filtre, tableaux et courbes compris."
+    ],
+    "nl": [
+     "De filter op labels geldt ook voor de reeds verzamelde cijfers: een portefeuille raadplegen vraagt geen nieuwe analyse meer.",
+     "Het rapport volgt dezelfde filter, tabellen en grafieken inbegrepen."
+    ],
+    "en": [
+     "The tag filter now applies to figures already collected: looking at a portfolio no longer means running the analysis again.",
+     "The report follows the same filter, tables and charts included."
+    ],
+    "de": [
+     "Der Stichwortfilter gilt auch für die bereits erhobenen Zahlen: ein Portfolio ansehen erfordert keine neue Analyse mehr.",
+     "Der Bericht folgt demselben Filter, einschließlich Tabellen und Kurven."
+    ]
+   }
+  },
+  {
+   "version": "1.11.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Une étiquette peut être exclue : les bases qui la portent sont écartées, même si elles répondent au reste du filtre.",
+     "Un sélecteur OU / ET commande la lecture des étiquettes retenues."
+    ],
+    "nl": [
+     "Een label kan worden uitgesloten: databanken met dat label vallen weg, ook als ze aan de rest van de filter voldoen.",
+     "Een keuze OF / EN bepaalt hoe de gekozen labels worden gelezen."
+    ],
+    "en": [
+     "A tag can be excluded: databases carrying it are left out, even when they match the rest of the filter.",
+     "An OR / AND selector controls how the chosen tags are read."
+    ],
+    "de": [
+     "Ein Stichwort kann ausgeschlossen werden: Datenbanken damit fallen weg, auch wenn sie dem übrigen Filter entsprechen.",
+     "Eine Auswahl ODER / UND bestimmt, wie die gewählten Stichwörter gelesen werden."
+    ]
+   }
+  },
+  {
+   "version": "1.10.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "La liste des bases est lue à la source plutôt qu'à l'écran : quelques secondes au lieu de plusieurs minutes, et plus aucune base oubliée sur les grands parcs."
+    ],
+    "nl": [
+     "De lijst van databanken wordt bij de bron gelezen in plaats van op het scherm: enkele seconden in plaats van meerdere minuten, en geen enkele databank wordt nog vergeten bij grote aantallen."
+    ],
+    "en": [
+     "The database list is read at source rather than off the screen: a few seconds instead of several minutes, and no database is missed on large estates."
+    ],
+    "de": [
+     "Die Liste der Datenbanken wird an der Quelle statt am Bildschirm gelesen: wenige Sekunden statt mehrerer Minuten, und bei großen Beständen fehlt keine Datenbank mehr."
+    ]
+   }
+  },
+  {
+   "version": "1.9.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Détection complète même lorsque le portail n'affiche qu'une dizaine de lignes à la fois."
+    ],
+    "nl": [
+     "Volledige detectie, ook wanneer het portaal maar een tiental lijnen tegelijk toont."
+    ],
+    "en": [
+     "Full detection even when the portal only displays about ten rows at a time."
+    ],
+    "de": [
+     "Vollständige Erkennung, auch wenn das Portal nur etwa zehn Zeilen auf einmal anzeigt."
+    ]
+   }
+  },
+  {
+   "version": "1.8.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Quand Odoo limite le débit, l'analyse ralentit puis reprend au lieu de s'arrêter en erreur. La pause et son décompte s'affichent dans la barre d'état."
+    ],
+    "nl": [
+     "Wanneer Odoo het tempo begrenst, vertraagt de analyse en hervat ze, in plaats van met een fout te stoppen. De pauze en het aftellen staan in de statusbalk."
+    ],
+    "en": [
+     "When Odoo throttles requests, the analysis slows down and resumes instead of failing. The pause and its countdown appear in the status bar."
+    ],
+    "de": [
+     "Wenn Odoo die Last begrenzt, wird die Analyse langsamer und läuft weiter, statt mit einem Fehler abzubrechen. Pause und Countdown erscheinen in der Statusleiste."
+    ]
+   }
+  },
+  {
+   "version": "1.7.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Case « Relire la liste des bases » à côté du filtre : force l'interrogation d'odoo.com avant l'analyse, au lieu de reprendre la liste mémorisée."
+    ],
+    "nl": [
+     "Vakje « Lijst van databanken opnieuw lezen » naast de filter: bevraagt odoo.com vóór de analyse in plaats van de bewaarde lijst te hergebruiken."
+    ],
+    "en": [
+     "A \"Re-read the database list\" box next to the filter: queries odoo.com before the analysis instead of reusing the stored list."
+    ],
+    "de": [
+     "Kästchen „Liste der Datenbanken neu einlesen“ neben dem Filter: fragt odoo.com vor der Analyse ab, statt die gespeicherte Liste zu verwenden."
+    ]
+   }
+  },
+  {
+   "version": "1.6.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Les bases saisies à la main acceptent un identifiant et un mot de passe, ou une clé d'API, pour les serveurs qui ne passent pas par le portail Odoo.",
+     "Bouton « Tester » dans les Réglages : la connexion est éprouvée sur-le-champ."
+    ],
+    "nl": [
+     "Handmatig ingevoerde databanken aanvaarden een gebruikersnaam en een wachtwoord, of een API-sleutel, voor servers die niet via het Odoo-portaal lopen.",
+     "Knop « Testen » in de Instellingen: de verbinding wordt meteen uitgeprobeerd."
+    ],
+    "en": [
+     "Manually entered databases accept a login and a password, or an API key, for servers that do not go through the Odoo portal.",
+     "A \"Test\" button in Settings tries the connection straight away."
+    ],
+    "de": [
+     "Von Hand eingetragene Datenbanken nehmen einen Benutzernamen und ein Passwort oder einen API-Schlüssel an, für Server außerhalb des Odoo-Portals.",
+     "Schaltfläche „Testen“ in den Einstellungen: die Verbindung wird sofort geprüft."
+    ]
+   }
+  },
+  {
+   "version": "1.5.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Toutes les colonnes du rapport se trient, sous-colonnes « br », « rév » et « rap » comprises.",
+     "Le nom de chaque base y est un lien qui ouvre la base dans un nouvel onglet."
+    ],
+    "nl": [
+     "Alle kolommen van het rapport zijn sorteerbaar, de subkolommen « ontw », « nzn » en « asl » inbegrepen.",
+     "De naam van elke databank is er een link die de databank in een nieuw tabblad opent."
+    ],
+    "en": [
+     "Every report column can be sorted, including the \"dr\", \"chk\" and \"rec\" sub-columns.",
+     "Each database name is a link that opens the database in a new tab."
+    ],
+    "de": [
+     "Alle Spalten des Berichts lassen sich sortieren, auch die Unterspalten „Entw“, „prf“ und „abst“.",
+     "Der Name jeder Datenbank ist dort ein Link, der die Datenbank in einem neuen Tab öffnet."
+    ]
+   }
+  },
+  {
+   "version": "1.4.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Deux régimes de fonctionnement : normal jusqu'à environ 3 000 bases, technique pour les grands parcs.",
+     "Sélecteur de période sur les graphiques : 2 semaines, 1 mois, 3 mois, 1 an."
+    ],
+    "nl": [
+     "Twee werkwijzen: normaal tot ongeveer 3 000 databanken, technisch voor grote aantallen.",
+     "Periodekeuze op de grafieken: 2 weken, 1 maand, 3 maanden, 1 jaar."
+    ],
+    "en": [
+     "Two running modes: normal up to about 3,000 databases, technical for large estates.",
+     "A period selector on the charts: 2 weeks, 1 month, 3 months, 1 year."
+    ],
+    "de": [
+     "Zwei Betriebsarten: normal bis etwa 3 000 Datenbanken, technisch für große Bestände.",
+     "Zeitraumauswahl bei den Grafiken: 2 Wochen, 1 Monat, 3 Monate, 1 Jahr."
+    ]
+   }
+  },
+  {
+   "version": "1.3.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Colonne « Carte » pour les cartes de crédit, jusque-là comptées dans « Autres ».",
+     "Le rapprochement s'affiche dans les colonnes Banque et Carte, en troisième chiffre.",
+     "Champ de filtre sur le nom, l'adresse et les étiquettes, insensible aux accents.",
+     "L'affichage est retrouvé tel qu'il était à la fermeture de la fenêtre : défilement, filtre, tri, lignes dépliées."
+    ],
+    "nl": [
+     "Kolom « Kaart » voor de kredietkaarten, tot dan geteld onder « Andere ».",
+     "De aansluiting staat in de kolommen Bank en Kaart, als derde cijfer.",
+     "Filterveld op naam, adres en labels, ongevoelig voor accenten.",
+     "De weergave keert terug zoals bij het sluiten van het venster: scrolpositie, filter, sortering, opengeklapte lijnen."
+    ],
+    "en": [
+     "A \"Card\" column for credit cards, until now counted under \"Other\".",
+     "Reconciliation appears in the Bank and Card columns, as a third figure.",
+     "A filter field on name, address and tags, insensitive to accents.",
+     "The view comes back as it was when the window was closed: scroll position, filter, sorting, expanded rows."
+    ],
+    "de": [
+     "Spalte „Karte“ für Kreditkarten, bisher unter „Andere“ gezählt.",
+     "Die Abstimmung erscheint als dritte Zahl in den Spalten Bank und Karte.",
+     "Filterfeld für Name, Adresse und Stichwörter, ohne Rücksicht auf Akzente.",
+     "Die Ansicht kehrt so zurück, wie sie beim Schließen des Fensters war: Bildlauf, Filter, Sortierung, aufgeklappte Zeilen."
+    ]
+   }
+  },
+  {
+   "version": "1.2.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Transactions bancaires non rapprochées, et documents Inbox comptés jusque dans les sous-dossiers.",
+     "Interface en français, néerlandais et anglais."
+    ],
+    "nl": [
+     "Niet-aangesloten bankverrichtingen, en Inbox-documenten tot in de submappen geteld.",
+     "Interface in het Frans, het Nederlands en het Engels."
+    ],
+    "en": [
+     "Unreconciled bank transactions, and Inbox documents counted down to sub-folders.",
+     "Interface in French, Dutch and English."
+    ],
+    "de": [
+     "Nicht abgestimmte Bankbewegungen, und Inbox-Dokumente bis in die Unterordner gezählt.",
+     "Oberfläche auf Französisch, Niederländisch und Englisch."
+    ]
+   }
+  },
+  {
+   "version": "1.1.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "L'analyse se poursuit fenêtre fermée et survit au redémarrage du navigateur.",
+     "Détection des bases et de leurs étiquettes depuis odoo.com, et filtre par étiquettes."
+    ],
+    "nl": [
+     "De analyse loopt door met gesloten venster en overleeft het herstarten van de browser.",
+     "Detectie van de databanken en hun labels vanaf odoo.com, met filter op labels."
+    ],
+    "en": [
+     "The analysis carries on with the window closed and survives a browser restart.",
+     "Databases and their tags are detected from odoo.com, with a tag filter."
+    ],
+    "de": [
+     "Die Analyse läuft bei geschlossenem Fenster weiter und übersteht einen Neustart des Browsers.",
+     "Erkennung der Datenbanken und ihrer Stichwörter über odoo.com, mit Stichwortfilter."
+    ]
+   }
+  },
+  {
+   "version": "1.0.0",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Première version : brouillons par type de journal, pièces à réviser, pièces OCR et documents Inbox, sur toutes les bases.",
+     "Rapport en page pleine, export HTML, CSV et impression."
+    ],
+    "nl": [
+     "Eerste versie: ontwerpen per journaaltype, na te zien stukken, OCR-stukken en Inbox-documenten, op alle databanken.",
+     "Rapport op volledige pagina, export naar HTML, CSV en afdruk."
+    ],
+    "en": [
+     "First version: drafts by journal type, documents to check, OCR documents and Inbox documents, across every database.",
+     "Full-page report, HTML and CSV export, printing."
+    ],
+    "de": [
+     "Erste Version: Entwürfe nach Journaltyp, zu prüfende Belege, OCR-Belege und Inbox-Dokumente, über alle Datenbanken.",
+     "Bericht als ganze Seite, Export als HTML und CSV, Druck."
+    ]
+   }
+  }
+ ],
+ "modeEmploi": {
+  "version": "1.17.0",
+  "adresse": "https://github.com/bfc-ext/bfc-ext.github.io/releases/download/odoo-1-1.17.0/",
+  "fichiers": {
+   "fr": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_17_0.pdf",
+   "nl": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_17_0_NL.pdf",
+   "en": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_17_0_EN.pdf",
+   "de": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_17_0_DE.pdf"
+  }
+ },
+ "equipe": "Fabian BOSTEM - Alain HACON - Robert GUIAUX - Loïc GIOT - Bertrand NOEZ"
+}

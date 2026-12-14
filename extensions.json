@@ -18,7 +18,7 @@
    "reference": "Odoo-1",
    "dossier": "odoo-1",
    "nom": "Suivi comptable Odoo",
-   "politique": null
+   "politique": "https://bfc-ext.github.io/odoo-1/confidentialite/"
   },
   {
    "reference": "AP-11",
