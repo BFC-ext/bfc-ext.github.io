@@ -24,7 +24,7 @@
    "reference": "AP-11",
    "dossier": "ap-11",
    "nom": "Outils AP",
-   "politique": null
+   "politique": "https://bfc-ext.github.io/ap-11/confidentialite/"
   },
   {
    "reference": "AP-10",

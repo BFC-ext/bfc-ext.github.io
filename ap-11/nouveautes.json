@@ -1,0 +1,324 @@
+{
+ "reference": "AP-11",
+ "nom": "Outils AP",
+ "versions": [
+  {
+   "version": "1.12.0",
+   "date": "2026-12-14",
+   "textes": {
+    "fr": [
+     "Deux liens au pied du panneau, à côté de la version : « Nouveautés » ouvre la page de l'extension (nouveautés de chaque version, mode d'emploi en PDF) ; « Signaler ou proposer » ouvre le formulaire de retours.",
+     "Après chaque mise à jour, un bandeau en tête du panneau annonce la nouvelle version : la voir, se la faire rappeler demain, ou ne plus l'afficher jusqu'à la prochaine."
+    ],
+    "nl": [
+     "Twee links onderaan het paneel, naast de versie: „Nieuw” opent de pagina van de extensie (nieuwigheden per versie, handleiding in pdf); „Melden of voorstellen” opent het feedbackformulier.",
+     "Na elke update meldt een balk bovenaan het paneel de nieuwe versie: bekijken, morgen opnieuw herinneren, of niet meer tonen tot de volgende."
+    ],
+    "en": [
+     "Two links at the foot of the panel, next to the version: “What's new” opens the extension's page (what's new in each version, user guide as a PDF); “Report or suggest” opens the feedback form.",
+     "After each update, a banner at the top of the panel announces the new version: see it, be reminded tomorrow, or hide it until the next one."
+    ],
+    "de": [
+     "Zwei Links am Fuß des Panels, neben der Version: „Neuerungen“ öffnet die Seite der Erweiterung (Neuerungen jeder Version, Bedienungsanleitung als PDF); „Melden oder vorschlagen“ öffnet das Rückmeldeformular.",
+     "Nach jedem Update kündigt ein Banner oben im Panel die neue Version an: ansehen, morgen erinnern oder bis zur nächsten nicht mehr anzeigen."
+    ]
+   }
+  },
+  {
+   "version": "1.11.0",
+   "date": "2026-12-04",
+   "textes": {
+    "fr": [
+     "Outils AP est prêt pour le Chrome Web Store : nom et description dans les quatre langues.",
+     "Mode d'emploi : installation depuis le Chrome Web Store, et passage de l'installation actuelle à celle du store sans perdre ses données."
+    ],
+    "nl": [
+     "Outils AP is klaar voor de Chrome Web Store: naam en beschrijving in de vier talen.",
+     "Handleiding: installatie vanuit de Chrome Web Store, en overstap van de huidige installatie naar die van de store zonder gegevensverlies."
+    ],
+    "en": [
+     "Outils AP is ready for the Chrome Web Store: name and description in all four languages.",
+     "User guide: installing from the Chrome Web Store, and moving from the current installation to the store one without losing data."
+    ],
+    "de": [
+     "Outils AP ist bereit für den Chrome Web Store: Name und Beschreibung in den vier Sprachen.",
+     "Bedienungsanleitung: Installation aus dem Chrome Web Store und Umstieg von der aktuellen Installation auf die aus dem Store ohne Datenverlust."
+    ]
+   }
+  },
+  {
+   "version": "1.10.0",
+   "textes": {
+    "fr": [
+     "Mail du forfait : l'envoi par Outlook devient une option des Paramètres, désactivée par défaut ; l'envoi passe alors par AdminPulse.",
+     "Mail du forfait : en mode essai, quand l'adresse des essais manque, la raison du bouton grisé est dite, avec un lien vers les Paramètres."
+    ],
+    "nl": [
+     "Mail van het forfait: verzenden via Outlook wordt een optie in de Instellingen, standaard uitgeschakeld; de mail gaat dan via AdminPulse.",
+     "Mail van het forfait: in testmodus zonder testadres wordt de reden van de grijze knop vermeld, met een link naar de Instellingen."
+    ],
+    "en": [
+     "Flat fee email: sending through Outlook becomes an option in Settings, off by default; the email is then sent through AdminPulse.",
+     "Flat fee email: in test mode without a test address, the reason the send button is greyed out is shown, with a link to Settings."
+    ],
+    "de": [
+     "E-Mail zur Pauschale: der Versand über Outlook wird eine Option in den Einstellungen, standardmäßig aus; die E-Mail geht dann über AdminPulse.",
+     "E-Mail zur Pauschale: im Testmodus ohne Testadresse wird der Grund für die ausgegraute Schaltfläche angezeigt, mit einem Link zu den Einstellungen."
+    ]
+   }
+  },
+  {
+   "version": "1.9.0",
+   "textes": {
+    "fr": [
+     "Mail du forfait : envoi par AdminPulse, depuis la tâche de facturation du forfait du dossier, après contrôle des montants et confirmation.",
+     "Le mode essai est actif par défaut : le mail part à l'adresse des essais, rien n'est clôturé ni noté.",
+     "C'est le seul endroit où Outils AP écrit dans AdminPulse : la tâche de facturation du forfait."
+    ],
+    "nl": [
+     "Mail van het forfait: verzending via AdminPulse, vanuit de factureringstaak van het forfait van het dossier, na controle van de bedragen en bevestiging.",
+     "De testmodus staat standaard aan: de mail gaat naar het testadres, niets wordt afgesloten of genoteerd.",
+     "Dit is de enige plaats waar Outils AP in AdminPulse schrijft: de factureringstaak van het forfait."
+    ],
+    "en": [
+     "Flat fee email: sending through AdminPulse, from the client's flat fee billing task, after the amounts are checked and confirmed.",
+     "Test mode is on by default: the email goes to the test address, nothing is closed or recorded.",
+     "This is the only place where Outils AP writes to AdminPulse: the flat fee billing task."
+    ],
+    "de": [
+     "E-Mail zur Pauschale: Versand über AdminPulse, aus der Abrechnungsaufgabe der Pauschale der Akte, nach Prüfung der Beträge und Bestätigung.",
+     "Der Testmodus ist standardmäßig aktiv: die E-Mail geht an die Testadresse, nichts wird abgeschlossen oder vermerkt.",
+     "Dies ist die einzige Stelle, an der Outils AP in AdminPulse schreibt: die Abrechnungsaufgabe der Pauschale."
+    ]
+   }
+  },
+  {
+   "version": "1.8.0",
+   "textes": {
+    "fr": [
+     "Nouvel outil, Mail du forfait : il retrouve le forfait validé du dossier et prépare le mail qui l'annonce au client, dans sa langue.",
+     "L'envoi confirmé est noté sur le forfait validé."
+    ],
+    "nl": [
+     "Nieuwe tool, Mail van het forfait: hij vindt het gevalideerde forfait van het dossier terug en maakt de mail klaar die het aan de klant meldt, in zijn taal.",
+     "De bevestigde verzending wordt bij het gevalideerde forfait genoteerd."
+    ],
+    "en": [
+     "New tool, Flat fee email: it finds the client's validated flat fee and prepares the email announcing it to the client, in the client's language.",
+     "A confirmed sending is recorded on the validated flat fee."
+    ],
+    "de": [
+     "Neues Werkzeug, E-Mail zur Pauschale: es findet die bestätigte Pauschale der Akte und bereitet die E-Mail vor, die sie dem Mandanten in seiner Sprache mitteilt.",
+     "Der bestätigte Versand wird bei der bestätigten Pauschale vermerkt."
+    ]
+   }
+  },
+  {
+   "version": "1.7.0",
+   "textes": {
+    "fr": [
+     "Forfait complet : chaque forfait validé porte aussi le forfait et le forfait IT additionnés, le montant de l'année pour le client.",
+     "Forfait du dossier affiche le forfait complet et son détail sous la validation."
+    ],
+    "nl": [
+     "Volledig forfait: elk gevalideerd forfait bevat ook het forfait en het IT-forfait samen, het jaarbedrag voor de klant.",
+     "Forfait van het dossier toont het volledige forfait en de opbouw ervan onder de validatie."
+    ],
+    "en": [
+     "Full flat fee: each validated flat fee also carries the flat fee and the IT flat fee added together, the client's amount for the year.",
+     "Client flat fee shows the full flat fee and its breakdown under the validation."
+    ],
+    "de": [
+     "Gesamtpauschale: jede bestätigte Pauschale enthält auch Pauschale und IT-Pauschale zusammen, den Jahresbetrag für den Mandanten.",
+     "Pauschale der Akte zeigt die Gesamtpauschale und ihre Aufschlüsselung unter der Bestätigung."
+    ]
+   }
+  },
+  {
+   "version": "1.6.0",
+   "textes": {
+    "fr": [
+     "Le forfait validé est rattaché au client par son numéro de client et son numéro d'entreprise, avec le détail du calcul et l'historique des validations.",
+     "Lettres de mission : nouveau bouton « Reprendre le forfait validé » ; une fois choisi, ce montant reste coché en priorité. Les autres sources du forfait restent proposées."
+    ],
+    "nl": [
+     "Het gevalideerde forfait wordt aan de klant gekoppeld via zijn klantnummer en ondernemingsnummer, met de berekening en de geschiedenis van de validaties.",
+     "Opdrachtbrieven: nieuwe knop „Reprendre le forfait validé” (tool in het Frans); eenmaal gekozen blijft dat bedrag bij voorrang aangevinkt. De andere bronnen van het forfait blijven beschikbaar."
+    ],
+    "en": [
+     "The validated flat fee is linked to the client by client number and company number, with the calculation details and the history of validations.",
+     "Engagement letters: new “Reprendre le forfait validé” button (tool in French); once chosen, that amount stays ticked first. The other flat fee sources are still offered."
+    ],
+    "de": [
+     "Die bestätigte Pauschale wird über Kundennummer und Unternehmensnummer mit dem Mandanten verknüpft, mit den Einzelheiten der Berechnung und dem Verlauf der Bestätigungen.",
+     "Auftragsschreiben: neue Schaltfläche „Reprendre le forfait validé“ (Werkzeug auf Französisch); einmal gewählt, bleibt dieser Betrag vorrangig angekreuzt. Die anderen Quellen der Pauschale bleiben verfügbar."
+    ]
+   }
+  },
+  {
+   "version": "1.5.0",
+   "textes": {
+    "fr": [
+     "Devis : « Lire la fiche du dossier AdminPulse » reprend aussi l'adresse, le contact et l'e-mail du client."
+    ],
+    "nl": [
+     "Offertes: „De fiche van het AdminPulse-dossier lezen” neemt ook het adres, de contactpersoon en het e-mailadres van de klant over."
+    ],
+    "en": [
+     "Quotes: “Read the AdminPulse client record” now also takes the client's address, contact person and email."
+    ],
+    "de": [
+     "Angebote: „Die Akte des AdminPulse-Mandanten lesen“ übernimmt auch Adresse, Kontaktperson und E-Mail des Mandanten."
+    ]
+   }
+  },
+  {
+   "version": "1.4.0",
+   "textes": {
+    "fr": [
+     "Devis : le Modèle 21 devient obsolète ; il reste consultable à titre informatif, mais ses devis ne s'enregistrent plus et ne passent plus à la lettre de mission."
+    ],
+    "nl": [
+     "Offertes: Model 21 is verouderd; het blijft ter informatie beschikbaar, maar offertes op dat model worden niet meer bewaard en gaan niet meer naar de opdrachtbrief."
+    ],
+    "en": [
+     "Quotes: Template 21 is now obsolete; it can still be viewed for information, but its quotes can no longer be saved or used for an engagement letter."
+    ],
+    "de": [
+     "Angebote: Modell 21 ist veraltet; es bleibt zur Information verfügbar, aber Angebote nach diesem Modell werden nicht mehr gespeichert und gehen nicht mehr in das Auftragsschreiben ein."
+    ]
+   }
+  },
+  {
+   "version": "1.3.2",
+   "corrective": true,
+   "textes": {
+    "fr": [
+     "Lettres de mission : « Générer la lettre (Word) » s'arrêtait sur « Failed to fetch ». Corrigé."
+    ],
+    "nl": [
+     "Opdrachtbrieven: „Générer la lettre (Word)” stopte met „Failed to fetch”. Verholpen."
+    ],
+    "en": [
+     "Engagement letters: “Générer la lettre (Word)” stopped with “Failed to fetch”. Fixed."
+    ],
+    "de": [
+     "Auftragsschreiben: „Générer la lettre (Word)“ brach mit „Failed to fetch“ ab. Behoben."
+    ]
+   }
+  },
+  {
+   "version": "1.3.1",
+   "corrective": true,
+   "textes": {
+    "fr": [
+     "Lettres de mission : la reprise de la fiche du dossier restait sur « Lecture de la page… ». Corrigé."
+    ],
+    "nl": [
+     "Opdrachtbrieven: het overnemen van de fiche van het dossier bleef hangen op „Lecture de la page…”. Verholpen."
+    ],
+    "en": [
+     "Engagement letters: reading the client record stayed stuck on “Lecture de la page…”. Fixed."
+    ],
+    "de": [
+     "Auftragsschreiben: das Übernehmen der Akte blieb bei „Lecture de la page…“ stehen. Behoben."
+    ]
+   }
+  },
+  {
+   "version": "1.3.0",
+   "textes": {
+    "fr": [
+     "Forfait du dossier : « Valider ce forfait » garde le forfait retenu pour le dossier.",
+     "Lettres de mission : le forfait validé est proposé comme une ligne de plus parmi les choix du forfait annuel."
+    ],
+    "nl": [
+     "Forfait van het dossier: „Dit forfait valideren” bewaart het gekozen forfait voor het dossier.",
+     "Opdrachtbrieven: het gevalideerde forfait wordt voorgesteld als extra regel bij de keuzes voor het jaarforfait."
+    ],
+    "en": [
+     "Client flat fee: “Validate this fee” keeps the chosen flat fee for the client.",
+     "Engagement letters: the validated flat fee is offered as one more line among the annual flat fee choices."
+    ],
+    "de": [
+     "Pauschale der Akte: „Diese Pauschale bestätigen“ speichert die gewählte Pauschale für die Akte.",
+     "Auftragsschreiben: die bestätigte Pauschale wird als zusätzliche Zeile bei der Wahl der Jahrespauschale angeboten."
+    ]
+   }
+  },
+  {
+   "version": "1.2.0",
+   "textes": {
+    "fr": [
+     "Nouvel outil, Lettres de mission : la lettre en Word, d'après la fiche AdminPulse du dossier.",
+     "« Reprendre un devis » affiche la liste des devis enregistrés, ceux du client en tête : plus de fichier à échanger entre Devis et Lettres de mission.",
+     "Mode d'emploi en néerlandais, anglais et allemand."
+    ],
+    "nl": [
+     "Nieuwe tool, Opdrachtbrieven: de brief in Word, op basis van de AdminPulse-fiche van het dossier.",
+     "„Reprendre un devis” toont de lijst van bewaarde offertes, die van de klant bovenaan: geen bestand meer uit te wisselen tussen Offertes en Opdrachtbrieven.",
+     "Handleiding in het Nederlands, Engels en Duits."
+    ],
+    "en": [
+     "New tool, Engagement letters: the letter in Word, from the client's AdminPulse record.",
+     "“Reprendre un devis” lists the saved quotes, the client's first: no more file to pass between Quotes and Engagement letters.",
+     "User guide in Dutch, English and German."
+    ],
+    "de": [
+     "Neues Werkzeug, Auftragsschreiben: das Schreiben in Word, aus der AdminPulse-Akte des Mandanten.",
+     "„Reprendre un devis“ zeigt die gespeicherten Angebote, die des Mandanten zuerst: keine Datei mehr zwischen Angebote und Auftragsschreiben auszutauschen.",
+     "Bedienungsanleitung auf Niederländisch, Englisch und Deutsch."
+    ]
+   }
+  },
+  {
+   "version": "1.1.0",
+   "textes": {
+    "fr": [
+     "Nouvel outil, Devis : les devis d'honoraires d'après les modèles du cabinet, ouverts dans un onglet, pour le dossier suivi."
+    ],
+    "nl": [
+     "Nieuwe tool, Offertes: erelonenoffertes volgens de modellen van het kantoor, geopend in een tabblad, voor het gevolgde dossier."
+    ],
+    "en": [
+     "New tool, Quotes: fee quotes based on the firm's templates, opened in a tab, for the client being followed."
+    ],
+    "de": [
+     "Neues Werkzeug, Angebote: Honorarangebote nach den Vorlagen der Kanzlei, in einem Tab geöffnet, für die verfolgte Akte."
+    ]
+   }
+  },
+  {
+   "version": "1.0.0",
+   "textes": {
+    "fr": [
+     "Première version : un panneau latéral qui suit la fiche client affichée dans AdminPulse et réunit les outils qui travaillent sur ce dossier.",
+     "Premier outil, Forfait du dossier : le forfait mensuel d'après les prestations, les factures et le temps estimé des pièces d'Odoo."
+    ],
+    "nl": [
+     "Eerste versie: een zijpaneel dat de klantenfiche volgt die in AdminPulse wordt getoond en de tools bundelt die op dat dossier werken.",
+     "Eerste tool, Forfait van het dossier: het maandelijkse forfait op basis van de prestaties, de facturen en de geraamde tijd van de Odoo-boekingen."
+    ],
+    "en": [
+     "First version: a side panel that follows the client record shown in AdminPulse and gathers the tools that work on that client.",
+     "First tool, Client flat fee: the monthly flat fee from time entries, invoices and the estimated time of the Odoo entries."
+    ],
+    "de": [
+     "Erste Version: ein Seitenpanel, das der in AdminPulse angezeigten Mandantenakte folgt und die Werkzeuge bündelt, die mit dieser Akte arbeiten.",
+     "Erstes Werkzeug, Pauschale der Akte: die monatliche Pauschale aus Leistungen, Rechnungen und der geschätzten Zeit der Odoo-Buchungen."
+    ]
+   }
+  }
+ ],
+ "modeEmploi": {
+  "version": "1.12.0",
+  "adresse": "https://github.com/bfc-ext/bfc-ext.github.io/releases/download/ap-11-1.12.0/",
+  "fichiers": {
+   "fr": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_12_0.pdf",
+   "nl": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_12_0_NL.pdf",
+   "en": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_12_0_EN.pdf",
+   "de": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_12_0_DE.pdf"
+  }
+ },
+ "equipe": "Fabian BOSTEM - Alain HACON - Robert GUIAUX - Loïc GIOT - Bertrand NOEZ"
+}
