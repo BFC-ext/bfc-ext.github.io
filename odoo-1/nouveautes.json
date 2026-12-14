@@ -398,7 +398,6 @@
  ],
  "modeEmploi": {
   "version": "1.17.0",
-  "adresse": "https://github.com/bfc-ext/bfc-ext.github.io/releases/download/odoo-1-1.17.0/",
   "fichiers": {
    "fr": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_17_0.pdf",
    "nl": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_17_0_NL.pdf",
