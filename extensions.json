@@ -30,7 +30,7 @@
    "reference": "AP-10",
    "dossier": "ap-10",
    "nom": "Outils AP Multi",
-   "politique": null
+   "politique": "https://bfc-ext.github.io/ap-10/confidentialite/"
   }
  ]
 }

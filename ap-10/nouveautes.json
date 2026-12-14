@@ -1,0 +1,376 @@
+{
+ "reference": "AP-10",
+ "nom": "Outils AP Multi",
+ "versions": [
+  {
+   "version": "1.8.0",
+   "date": "2026-12-14",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Bouton « Nouveautés » au pied du panneau : ce qui change à chaque version, et le mode d'emploi en PDF.",
+     "Bouton « Signaler ou proposer » : nous signaler une erreur ou nous proposer une idée.",
+     "Après chaque mise à jour, un bandeau en tête du panneau annonce la nouvelle version."
+    ],
+    "nl": [
+     "Knop « Nieuw » onderaan het paneel: wat er in elke versie verandert, en de handleiding in pdf.",
+     "Knop « Melden of voorstellen »: een fout melden of een idee voorstellen.",
+     "Na elke update meldt een balk bovenaan het paneel de nieuwe versie."
+    ],
+    "en": [
+     "“What's new” button at the foot of the panel: what changes in each version, and the user guide as a PDF.",
+     "“Report or suggest” button: tell us about a problem or suggest an idea.",
+     "After each update, a banner at the top of the panel announces the new version."
+    ],
+    "de": [
+     "Schaltfläche „Neuerungen“ am Fuß des Panels: was sich in jeder Version ändert, und die Bedienungsanleitung als PDF.",
+     "Schaltfläche „Melden oder vorschlagen“: einen Fehler melden oder eine Idee vorschlagen.",
+     "Nach jedem Update kündigt ein Hinweis oben im Panel die neue Version an."
+    ]
+   }
+  },
+  {
+   "version": "1.7.0",
+   "date": "2026-12-04",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "L'extension s'installe depuis le Chrome Web Store et se met à jour toute seule."
+    ],
+    "nl": [
+     "De extensie wordt geïnstalleerd vanuit de Chrome Web Store en werkt zichzelf bij."
+    ],
+    "en": [
+     "The extension installs from the Chrome Web Store and updates itself."
+    ],
+    "de": [
+     "Die Erweiterung wird aus dem Chrome Web Store installiert und aktualisiert sich selbst."
+    ]
+   }
+  },
+  {
+   "version": "1.6.9",
+   "date": "2026-12-02",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Lettres de mission : choisir un forfait validé place la lettre sur « Forfait » et « Mise à jour », et le type de client sur celui du dossier."
+    ],
+    "nl": [
+     "Opdrachtbrieven: wie een gevalideerd forfait kiest, zet de brief op « Forfait » en « Mise à jour » en het type klant op dat van het dossier."
+    ],
+    "en": [
+     "Engagement letters: choosing a validated flat fee sets the letter to “Forfait” and “Mise à jour”, and the client type to the file's."
+    ],
+    "de": [
+     "Auftragsschreiben: Wer eine bestätigte Pauschale wählt, stellt das Schreiben auf „Forfait“ und „Mise à jour“ und den Mandantentyp auf den der Akte."
+    ]
+   }
+  },
+  {
+   "version": "1.6.8",
+   "date": "2026-12-02",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Forfaits : le montant par an est le forfait complet, informatique comprise ; l'informatique en est retirée avant la division par douze.",
+     "Plus aucun arrondi, sauf au centime.",
+     "L'année en cours est complétée par les factures encore planifiées dans AdminPulse."
+    ],
+    "nl": [
+     "Forfaits: het bedrag per jaar is het volledige forfait, informatica inbegrepen; de informatica wordt eraf getrokken vóór de deling door twaalf.",
+     "Er wordt niet meer afgerond, behalve op de cent.",
+     "Het lopende jaar wordt aangevuld met de facturen die nog in AdminPulse gepland zijn."
+    ],
+    "en": [
+     "Forfaits: the yearly amount is the full flat fee, IT included; IT is deducted before dividing by twelve.",
+     "No more rounding, except to the cent.",
+     "The current year is completed with the invoices still scheduled in AdminPulse."
+    ],
+    "de": [
+     "Forfaits: Der Jahresbetrag ist die volle Pauschale einschließlich IT; die IT wird vor der Teilung durch zwölf abgezogen.",
+     "Keine Rundung mehr, außer auf den Cent.",
+     "Das laufende Jahr wird um die in AdminPulse noch geplanten Rechnungen ergänzt."
+    ]
+   }
+  },
+  {
+   "version": "1.6.7",
+   "date": "2026-12-02",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Forfaits : chaque montant reçoit toutes les indexations jusqu'à l'année du forfait (2024 : 2025, 2026 et 2027).",
+     "Un taux par année dans les Paramètres ; vide, celui de l'année du forfait."
+    ],
+    "nl": [
+     "Forfaits: elk bedrag krijgt alle indexeringen tot het forfaitjaar (2024: 2025, 2026 en 2027).",
+     "Eén percentage per jaar in de Instellingen; leeg, dat van het forfaitjaar."
+    ],
+    "en": [
+     "Forfaits: each amount receives every indexation up to the flat fee year (2024: 2025, 2026 and 2027).",
+     "One rate per year in Settings; left empty, the flat fee year's rate."
+    ],
+    "de": [
+     "Forfaits: Jeder Betrag erhält alle Indexierungen bis zum Pauschalenjahr (2024: 2025, 2026 und 2027).",
+     "Ein Satz pro Jahr in den Einstellungen; leer, der des Pauschalenjahres."
+    ]
+   }
+  },
+  {
+   "version": "1.6.6",
+   "date": "2026-12-02",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Forfaits : la planification de facturation est lue par l'aperçu des planifications ou, à défaut (droits), par la fiche relation."
+    ],
+    "nl": [
+     "Forfaits: de facturatieplanning wordt gelezen via het overzicht van de planningen of, als dat niet kan (rechten), via de relatiefiche."
+    ],
+    "en": [
+     "Forfaits: the invoicing schedule is read from the schedules overview or, failing that (rights), from the relation record."
+    ],
+    "de": [
+     "Forfaits: Die Rechnungsplanung wird über die Übersicht der Planungen gelesen oder, falls nicht möglich (Rechte), über den Beziehungseintrag."
+    ]
+   }
+  },
+  {
+   "version": "1.6.5",
+   "date": "2026-12-02",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Forfaits : le forfait IT suit le type de relation d'AdminPulse (société, entreprise individuelle, personne).",
+     "Nouvelle colonne « Planification » : tri et filtre selon la planification de facturation ; détail dans la fiche du dossier."
+    ],
+    "nl": [
+     "Forfaits: het IT-forfait volgt het relatietype in AdminPulse (vennootschap, eenmanszaak, persoon).",
+     "Nieuwe kolom « Planning »: sorteren en filteren volgens de facturatieplanning; details in de fiche van het dossier."
+    ],
+    "en": [
+     "Forfaits: the IT fee follows the AdminPulse relation type (company, sole proprietorship, individual).",
+     "New “Schedule” column: sort and filter by invoicing schedule; details in the file's record."
+    ],
+    "de": [
+     "Forfaits: Die IT-Pauschale folgt dem Beziehungstyp in AdminPulse (Gesellschaft, Einzelunternehmen, Person).",
+     "Neue Spalte „Planung“: Sortieren und Filtern nach Rechnungsplanung; Details im Eintrag der Akte."
+    ]
+   }
+  },
+  {
+   "version": "1.6.4",
+   "date": "2026-12-02",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Forfaits : le forfait IT est toujours calculé selon le statut du dossier, et transmis avec le forfait validé à Mail du forfait et à Lettres de mission."
+    ],
+    "nl": [
+     "Forfaits: het IT-forfait wordt altijd berekend volgens het statuut van het dossier en met het gevalideerde forfait doorgegeven aan Mail van het forfait en Opdrachtbrieven."
+    ],
+    "en": [
+     "Forfaits: the IT fee is always calculated from the file's status, and passed with the validated flat fee to Flat fee email and Engagement letters."
+    ],
+    "de": [
+     "Forfaits: Die IT-Pauschale wird immer nach dem Status der Akte berechnet und mit der bestätigten Pauschale an E-Mail zur Pauschale und Auftragsschreiben übergeben."
+    ]
+   }
+  },
+  {
+   "version": "1.6.3",
+   "date": "2026-12-02",
+   "corrective": true,
+   "textes": {
+    "fr": [
+     "Forfaits : toutes les factures du cabinet sont de nouveau lues."
+    ],
+    "nl": [
+     "Forfaits: alle facturen van het kantoor worden opnieuw gelezen."
+    ],
+    "en": [
+     "Forfaits: all the firm's invoices are read again."
+    ],
+    "de": [
+     "Forfaits: Alle Rechnungen der Kanzlei werden wieder gelesen."
+    ]
+   }
+  },
+  {
+   "version": "1.6.1",
+   "date": "2026-12-02",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Forfaits : indexation de 5 % par défaut ; bouton « Voir une démonstration » retiré."
+    ],
+    "nl": [
+     "Forfaits: standaard 5 % indexering; knop « Een demonstratie bekijken » verwijderd."
+    ],
+    "en": [
+     "Forfaits: 5% indexation by default; “See a demonstration” button removed."
+    ],
+    "de": [
+     "Forfaits: standardmäßig 5 % Indexierung; Schaltfläche „Demonstration ansehen“ entfernt."
+    ]
+   }
+  },
+  {
+   "version": "1.6.0",
+   "date": "2026-12-01",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Forfaits : valider plusieurs dossiers d'un coup depuis la liste, sans ouvrir chaque fiche.",
+     "Forfait IT selon la forme du dossier, comme dans Outils AP."
+    ],
+    "nl": [
+     "Forfaits: meerdere dossiers tegelijk valideren vanuit de lijst, zonder elke fiche te openen.",
+     "IT-forfait volgens de vorm van het dossier, zoals in Outils AP."
+    ],
+    "en": [
+     "Forfaits: validate several files at once from the list, without opening each record.",
+     "IT fee according to the file's legal form, as in Outils AP."
+    ],
+    "de": [
+     "Forfaits: mehrere Akten auf einmal aus der Liste bestätigen, ohne jeden Eintrag zu öffnen.",
+     "IT-Pauschale nach der Rechtsform der Akte, wie in Outils AP."
+    ]
+   }
+  },
+  {
+   "version": "1.5.0",
+   "date": "2026-12-01",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Forfaits : valider les forfaits pour les autres outils, avec export et import des forfaits validés.",
+     "Nouvel outil Mail du forfait : envoyer en série, par AdminPulse, le mail de chaque forfait validé.",
+     "Nouvel outil Lettres de mission : la lettre d'un dossier en Word, d'après sa fiche et son forfait validé."
+    ],
+    "nl": [
+     "Forfaits: forfaits valideren voor de andere tools, met export en import van de gevalideerde forfaits.",
+     "Nieuwe tool Mail van het forfait: de mail van elk gevalideerd forfait in reeks versturen via AdminPulse.",
+     "Nieuwe tool Opdrachtbrieven: de brief van een dossier in Word, op basis van zijn fiche en gevalideerd forfait."
+    ],
+    "en": [
+     "Forfaits: validate flat fees for the other tools, with export and import of validated fees.",
+     "New Flat fee email tool: send the email of each validated flat fee in bulk, through AdminPulse.",
+     "New Engagement letters tool: a file's letter in Word, from its record and validated flat fee."
+    ],
+    "de": [
+     "Forfaits: Pauschalen für die anderen Werkzeuge bestätigen, mit Export und Import der bestätigten Pauschalen.",
+     "Neues Werkzeug E-Mail zur Pauschale: die E-Mail jeder bestätigten Pauschale gesammelt über AdminPulse senden.",
+     "Neues Werkzeug Auftragsschreiben: das Schreiben einer Akte in Word, nach ihrem Eintrag und ihrer bestätigten Pauschale."
+    ]
+   }
+  },
+  {
+   "version": "1.4.0",
+   "date": "2026-11-29",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Codes NACE de la BCE : nouvelle version de l'outil, dans la langue du panneau."
+    ],
+    "nl": [
+     "NACE-codes uit de KBO: nieuwe versie van de tool, in de taal van het paneel."
+    ],
+    "en": [
+     "CBE NACE codes: new version of the tool, in the panel's language."
+    ],
+    "de": [
+     "NACE-Codes der ZDU: neue Version des Werkzeugs, in der Sprache des Panels."
+    ]
+   }
+  },
+  {
+   "version": "1.3.0",
+   "date": "2026-11-29",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil Identifiants comptables AdminPulse : recopier le code client dans l'identifiant comptable des relations."
+    ],
+    "nl": [
+     "Nieuwe tool Boekhoudkundige identificaties AdminPulse: de klantcode overnemen in de boekhoudkundige identificatie van de relaties."
+    ],
+    "en": [
+     "New AdminPulse accounting identifiers tool: copy the client code into the relations' accounting identifier."
+    ],
+    "de": [
+     "Neues Werkzeug Buchhaltungskennungen AdminPulse: den Mandantencode in die Buchhaltungskennung der Relationen übernehmen."
+    ]
+   }
+  },
+  {
+   "version": "1.2.0",
+   "date": "2026-11-29",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil Affectations des dossiers AdminPulse : mettre à jour les rôles des collaborateurs depuis un fichier Excel."
+    ],
+    "nl": [
+     "Nieuwe tool Toewijzing van AdminPulse-dossiers: de rollen van de medewerkers bijwerken vanuit een Excel-bestand."
+    ],
+    "en": [
+     "New AdminPulse file assignments tool: update staff roles from an Excel file."
+    ],
+    "de": [
+     "Neues Werkzeug Zuweisung der AdminPulse-Akten: die Rollen der Mitarbeitenden aus einer Excel-Datei aktualisieren."
+    ]
+   }
+  },
+  {
+   "version": "1.1.0",
+   "date": "2026-11-29",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Nouvel outil Forfaits AdminPulse : le forfait de l'année suivante de chaque dossier, d'après ses factures et ses prestations."
+    ],
+    "nl": [
+     "Nieuwe tool Forfaits AdminPulse: het forfait van volgend jaar voor elk dossier, op basis van zijn facturen en prestaties."
+    ],
+    "en": [
+     "New Forfaits AdminPulse tool: next year's flat fee for each file, from its invoices and time entries."
+    ],
+    "de": [
+     "Neues Werkzeug Forfaits AdminPulse: die Pauschale des Folgejahres für jede Akte, nach ihren Rechnungen und Leistungen."
+    ]
+   }
+  },
+  {
+   "version": "1.0.0",
+   "date": "2026-11-29",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Première version : panneau latéral et pleine page, avec l'outil Codes NACE de la BCE."
+    ],
+    "nl": [
+     "Eerste versie: zijpaneel en volledige pagina, met de tool NACE-codes uit de KBO."
+    ],
+    "en": [
+     "First version: side panel and full page, with the CBE NACE codes tool."
+    ],
+    "de": [
+     "Erste Version: Seitenpanel und ganze Seite, mit dem Werkzeug NACE-Codes der ZDU."
+    ]
+   }
+  }
+ ],
+ "modeEmploi": {
+  "version": "1.8.0",
+  "adresse": "https://github.com/bfc-ext/bfc-ext.github.io/releases/download/ap-10-1.8.0/",
+  "fichiers": {
+   "fr": "EXTN-AP-10_-_Mode-emploi-Outils-AdminPulse-multi-bases_1_8_0.pdf",
+   "nl": "EXTN-AP-10_-_Mode-emploi-Outils-AdminPulse-multi-bases_1_8_0_NL.pdf",
+   "en": "EXTN-AP-10_-_Mode-emploi-Outils-AdminPulse-multi-bases_1_8_0_EN.pdf",
+   "de": "EXTN-AP-10_-_Mode-emploi-Outils-AdminPulse-multi-bases_1_8_0_DE.pdf"
+  }
+ },
+ "equipe": "Fabian BOSTEM - Alain HACON - Robert GUIAUX - Loïc GIOT - Bertrand NOEZ"
+}
