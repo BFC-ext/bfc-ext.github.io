@@ -1,0 +1,822 @@
+{
+ "_note": "Catalogue public des rapports d'Odoo-30 (Rapports comptables Odoo), lu par rapports/index.html. Mis à jour à chaque version d'Odoo-30 qui ajoute, retire ou change un rapport : une entrée par code du registre maître, mêmes champs dans les quatre langues. « statut » : \"test\" tant que le catalogue de l'extension marque le rapport TEST, sinon null. « dans_outil » : false tant que le rapport n'est pas dans la version d'Outils DB publiée au store (mention « Bientôt dans Outils DB »). « maquette » : nom du fichier dans rapports/maquettes/ (maquette annotée Auren du mode d'emploi) ; absente, la fiche s'affiche sans image. « maquette_version » : version du rapport sur laquelle la maquette a été établie, si ce n'est pas « version » (mention sous l'image), sinon null.",
+ "source": {
+  "reference": "Odoo-30",
+  "nom": "Rapports comptables Odoo",
+  "version": "1.20.0",
+  "date": "2026-12-14"
+ },
+ "outil": {
+  "dossier": "odoo-16",
+  "nom": "Rapports comptables"
+ },
+ "transition_moore": "2027-03-01",
+ "rapports": [
+  {
+   "code": "AA-01",
+   "version": "V1.0",
+   "statut": null,
+   "ancien_code": null,
+   "dans_outil": true,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AA-01-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Rentabilité analytique",
+     "resume": "Produits, charges et marge d'un projet ou d'un autre axe analytique, comparés à la période précédente.",
+     "usage": "Analyser les produits, les charges et la rentabilité d'un projet ou d'un autre périmètre analytique, et les comparer avec la période précédente.",
+     "exemple": "Comparer la marge d'un projet avec celle de N-1, puis voir quelles rubriques de charges expliquent l'écart.",
+     "lecture": [
+      "Les quatre indicateurs résument le périmètre : solde analytique = produits − charges.",
+      "Comparer des périodes et des périmètres de même type ; les charges sont présentées en positif.",
+      "Repérer les postes de charges et vérifier que la ventilation correspond au périmètre et au paramétrage analytique."
+     ],
+     "surveiller": "Seules les pièces comptabilisées sont prises, en devise de la société. Un solde analytique n'est pas le résultat légal : vérifier les ventilations analytiques, la couverture et le rapprochement avec la comptabilité générale.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "À l'installation, le plan analytique du modèle est remplacé par celui du dossier."
+    },
+    "nl": {
+     "intitule": "Analytische rentabiliteit",
+     "resume": "Opbrengsten, kosten en marge van een project of een andere analytische as, vergeleken met de vorige periode.",
+     "usage": "De opbrengsten, kosten en rentabiliteit van een project of een ander analytisch domein analyseren en vergelijken met de vorige periode.",
+     "exemple": "De marge van een project vergelijken met die van N-1 en dan zien welke kostenrubrieken het verschil verklaren.",
+     "lecture": [
+      "De vier indicatoren vatten het domein samen: analytisch saldo = opbrengsten − kosten.",
+      "Perioden en domeinen van hetzelfde type vergelijken; de kosten worden positief voorgesteld.",
+      "De kostenposten opsporen en nagaan of de verdeling overeenstemt met het domein en de analytische instellingen."
+     ],
+     "surveiller": "Enkel geboekte stukken tellen, in de munt van het bedrijf. Een analytisch saldo is niet het wettelijk resultaat: de analytische verdelingen, de dekking en de aansluiting met de algemene boekhouding nakijken.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "Bij de installatie wordt het analytische plan van het model vervangen door dat van het dossier."
+    },
+    "en": {
+     "intitule": "Analytic profitability",
+     "resume": "Income, expenses and margin of a project or another analytic axis, compared with the previous period.",
+     "usage": "Analysing the income, expenses and profitability of a project or another analytic scope, and comparing them with the previous period.",
+     "exemple": "Compare a project's margin with the prior year, then see which expense headings explain the difference.",
+     "lecture": [
+      "The four indicators summarise the scope: analytic balance = income − expenses.",
+      "Compare periods and scopes of the same kind; expenses are shown as positive.",
+      "Spot the expense items and check that the distribution matches the scope and the analytic setup."
+     ],
+     "surveiller": "Only posted entries are taken, in the company's currency. An analytic balance is not the statutory result: check analytic distributions, coverage and reconciliation with the general ledger.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "On installation, the template's analytic plan is replaced by the company's own."
+    },
+    "de": {
+     "intitule": "Analytische Rentabilität",
+     "resume": "Erträge, Aufwendungen und Marge eines Projekts oder einer anderen analytischen Achse, verglichen mit dem Vorzeitraum.",
+     "usage": "Erträge, Aufwendungen und Rentabilität eines Projekts oder eines anderen analytischen Bereichs analysieren und mit dem Vorzeitraum vergleichen.",
+     "exemple": "Die Marge eines Projekts mit dem Vorjahr vergleichen und dann sehen, welche Aufwandsposten die Abweichung erklären.",
+     "lecture": [
+      "Die vier Kennzahlen fassen den Bereich zusammen: analytischer Saldo = Erträge − Aufwendungen.",
+      "Zeiträume und Bereiche gleicher Art vergleichen; Aufwendungen werden positiv dargestellt.",
+      "Die Aufwandsposten erkennen und prüfen, ob die Verteilung dem Bereich und der analytischen Einrichtung entspricht."
+     ],
+     "surveiller": "Nur gebuchte Belege zählen, in der Währung des Unternehmens. Ein analytischer Saldo ist nicht das gesetzliche Ergebnis: analytische Verteilungen, Abdeckung und Abstimmung mit der Finanzbuchhaltung prüfen.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "Bei der Installation wird der analytische Plan der Vorlage durch den des Unternehmens ersetzt."
+    }
+   }
+  },
+  {
+   "code": "AF-01",
+   "version": "V1.0",
+   "statut": "test",
+   "ancien_code": null,
+   "dans_outil": true,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-01-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Analyse pour dirigeants",
+     "resume": "Performance, structure financière et tendances de l'entreprise, avec ratios et comparaison N/N-1.",
+     "usage": "Comprendre la performance, la structure financière et les tendances de l'entreprise à partir de la comptabilité.",
+     "exemple": "Un chiffre d'affaires en hausse de 10 % avec une marge nette en progression oriente l'analyse vers la rentabilité.",
+     "lecture": [
+      "Comparer N et N-1, avec l'écart et la variation ; le résultat net est présenté avant affectation.",
+      "Repérer une tendance sur plusieurs exercices, en vérifiant que les périodes sont comparables.",
+      "Les ratios orientent l'analyse : ce n'est pas une notation automatique."
+     ],
+     "surveiller": "Le résultat net est calculé avant affectation (hors classes 69 et 79) ; l'EBITDA, la capacité d'autofinancement et les ratios sont indicatifs. Vérifier les reclassements, les valeurs N/D et les périodes non clôturées. Une société active, sans consolidation.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": ""
+    },
+    "nl": {
+     "intitule": "Analyse voor bedrijfsleiders",
+     "resume": "Prestaties, financiële structuur en trends van de onderneming, met ratio's en vergelijking N/N-1.",
+     "usage": "De prestaties, de financiële structuur en de trends van de onderneming begrijpen vanuit de boekhouding.",
+     "exemple": "Een omzet die met 10 % stijgt met een stijgende nettomarge stuurt de analyse naar de rentabiliteit.",
+     "lecture": [
+      "N en N-1 vergelijken, met verschil en variatie; het nettoresultaat wordt vóór resultaatverwerking voorgesteld.",
+      "Een trend over meerdere boekjaren opsporen en nagaan of de perioden vergelijkbaar zijn.",
+      "De ratio's sturen de analyse: het is geen automatische beoordeling."
+     ],
+     "surveiller": "Het nettoresultaat wordt berekend vóór resultaatverwerking (zonder klassen 69 en 79); EBITDA, cashflow en ratio's zijn indicatief. Herclassificaties, N/B-waarden en niet-afgesloten perioden nakijken. Eén actief bedrijf, zonder consolidatie.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": ""
+    },
+    "en": {
+     "intitule": "Management analysis",
+     "resume": "The company's performance, financial structure and trends, with ratios and a current/prior-year comparison.",
+     "usage": "Understanding the company's performance, financial structure and trends from the accounts.",
+     "exemple": "Turnover up 10% with a rising net margin points the analysis towards profitability.",
+     "lecture": [
+      "Compare current and prior year, with the difference and change; net result is shown before appropriation.",
+      "Spot a trend over several years, checking that periods are comparable.",
+      "Ratios guide the analysis: they are not an automatic rating."
+     ],
+     "surveiller": "Net result is computed before appropriation (excluding classes 69 and 79); EBITDA, cash flow and ratios are indicative. Check reclassifications, N/A values and periods not yet closed. One active company, no consolidation.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": ""
+    },
+    "de": {
+     "intitule": "Analyse für die Geschäftsführung",
+     "resume": "Leistung, Finanzstruktur und Entwicklungen des Unternehmens, mit Kennzahlen und Vergleich N/N-1.",
+     "usage": "Leistung, Finanzstruktur und Entwicklungen des Unternehmens aus der Buchhaltung verstehen.",
+     "exemple": "Ein um 10 % steigender Umsatz bei steigender Nettomarge lenkt die Analyse auf die Rentabilität.",
+     "lecture": [
+      "N und N-1 vergleichen, mit Differenz und Veränderung; das Nettoergebnis wird vor Ergebnisverwendung gezeigt.",
+      "Eine Entwicklung über mehrere Geschäftsjahre erkennen und prüfen, ob die Zeiträume vergleichbar sind.",
+      "Die Kennzahlen lenken die Analyse: Sie sind keine automatische Bewertung."
+     ],
+     "surveiller": "Das Nettoergebnis wird vor Ergebnisverwendung berechnet (ohne Klassen 69 und 79); EBITDA, Cashflow und Kennzahlen sind Richtwerte. Umgliederungen, N/V-Werte und nicht abgeschlossene Zeiträume prüfen. Ein aktives Unternehmen, ohne Konsolidierung.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": ""
+    }
+   }
+  },
+  {
+   "code": "AF-02A",
+   "version": "V1.0",
+   "statut": null,
+   "ancien_code": null,
+   "dans_outil": true,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-02A-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Annexe fiscale IPP – Bénéfices",
+     "resume": "Préparation de l'annexe fiscale IPP côté bénéfices : base professionnelle, frais, dépenses non admises, cotisations sociales.",
+     "usage": "Préparer la lecture de l'annexe fiscale IPP pour les bénéfices et rapprocher les montants professionnels.",
+     "exemple": "Contrôler la ventilation des frais, les dépenses non admises et les cotisations sociales avant de préparer la déclaration.",
+     "lecture": [
+      "Lire la base professionnelle, les frais déductibles, les dépenses non admises et le résultat fiscal estimé. Les dépenses non admises sont déjà hors des frais déductibles : ne pas les retrancher une seconde fois.",
+      "Les cotisations sociales et les revenus particuliers sont isolés grâce aux étiquettes de comptes : vérifier les étiquettes et les catégories fiscales.",
+      "Utiliser le détail et les contrôles pour vérifier le classement avant toute déclaration."
+     ],
+     "surveiller": "Les montants sont des estimations, à ne pas déclarer sans révision. Les dépenses non admises des véhicules dépendent du paramétrage d'Odoo (Flotte). Un dossier, une année civile. L'impression en PDF n'est pas encore au point.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "Pendant d'AF-02B, construit de la même façon pour les profits et recettes."
+    },
+    "nl": {
+     "intitule": "Fiscale bijlage PB – Winsten",
+     "resume": "Voorbereiding van de fiscale bijlage PB voor winsten: beroepsbasis, kosten, verworpen uitgaven, sociale bijdragen.",
+     "usage": "De lezing van de fiscale bijlage PB voor winsten voorbereiden en de beroepsbedragen aansluiten.",
+     "exemple": "De verdeling van de kosten, de verworpen uitgaven en de sociale bijdragen controleren voordat de aangifte wordt voorbereid.",
+     "lecture": [
+      "De beroepsbasis, de aftrekbare kosten, de verworpen uitgaven en het geraamde fiscale resultaat lezen. De verworpen uitgaven staan al buiten de aftrekbare kosten: ze niet een tweede keer aftrekken.",
+      "De sociale bijdragen en de bijzondere inkomsten worden afgezonderd via de rekeninglabels: de labels en fiscale categorieën nakijken.",
+      "Het detail en de controles gebruiken om de indeling na te gaan vóór elke aangifte."
+     ],
+     "surveiller": "De bedragen zijn ramingen, niet aan te geven zonder revisie. De verworpen uitgaven van voertuigen hangen af van de instellingen in Odoo (Wagenpark). Eén dossier, één kalenderjaar. Afdrukken als pdf werkt nog niet goed.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "Tegenhanger van AF-02B, op dezelfde manier opgebouwd voor baten en ontvangsten."
+    },
+    "en": {
+     "intitule": "Personal income tax schedule – Business profits",
+     "resume": "Preparing the personal income tax schedule for business profits: business base, expenses, non-deductible expenses, social contributions.",
+     "usage": "Preparing the reading of the Belgian personal income tax schedule for business profits and reconciling the business amounts.",
+     "exemple": "Check the breakdown of expenses, non-deductible expenses and social contributions before preparing the return.",
+     "lecture": [
+      "Read the business base, deductible expenses, non-deductible expenses and the estimated taxable result. Non-deductible expenses are already outside deductible expenses: do not subtract them a second time.",
+      "Social contributions and special income are isolated with account tags: check the tags and tax categories.",
+      "Use the detail and checks to verify the classification before any return."
+     ],
+     "surveiller": "The amounts are estimates, not to be filed without review. Non-deductible vehicle expenses depend on the Odoo setup (Fleet). One file, one calendar year. PDF printing is not working properly yet.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "Counterpart of AF-02B, built the same way for professional profits and receipts."
+    },
+    "de": {
+     "intitule": "Steueranlage ESt – Gewinne",
+     "resume": "Vorbereitung der Steueranlage zur Einkommensteuer für Gewinne: berufliche Basis, Kosten, nicht abzugsfähige Ausgaben, Sozialbeiträge.",
+     "usage": "Das Lesen der Steueranlage zur Einkommensteuer der natürlichen Personen für Gewinne vorbereiten und die beruflichen Beträge abstimmen.",
+     "exemple": "Die Aufteilung der Kosten, die nicht abzugsfähigen Ausgaben und die Sozialbeiträge prüfen, bevor die Erklärung vorbereitet wird.",
+     "lecture": [
+      "Berufliche Basis, abzugsfähige Kosten, nicht abzugsfähige Ausgaben und geschätztes steuerliches Ergebnis lesen. Die nicht abzugsfähigen Ausgaben stehen bereits außerhalb der abzugsfähigen Kosten: sie nicht ein zweites Mal abziehen.",
+      "Sozialbeiträge und besondere Einkünfte werden über die Kontenetiketten abgegrenzt: Etiketten und steuerliche Kategorien prüfen.",
+      "Detail und Kontrollen nutzen, um die Einordnung vor jeder Erklärung zu prüfen."
+     ],
+     "surveiller": "Die Beträge sind Schätzungen, nicht ohne Prüfung zu erklären. Die nicht abzugsfähigen Fahrzeugausgaben hängen von der Odoo-Einrichtung (Fuhrpark) ab. Eine Akte, ein Kalenderjahr. Der PDF-Druck funktioniert noch nicht richtig.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "Gegenstück zu AF-02B, gleich aufgebaut für Profite und Einnahmen."
+    }
+   }
+  },
+  {
+   "code": "AF-02B",
+   "version": "V1.0",
+   "statut": null,
+   "ancien_code": null,
+   "dans_outil": true,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-02B-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Annexe fiscale IPP – Profits / Recettes",
+     "resume": "Préparation de l'annexe fiscale IPP côté profits et recettes : recettes, frais, dépenses non admises, cotisations sociales.",
+     "usage": "Préparer la lecture de l'annexe fiscale IPP pour les profits et recettes et rapprocher les montants professionnels.",
+     "exemple": "Contrôler la ventilation des frais, les dépenses non admises et les cotisations sociales avant de préparer la déclaration.",
+     "lecture": [
+      "Lire la base professionnelle, les frais déductibles, les dépenses non admises et le résultat fiscal estimé. Les dépenses non admises sont déjà hors des frais déductibles : ne pas les retrancher une seconde fois.",
+      "Les cotisations sociales et les revenus particuliers sont isolés grâce aux étiquettes de comptes : vérifier les étiquettes et les catégories fiscales.",
+      "Utiliser le détail et les contrôles pour vérifier le classement avant toute déclaration."
+     ],
+     "surveiller": "Les montants sont des estimations, à ne pas déclarer sans révision. Les dépenses non admises des véhicules dépendent du paramétrage d'Odoo (Flotte). Un dossier, une année civile. L'impression en PDF n'est pas encore au point.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "Pendant d'AF-02A, construit de la même façon, avec les recettes en tête."
+    },
+    "nl": {
+     "intitule": "Fiscale bijlage PB – Baten / Ontvangsten",
+     "resume": "Voorbereiding van de fiscale bijlage PB voor baten en ontvangsten: ontvangsten, kosten, verworpen uitgaven, sociale bijdragen.",
+     "usage": "De lezing van de fiscale bijlage PB voor baten en ontvangsten voorbereiden en de beroepsbedragen aansluiten.",
+     "exemple": "De verdeling van de kosten, de verworpen uitgaven en de sociale bijdragen controleren voordat de aangifte wordt voorbereid.",
+     "lecture": [
+      "De beroepsbasis, de aftrekbare kosten, de verworpen uitgaven en het geraamde fiscale resultaat lezen. De verworpen uitgaven staan al buiten de aftrekbare kosten: ze niet een tweede keer aftrekken.",
+      "De sociale bijdragen en de bijzondere inkomsten worden afgezonderd via de rekeninglabels: de labels en fiscale categorieën nakijken.",
+      "Het detail en de controles gebruiken om de indeling na te gaan vóór elke aangifte."
+     ],
+     "surveiller": "De bedragen zijn ramingen, niet aan te geven zonder revisie. De verworpen uitgaven van voertuigen hangen af van de instellingen in Odoo (Wagenpark). Eén dossier, één kalenderjaar. Afdrukken als pdf werkt nog niet goed.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "Tegenhanger van AF-02A, op dezelfde manier opgebouwd, met de ontvangsten bovenaan."
+    },
+    "en": {
+     "intitule": "Personal income tax schedule – Profits / Receipts",
+     "resume": "Preparing the personal income tax schedule for professional profits and receipts: receipts, expenses, non-deductible expenses, social contributions.",
+     "usage": "Preparing the reading of the Belgian personal income tax schedule for professional profits and receipts, and reconciling the business amounts.",
+     "exemple": "Check the breakdown of expenses, non-deductible expenses and social contributions before preparing the return.",
+     "lecture": [
+      "Read the business base, deductible expenses, non-deductible expenses and the estimated taxable result. Non-deductible expenses are already outside deductible expenses: do not subtract them a second time.",
+      "Social contributions and special income are isolated with account tags: check the tags and tax categories.",
+      "Use the detail and checks to verify the classification before any return."
+     ],
+     "surveiller": "The amounts are estimates, not to be filed without review. Non-deductible vehicle expenses depend on the Odoo setup (Fleet). One file, one calendar year. PDF printing is not working properly yet.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "Counterpart of AF-02A, built the same way, with receipts first."
+    },
+    "de": {
+     "intitule": "Steueranlage ESt – Profite / Einnahmen",
+     "resume": "Vorbereitung der Steueranlage zur Einkommensteuer für Profite und Einnahmen: Einnahmen, Kosten, nicht abzugsfähige Ausgaben, Sozialbeiträge.",
+     "usage": "Das Lesen der Steueranlage zur Einkommensteuer der natürlichen Personen für Profite und Einnahmen vorbereiten und die beruflichen Beträge abstimmen.",
+     "exemple": "Die Aufteilung der Kosten, die nicht abzugsfähigen Ausgaben und die Sozialbeiträge prüfen, bevor die Erklärung vorbereitet wird.",
+     "lecture": [
+      "Berufliche Basis, abzugsfähige Kosten, nicht abzugsfähige Ausgaben und geschätztes steuerliches Ergebnis lesen. Die nicht abzugsfähigen Ausgaben stehen bereits außerhalb der abzugsfähigen Kosten: sie nicht ein zweites Mal abziehen.",
+      "Sozialbeiträge und besondere Einkünfte werden über die Kontenetiketten abgegrenzt: Etiketten und steuerliche Kategorien prüfen.",
+      "Detail und Kontrollen nutzen, um die Einordnung vor jeder Erklärung zu prüfen."
+     ],
+     "surveiller": "Die Beträge sind Schätzungen, nicht ohne Prüfung zu erklären. Die nicht abzugsfähigen Fahrzeugausgaben hängen von der Odoo-Einrichtung (Fuhrpark) ab. Eine Akte, ein Kalenderjahr. Der PDF-Druck funktioniert noch nicht richtig.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "Gegenstück zu AF-02A, gleich aufgebaut, mit den Einnahmen zuerst."
+    }
+   }
+  },
+  {
+   "code": "AF-03",
+   "version": "V4",
+   "statut": "test",
+   "ancien_code": null,
+   "dans_outil": true,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-03-Auren.png",
+   "maquette_version": "V3",
+   "textes": {
+    "fr": {
+     "intitule": "Résultat de l'exercice",
+     "resume": "Les rubriques du compte de résultat sur trois exercices fiscaux, avec EBITDA et cash-flows.",
+     "usage": "Lire les rubriques du compte de résultat et les comparer sur trois exercices fiscaux exacts, même décalés. Sans filtre, le rapport prend l'exercice en cours.",
+     "exemple": "Comparer le résultat d'exploitation et le résultat de l'exercice avant de chercher les charges responsables d'un écart.",
+     "lecture": [
+      "Suivre les étapes du résultat, de l'exploitation au résultat de l'exercice puis au bénéfice à affecter.",
+      "L'EBITDA, le cash-flow net et le cash-flow libre suivent les définitions du rapport."
+     ],
+     "surveiller": "Ne pas assimiler le cash-flow à un solde bancaire. Vérifier la société active dans Odoo et rapprocher les montants de la comptabilité.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "Base d'AF-09, qui reprend les mêmes rubriques sur une période choisie."
+    },
+    "nl": {
+     "intitule": "Resultaat van het boekjaar",
+     "resume": "De rubrieken van de resultatenrekening over drie boekjaren, met EBITDA en kasstromen.",
+     "usage": "De rubrieken van de resultatenrekening lezen en vergelijken over drie exacte boekjaren, ook als die verschoven zijn. Zonder filter neemt het rapport het lopende boekjaar.",
+     "exemple": "Het bedrijfsresultaat en het resultaat van het boekjaar vergelijken voordat men de kosten zoekt die een verschil verklaren.",
+     "lecture": [
+      "De stappen van het resultaat volgen, van de bedrijfsactiviteit tot het resultaat van het boekjaar en de te bestemmen winst.",
+      "EBITDA, netto- en vrije kasstroom volgen de definities van het rapport."
+     ],
+     "surveiller": "De kasstroom niet gelijkstellen aan een banksaldo. Het actieve bedrijf in Odoo nakijken en de bedragen aansluiten met de boekhouding.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "Basis van AF-09, dat dezelfde rubrieken over een gekozen periode toont."
+    },
+    "en": {
+     "intitule": "Result for the year",
+     "resume": "The income statement headings over three fiscal years, with EBITDA and cash flows.",
+     "usage": "Reading the income statement headings and comparing them over three exact fiscal years, even non-calendar ones. With no filter, the report takes the current fiscal year.",
+     "exemple": "Compare operating result and result for the year before looking for the expenses behind a difference.",
+     "lecture": [
+      "Follow the steps of the result, from operations to the result for the year and then the profit to appropriate.",
+      "EBITDA, net cash flow and free cash flow follow the report's definitions."
+     ],
+     "surveiller": "Do not treat cash flow as a bank balance. Check the active company in Odoo and reconcile the amounts with the accounts.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "Basis of AF-09, which shows the same headings over a chosen period."
+    },
+    "de": {
+     "intitule": "Jahresergebnis",
+     "resume": "Die Posten der Gewinn- und Verlustrechnung über drei Geschäftsjahre, mit EBITDA und Cashflows.",
+     "usage": "Die Posten der Gewinn- und Verlustrechnung lesen und über drei exakte Geschäftsjahre vergleichen, auch abweichende. Ohne Filter nimmt der Bericht das laufende Geschäftsjahr.",
+     "exemple": "Betriebsergebnis und Jahresergebnis vergleichen, bevor man die Aufwendungen hinter einer Abweichung sucht.",
+     "lecture": [
+      "Den Stufen des Ergebnisses folgen, vom Betriebsergebnis zum Jahresergebnis und zum zu verwendenden Gewinn.",
+      "EBITDA, Netto- und freier Cashflow folgen den Definitionen des Berichts."
+     ],
+     "surveiller": "Den Cashflow nicht mit einem Banksaldo gleichsetzen. Das aktive Unternehmen in Odoo prüfen und die Beträge mit der Buchhaltung abstimmen.",
+     "variantes": [],
+     "capacite": "",
+     "a_savoir": "Grundlage von AF-09, das dieselben Posten für einen gewählten Zeitraum zeigt."
+    }
+   }
+  },
+  {
+   "code": "AF-04",
+   "version": "V1.3",
+   "statut": null,
+   "ancien_code": null,
+   "dans_outil": true,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-04-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Bilan et compte de résultat comparatifs",
+     "resume": "Bilan et compte de résultat détaillés, comparés sur deux exercices, pour une société ou en multisociété.",
+     "usage": "Consulter le bilan et le compte de résultat détaillés, avec un comparatif N/N-1.",
+     "exemple": "Comparer les créances, les dettes et le résultat sur deux exercices et repérer les comptes à revoir.",
+     "lecture": [
+      "Lire l'actif et vérifier son total.",
+      "Comparer le passif et vérifier qu'il égale l'actif.",
+      "Lire le détail des comptes et contrôler les totaux par rapport à la comptabilité."
+     ],
+     "surveiller": "Le rapport n'a pas de colonnes de variation. Vérifier les dates fiscales, l'équilibre actif/passif, le résultat et la classification. Ne pas diffuser les chiffres si le tableau affiche « CONTRÔLES À VÉRIFIER ».",
+     "variantes": [
+      "Société unique",
+      "Multisociété : une société choisie dans le filtre, sans consolidation"
+     ],
+     "capacite": "1 000 comptes",
+     "a_savoir": ""
+    },
+    "nl": {
+     "intitule": "Vergelijkende balans en resultatenrekening",
+     "resume": "Gedetailleerde balans en resultatenrekening, vergeleken over twee boekjaren, voor één bedrijf of multibedrijf.",
+     "usage": "De gedetailleerde balans en resultatenrekening raadplegen, met een vergelijking N/N-1.",
+     "exemple": "Vorderingen, schulden en resultaat over twee boekjaren vergelijken en de na te kijken rekeningen opsporen.",
+     "lecture": [
+      "De activa lezen en het totaal nakijken.",
+      "De passiva vergelijken en nagaan of ze gelijk zijn aan de activa.",
+      "Het detail van de rekeningen lezen en de totalen toetsen aan de boekhouding."
+     ],
+     "surveiller": "Het rapport heeft geen variatiekolommen. Fiscale data, evenwicht activa/passiva, resultaat en indeling nakijken. De cijfers niet verspreiden als het dashboard « CONTRÔLES À VÉRIFIER » toont.",
+     "variantes": [
+      "Eén bedrijf",
+      "Multibedrijf: één bedrijf gekozen in de filter, zonder consolidatie"
+     ],
+     "capacite": "1 000 rekeningen",
+     "a_savoir": ""
+    },
+    "en": {
+     "intitule": "Comparative balance sheet and income statement",
+     "resume": "Detailed balance sheet and income statement compared over two years, for a single company or multi-company.",
+     "usage": "Viewing the detailed balance sheet and income statement, with a current/prior-year comparison.",
+     "exemple": "Compare receivables, payables and result over two years and spot the accounts to review.",
+     "lecture": [
+      "Read the assets and check their total.",
+      "Compare liabilities and check they equal assets.",
+      "Read the account detail and check the totals against the accounts."
+     ],
+     "surveiller": "The report has no variance columns. Check fiscal dates, the assets/liabilities balance, the result and the classification. Do not circulate the figures if the dashboard shows « CONTRÔLES À VÉRIFIER ».",
+     "variantes": [
+      "Single company",
+      "Multi-company: one company chosen in the filter, no consolidation"
+     ],
+     "capacite": "1,000 accounts",
+     "a_savoir": ""
+    },
+    "de": {
+     "intitule": "Vergleichende Bilanz und Gewinn- und Verlustrechnung",
+     "resume": "Detaillierte Bilanz und Gewinn- und Verlustrechnung über zwei Geschäftsjahre, für ein Unternehmen oder mehrere.",
+     "usage": "Detaillierte Bilanz und Gewinn- und Verlustrechnung mit Vergleich N/N-1 einsehen.",
+     "exemple": "Forderungen, Verbindlichkeiten und Ergebnis über zwei Geschäftsjahre vergleichen und die zu prüfenden Konten erkennen.",
+     "lecture": [
+      "Die Aktiva lesen und ihre Summe prüfen.",
+      "Die Passiva vergleichen und prüfen, dass sie den Aktiva entsprechen.",
+      "Das Kontendetail lesen und die Summen mit der Buchhaltung abgleichen."
+     ],
+     "surveiller": "Der Bericht hat keine Veränderungsspalten. Geschäftsdaten, Gleichgewicht Aktiva/Passiva, Ergebnis und Einordnung prüfen. Die Zahlen nicht weitergeben, wenn das Dashboard « CONTRÔLES À VÉRIFIER » anzeigt.",
+     "variantes": [
+      "Ein Unternehmen",
+      "Mehrere Unternehmen: ein im Filter gewähltes Unternehmen, ohne Konsolidierung"
+     ],
+     "capacite": "1 000 Konten",
+     "a_savoir": ""
+    }
+   }
+  },
+  {
+   "code": "AF-05",
+   "version": "V1.2",
+   "statut": null,
+   "ancien_code": "GL-01",
+   "dans_outil": true,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-05-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Grand livre interactif – suivi d'un compte",
+     "resume": "Mouvements et solde d'un compte général, mois par mois, avec le détail des écritures.",
+     "usage": "Suivre les mouvements et le solde d'un compte général.",
+     "exemple": "Le compte courant d'un associé augmente : le détail montre les écritures qui expliquent le solde.",
+     "lecture": [
+      "Solde final = solde d'ouverture + débits − crédits.",
+      "Le graphique suit le solde mois par mois.",
+      "Les écritures se lisent dans l'ordre chronologique ; la ventilation par partenaire ou par journal dépend de la variante choisie."
+     ],
+     "surveiller": "Le rapport n'a pas de volet analytique et n'ouvre pas les pièces.",
+     "variantes": [
+      "Standard",
+      "Par partenaire",
+      "Par journal",
+      "Complet"
+     ],
+     "capacite": "",
+     "a_savoir": "Les comptes choisis à l'installation s'ajoutent au nom du tableau : on peut avoir plusieurs grands livres dans la même base."
+    },
+    "nl": {
+     "intitule": "Interactief grootboek – opvolging van een rekening",
+     "resume": "Bewegingen en saldo van een algemene rekening, maand per maand, met het detail van de boekingen.",
+     "usage": "De bewegingen en het saldo van een algemene rekening volgen.",
+     "exemple": "De rekening-courant van een vennoot stijgt: het detail toont de boekingen die het saldo verklaren.",
+     "lecture": [
+      "Eindsaldo = beginsaldo + debet − credit.",
+      "De grafiek volgt het saldo maand per maand.",
+      "De boekingen worden chronologisch gelezen; de opsplitsing per partner of per dagboek hangt af van de gekozen variant."
+     ],
+     "surveiller": "Het rapport heeft geen analytisch luik en opent de stukken niet.",
+     "variantes": [
+      "Standaard",
+      "Per partner",
+      "Per dagboek",
+      "Volledig"
+     ],
+     "capacite": "",
+     "a_savoir": "De bij de installatie gekozen rekeningen worden aan de naam van het dashboard toegevoegd: zo kan men meerdere grootboeken in dezelfde database hebben."
+    },
+    "en": {
+     "intitule": "Interactive general ledger – account follow-up",
+     "resume": "Movements and balance of a general ledger account, month by month, with the entry detail.",
+     "usage": "Following the movements and balance of a general ledger account.",
+     "exemple": "A partner's current account goes up: the detail shows the entries that explain the balance.",
+     "lecture": [
+      "Closing balance = opening balance + debits − credits.",
+      "The chart follows the balance month by month.",
+      "Entries are read in date order; the breakdown by partner or by journal depends on the variant chosen."
+     ],
+     "surveiller": "The report has no analytic part and does not open documents.",
+     "variantes": [
+      "Standard",
+      "By partner",
+      "By journal",
+      "Complete"
+     ],
+     "capacite": "",
+     "a_savoir": "The accounts chosen on installation are added to the dashboard's name, so several ledgers can coexist in the same database."
+    },
+    "de": {
+     "intitule": "Interaktives Hauptbuch – Kontoverfolgung",
+     "resume": "Bewegungen und Saldo eines Sachkontos, Monat für Monat, mit dem Detail der Buchungen.",
+     "usage": "Bewegungen und Saldo eines Sachkontos verfolgen.",
+     "exemple": "Das Gesellschafterverrechnungskonto steigt: Das Detail zeigt die Buchungen, die den Saldo erklären.",
+     "lecture": [
+      "Endsaldo = Anfangssaldo + Soll − Haben.",
+      "Die Grafik verfolgt den Saldo Monat für Monat.",
+      "Die Buchungen werden chronologisch gelesen; die Aufteilung nach Partner oder Journal hängt von der gewählten Variante ab."
+     ],
+     "surveiller": "Der Bericht hat keinen analytischen Teil und öffnet keine Belege.",
+     "variantes": [
+      "Standard",
+      "Nach Partner",
+      "Nach Journal",
+      "Vollständig"
+     ],
+     "capacite": "",
+     "a_savoir": "Die bei der Installation gewählten Konten werden dem Namen des Dashboards angefügt: So können mehrere Hauptbücher in derselben Datenbank bestehen."
+    }
+   }
+  },
+  {
+   "code": "AF-06",
+   "version": "V1.0.2",
+   "statut": "test",
+   "ancien_code": null,
+   "dans_outil": true,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-06-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Tableau de bord de trésorerie",
+     "resume": "Soldes et mouvements mensuels des comptes financiers sélectionnés.",
+     "usage": "Analyser les soldes et les mouvements comptables des comptes financiers.",
+     "exemple": "Repérer une baisse mensuelle de la trésorerie et rapprocher la situation des comptes financiers sélectionnés.",
+     "lecture": [
+      "Lire l'ouverture, les mouvements bruts et la clôture ; la variation nette est la différence.",
+      "Suivre le solde comptable et distinguer l'évolution réelle des transferts internes.",
+      "Pour chaque mois : ouverture + débits − crédits = clôture.",
+      "Rapprocher le solde de chaque compte ; le total doit correspondre au périmètre choisi."
+     ],
+     "surveiller": "Ce sont des mouvements bruts : aucun transfert interne n'est neutralisé, et le rapport ne fait pas de prévision. Vérifier la valorisation des devises, la société et la couverture.",
+     "variantes": [],
+     "capacite": "40 comptes et 1 999 jours avec mouvements",
+     "a_savoir": ""
+    },
+    "nl": {
+     "intitule": "Dashboard thesaurie",
+     "resume": "Maandelijkse saldi en bewegingen van de gekozen financiële rekeningen.",
+     "usage": "De saldi en boekhoudkundige bewegingen van de financiële rekeningen analyseren.",
+     "exemple": "Een maandelijkse daling van de thesaurie opsporen en de toestand van de gekozen financiële rekeningen aansluiten.",
+     "lecture": [
+      "Begin, brutobewegingen en einde lezen; de nettovariatie is het verschil.",
+      "Het boekhoudkundig saldo volgen en de werkelijke evolutie onderscheiden van interne overboekingen.",
+      "Voor elke maand: begin + debet − credit = einde.",
+      "Het saldo van elke rekening aansluiten; het totaal moet overeenstemmen met het gekozen domein."
+     ],
+     "surveiller": "Het gaat om brutobewegingen: geen enkele interne overboeking wordt geneutraliseerd, en het rapport maakt geen prognose. De waardering van vreemde munten, het bedrijf en de dekking nakijken.",
+     "variantes": [],
+     "capacite": "40 rekeningen en 1 999 dagen met bewegingen",
+     "a_savoir": ""
+    },
+    "en": {
+     "intitule": "Cash dashboard",
+     "resume": "Monthly balances and movements of the selected cash and bank accounts.",
+     "usage": "Analysing balances and accounting movements of the cash and bank accounts.",
+     "exemple": "Spot a monthly drop in cash and reconcile the position of the selected accounts.",
+     "lecture": [
+      "Read opening, gross movements and closing; the net change is the difference.",
+      "Follow the book balance and tell the real trend apart from internal transfers.",
+      "For each month: opening + debits − credits = closing.",
+      "Reconcile each account's balance; the total must match the chosen scope."
+     ],
+     "surveiller": "These are gross movements: no internal transfer is netted out, and the report makes no forecast. Check currency valuation, company and coverage.",
+     "variantes": [],
+     "capacite": "40 accounts and 1,999 days with movements",
+     "a_savoir": ""
+    },
+    "de": {
+     "intitule": "Liquiditäts-Dashboard",
+     "resume": "Monatliche Salden und Bewegungen der gewählten Finanzkonten.",
+     "usage": "Salden und Buchungsbewegungen der Finanzkonten analysieren.",
+     "exemple": "Einen monatlichen Rückgang der liquiden Mittel erkennen und den Stand der gewählten Finanzkonten abstimmen.",
+     "lecture": [
+      "Anfang, Bruttobewegungen und Ende lesen; die Nettoveränderung ist die Differenz.",
+      "Den Buchsaldo verfolgen und die echte Entwicklung von internen Umbuchungen unterscheiden.",
+      "Für jeden Monat: Anfang + Soll − Haben = Ende.",
+      "Den Saldo jedes Kontos abstimmen; die Summe muss dem gewählten Bereich entsprechen."
+     ],
+     "surveiller": "Es sind Bruttobewegungen: Keine interne Umbuchung wird neutralisiert, und der Bericht erstellt keine Prognose. Währungsbewertung, Unternehmen und Abdeckung prüfen.",
+     "variantes": [],
+     "capacite": "40 Konten und 1 999 Tage mit Bewegungen",
+     "a_savoir": ""
+    }
+   }
+  },
+  {
+   "code": "AF-07",
+   "version": "V1.0",
+   "statut": "test",
+   "ancien_code": null,
+   "dans_outil": true,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-07-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Santé du dossier comptable",
+     "resume": "32 contrôles automatisés et 10 contrôles manuels de clôture pour orienter la révision d'un dossier belge.",
+     "usage": "Orienter la révision d'un dossier belge, pour une seule société : 32 contrôles automatisés en 8 familles (banques, brouillons, pièces et doublons, soldes anciens, variations, récurrences, verrouillages…) et 10 contrôles manuels de clôture.",
+     "exemple": "Repérer des brouillons ou des suspicions de doublons, vérifier les pièces, puis traiter les contrôles manuels de clôture.",
+     "lecture": [
+      "Les signalements s'expriment dans des unités différentes (pièces, journaux, comptes) : ne pas les additionner. Un signalement invite à examiner, il ne prouve pas une erreur.",
+      "Faire les contrôles manuels même si les contrôles automatiques ne signalent rien.",
+      "Si le périmètre de société ou les sources ne sont pas disponibles, le diagnostic est suspendu."
+     ],
+     "surveiller": "Le rapport ne donne ni score ni certification : l'absence d'alerte ne vaut pas validation des comptes.",
+     "variantes": [
+      "Une société",
+      "Multisociété : une seule société, qui doit être la société active dans Odoo"
+     ],
+     "capacite": "",
+     "a_savoir": "Tout ce qui est utile figure sur le premier onglet, « Santé du dossier »."
+    },
+    "nl": {
+     "intitule": "Gezondheid van het boekhouddossier",
+     "resume": "32 automatische controles en 10 manuele afsluitcontroles om de revisie van een Belgisch dossier te sturen.",
+     "usage": "De revisie van een Belgisch dossier sturen, voor één bedrijf: 32 automatische controles in 8 families (banken, concepten, stukken en dubbels, oude saldi, variaties, terugkerende boekingen, vergrendelingen…) en 10 manuele afsluitcontroles.",
+     "exemple": "Concepten of vermoedelijke dubbels opsporen, de stukken nakijken en dan de manuele afsluitcontroles afwerken.",
+     "lecture": [
+      "De meldingen worden in verschillende eenheden uitgedrukt (stukken, dagboeken, rekeningen): ze niet optellen. Een melding nodigt uit tot onderzoek, ze bewijst geen fout.",
+      "De manuele controles uitvoeren, ook als de automatische controles niets melden.",
+      "Als het bedrijfsdomein of de bronnen niet beschikbaar zijn, wordt de diagnose opgeschort."
+     ],
+     "surveiller": "Het rapport geeft geen score of certificering: het ontbreken van een melding is geen goedkeuring van de rekeningen.",
+     "variantes": [
+      "Eén bedrijf",
+      "Multibedrijf: één bedrijf, dat het actieve bedrijf in Odoo moet zijn"
+     ],
+     "capacite": "",
+     "a_savoir": "Alles wat nuttig is, staat op het eerste tabblad, « Santé du dossier »."
+    },
+    "en": {
+     "intitule": "Accounting file health",
+     "resume": "32 automated checks and 10 manual closing checks to guide the review of a Belgian company's file.",
+     "usage": "Guiding the review of a Belgian file, for a single company: 32 automated checks in 8 families (banks, drafts, documents and duplicates, old balances, variations, recurring entries, locks…) and 10 manual closing checks.",
+     "exemple": "Spot drafts or suspected duplicates, check the documents, then work through the manual closing checks.",
+     "lecture": [
+      "Flags come in different units (documents, journals, accounts): do not add them up. A flag invites examination; it does not prove an error.",
+      "Do the manual checks even if the automated checks flag nothing.",
+      "If the company scope or sources are not available, the diagnosis is suspended."
+     ],
+     "surveiller": "The report gives no score or certification: the absence of flags does not validate the accounts.",
+     "variantes": [
+      "Single company",
+      "Multi-company: one company, which must be the active company in Odoo"
+     ],
+     "capacite": "",
+     "a_savoir": "Everything useful is on the first tab, « Santé du dossier »."
+    },
+    "de": {
+     "intitule": "Zustand der Buchhaltungsakte",
+     "resume": "32 automatische Kontrollen und 10 manuelle Abschlusskontrollen, um die Prüfung einer belgischen Akte zu lenken.",
+     "usage": "Die Prüfung einer belgischen Akte lenken, für ein Unternehmen: 32 automatische Kontrollen in 8 Gruppen (Banken, Entwürfe, Belege und Duplikate, alte Salden, Veränderungen, wiederkehrende Buchungen, Sperren…) und 10 manuelle Abschlusskontrollen.",
+     "exemple": "Entwürfe oder vermutete Duplikate erkennen, die Belege prüfen und dann die manuellen Abschlusskontrollen abarbeiten.",
+     "lecture": [
+      "Die Hinweise haben unterschiedliche Einheiten (Belege, Journale, Konten): sie nicht addieren. Ein Hinweis lädt zur Prüfung ein, er beweist keinen Fehler.",
+      "Die manuellen Kontrollen durchführen, auch wenn die automatischen Kontrollen nichts melden.",
+      "Sind Unternehmensbereich oder Quellen nicht verfügbar, wird die Diagnose ausgesetzt."
+     ],
+     "surveiller": "Der Bericht vergibt weder Punktzahl noch Bestätigung: Fehlen Hinweise, sind die Konten damit nicht geprüft.",
+     "variantes": [
+      "Ein Unternehmen",
+      "Mehrere Unternehmen: ein Unternehmen, das in Odoo das aktive sein muss"
+     ],
+     "capacite": "",
+     "a_savoir": "Alles Nützliche steht auf dem ersten Blatt, « Santé du dossier »."
+    }
+   }
+  },
+  {
+   "code": "AF-09",
+   "version": "V1.2",
+   "statut": "test",
+   "ancien_code": null,
+   "dans_outil": false,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-09-Auren.png",
+   "maquette_version": "V1.0",
+   "textes": {
+    "fr": {
+     "intitule": "Résultat période",
+     "resume": "Le résultat sur une période choisie (trimestre, semestre, mois écoulés), comparé aux deux années précédentes.",
+     "usage": "Suivre le résultat sur une période qui ne correspond pas à un exercice entier et le comparer aux deux années précédentes.",
+     "exemple": "Du 01/03 au 30/09, comparer le bénéfice d'exploitation avec celui de la même période un an et deux ans plus tôt.",
+     "lecture": [
+      "Le bandeau rappelle la période N réellement calculée et la société active.",
+      "Chaque colonne affiche ses propres dates : N-2, N-1 et N, de gauche à droite.",
+      "Le résultat se lit comme dans AF-03 ; suivent le bénéfice à affecter, l'EBITDA et les cash-flows."
+     ],
+     "surveiller": "Sans deux dates, ou au-delà de dix exercices traversés, aucun chiffre n'est affiché et le bandeau explique pourquoi. Le cash-flow libre tient compte du compte 42 à la date de fin, pas de sa variation sur la période.",
+     "variantes": [
+      "Même période un et deux ans plus tôt",
+      "Exercices fiscaux complets pour N-1 et N-2"
+     ],
+     "capacite": "",
+     "a_savoir": "Les deux variantes peuvent être installées côte à côte."
+    },
+    "nl": {
+     "intitule": "Resultaat periode",
+     "resume": "Het resultaat over een gekozen periode (kwartaal, semester, verstreken maanden), vergeleken met de twee vorige jaren.",
+     "usage": "Het resultaat volgen over een periode die geen volledig boekjaar is en het vergelijken met de twee vorige jaren.",
+     "exemple": "Van 01/03 tot 30/09 de bedrijfswinst vergelijken met die van dezelfde periode één en twee jaar eerder.",
+     "lecture": [
+      "De balk herinnert aan de werkelijk berekende periode N en het actieve bedrijf.",
+      "Elke kolom toont haar eigen data: N-2, N-1 en N, van links naar rechts.",
+      "Het resultaat leest men zoals in AF-03; daarna volgen de te bestemmen winst, de EBITDA en de kasstromen."
+     ],
+     "surveiller": "Zonder twee data, of boven tien doorkruiste boekjaren, wordt geen cijfer getoond en legt de balk uit waarom. De vrije kasstroom houdt rekening met rekening 42 op de einddatum, niet met haar variatie over de periode.",
+     "variantes": [
+      "Dezelfde periode één en twee jaar eerder",
+      "Volledige boekjaren voor N-1 en N-2"
+     ],
+     "capacite": "",
+     "a_savoir": "Beide varianten kunnen naast elkaar worden geïnstalleerd."
+    },
+    "en": {
+     "intitule": "Result for a period",
+     "resume": "The result over a chosen period (quarter, half-year, months to date), compared with the two previous years.",
+     "usage": "Following the result over a period that is not a whole fiscal year and comparing it with the two previous years.",
+     "exemple": "From 01/03 to 30/09, compare operating profit with the same period one and two years earlier.",
+     "lecture": [
+      "The banner recalls the period N actually computed and the active company.",
+      "Each column shows its own dates: N-2, N-1 and N, from left to right.",
+      "The result reads as in AF-03; it is followed by the profit to appropriate, EBITDA and the cash flows."
+     ],
+     "surveiller": "Without two dates, or beyond ten fiscal years crossed, no figure is shown and the banner explains why. Free cash flow takes account 42 at the end date, not its change over the period.",
+     "variantes": [
+      "Same period one and two years earlier",
+      "Full fiscal years for N-1 and N-2"
+     ],
+     "capacite": "",
+     "a_savoir": "Both variants can be installed side by side."
+    },
+    "de": {
+     "intitule": "Periodenergebnis",
+     "resume": "Das Ergebnis für einen gewählten Zeitraum (Quartal, Halbjahr, bisherige Monate), verglichen mit den beiden Vorjahren.",
+     "usage": "Das Ergebnis über einen Zeitraum verfolgen, der kein ganzes Geschäftsjahr ist, und es mit den beiden Vorjahren vergleichen.",
+     "exemple": "Vom 01.03. bis 30.09. das Betriebsergebnis mit demselben Zeitraum ein und zwei Jahre früher vergleichen.",
+     "lecture": [
+      "Das Band nennt den tatsächlich berechneten Zeitraum N und das aktive Unternehmen.",
+      "Jede Spalte zeigt ihre eigenen Daten: N-2, N-1 und N, von links nach rechts.",
+      "Das Ergebnis liest sich wie in AF-03; es folgen der zu verwendende Gewinn, das EBITDA und die Cashflows."
+     ],
+     "surveiller": "Ohne zwei Daten oder über zehn durchlaufene Geschäftsjahre hinaus wird keine Zahl angezeigt, und das Band erklärt den Grund. Der freie Cashflow berücksichtigt Konto 42 zum Enddatum, nicht seine Veränderung im Zeitraum.",
+     "variantes": [
+      "Derselbe Zeitraum ein und zwei Jahre früher",
+      "Vollständige Geschäftsjahre für N-1 und N-2"
+     ],
+     "capacite": "",
+     "a_savoir": "Beide Varianten können nebeneinander installiert werden."
+    }
+   }
+  }
+ ]
+}

@@ -4,7 +4,8 @@
   Dépôt GitHub « bfc-ext.github.io » du compte bfc-ext. Liste les extensions de
   extensions.json ; pour chacune, lit <dossier>/nouveautes.json et montre sa
   dernière version. Ajouter une extension : une entrée dans extensions.json et
-  son dossier. Autonome : ni script ni police chargés d'ailleurs.
+  son dossier. Encart « Rapports » : lit rapports/rapports.json, absent tant que
+  ce fichier n'est pas en ligne. Autonome : ni script ni police chargés d'ailleurs.
 -->
 <html lang="fr">
 <head>
@@ -46,6 +47,13 @@
   .ref { color: var(--ink-soft); font-size: 13px; margin-left: 6px; }
   .derniere { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-soft); }
   .chiffres { font-variant-numeric: tabular-nums; }
+  h2.rubrique { margin: 32px 0 0; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+  a.encart { display: block; margin-top: 10px; text-decoration: none; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; }
+  a.encart:hover { border-color: var(--accent); }
+  a.encart .derniere { color: var(--ink-soft); }
+  a.encart .aller { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--accent); }
+  [hidden] { display: none !important; }
   .retour { display: inline-block; margin-top: 28px; color: var(--accent); }
   footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); }
 </style>
@@ -71,6 +79,15 @@
     </label>
   </header>
   <ul class="liste" id="liste"></ul>
+  <section id="zoneRapports" hidden>
+    <h2 class="rubrique" id="rubriqueRapports"></h2>
+    <a class="encart" id="encartRapports" href="rapports/">
+      <span class="nom" id="nomRapports"></span>
+      <span class="derniere" id="texteRapports"></span>
+      <span class="derniere chiffres" id="codesRapports"></span>
+      <span class="aller" id="allerRapports"></span>
+    </a>
+  </section>
   <a class="retour" id="retour" href="#" target="_blank" rel="noopener"></a>
   <footer id="pied"></footer>
 </div>
@@ -79,19 +96,27 @@
   "use strict";
   var T = {
     fr: { titre: "Extensions de navigateur du cabinet", intro: "Choisissez une extension : ses nouveautés, version par version, et son mode d'emploi.",
-          langue: "Langue", derniere: "Dernière version : {v}", retour: "Signaler une erreur ou proposer une idée", preparation: "Page en préparation", pied: "Auren — extensions Odoo et AdminPulse" },
+          langue: "Langue", derniere: "Dernière version : {v}", retour: "Signaler une erreur ou proposer une idée", preparation: "Page en préparation", pied: "Auren — extensions Odoo et AdminPulse",
+          rubrique: "Rapports Odoo", rapports: "Rapports pour les tableaux de bord Odoo",
+          texteRapports: "{n} modèles de tableaux de bord installés dans Odoo par l'outil Rapports comptables : à quoi sert chacun et comment le lire.", allerRapports: "Voir les rapports ›" },
     nl: { titre: "Browserextensies van het kantoor", intro: "Kies een extensie: haar nieuwigheden, versie per versie, en haar handleiding.",
-          langue: "Taal", derniere: "Laatste versie: {v}", retour: "Een fout melden of een idee voorstellen", preparation: "Pagina in voorbereiding", pied: "Auren — extensies voor Odoo en AdminPulse" },
+          langue: "Taal", derniere: "Laatste versie: {v}", retour: "Een fout melden of een idee voorstellen", preparation: "Pagina in voorbereiding", pied: "Auren — extensies voor Odoo en AdminPulse",
+          rubrique: "Odoo-rapporten", rapports: "Rapporten voor de Odoo-dashboards",
+          texteRapports: "{n} dashboardmodellen die de tool Rapports comptables in Odoo installeert: waarvoor elk dient en hoe het te lezen.", allerRapports: "Rapporten bekijken ›" },
     en: { titre: "The firm's browser extensions", intro: "Choose an extension: what's new, version by version, and its user guide.",
-          langue: "Language", derniere: "Latest version: {v}", retour: "Report a problem or suggest an idea", preparation: "Page in preparation", pied: "Auren — extensions for Odoo and AdminPulse" },
+          langue: "Language", derniere: "Latest version: {v}", retour: "Report a problem or suggest an idea", preparation: "Page in preparation", pied: "Auren — extensions for Odoo and AdminPulse",
+          rubrique: "Odoo reports", rapports: "Reports for Odoo dashboards",
+          texteRapports: "{n} dashboard templates that the Rapports comptables tool installs in Odoo: what each is for and how to read it.", allerRapports: "See the reports ›" },
     de: { titre: "Browsererweiterungen der Kanzlei", intro: "Wählen Sie eine Erweiterung: ihre Neuerungen, Version für Version, und ihre Bedienungsanleitung.",
-          langue: "Sprache", derniere: "Neueste Version: {v}", retour: "Fehler melden oder Idee vorschlagen", preparation: "Seite in Vorbereitung", pied: "Auren — Erweiterungen für Odoo und AdminPulse" }
+          langue: "Sprache", derniere: "Neueste Version: {v}", retour: "Fehler melden oder Idee vorschlagen", preparation: "Seite in Vorbereitung", pied: "Auren — Erweiterungen für Odoo und AdminPulse",
+          rubrique: "Odoo-Berichte", rapports: "Berichte für Odoo-Dashboards",
+          texteRapports: "{n} Dashboard-Vorlagen, die das Werkzeug Rapports comptables in Odoo installiert: wozu jede dient und wie man sie liest.", allerRapports: "Berichte ansehen ›" }
   };
   var LOCALES = { fr: "fr-BE", nl: "nl-BE", de: "de-BE", en: "en-GB" };
   var params = new URLSearchParams(location.search);
   var nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
   var langue = T[params.get("lang")] ? params.get("lang") : (T[nav] ? nav : "fr");
-  var donnees = { extensions: [] }, dernieres = {};
+  var donnees = { extensions: [] }, dernieres = {}, rapports = null;
   var $ = function (id) { return document.getElementById(id); };
   var t = function (k, v) { return (T[langue][k] || T.fr[k]).replace(/\{(\w)\}/g, function (_, x) { return v && x in v ? v[x] : ""; }); };
 
@@ -127,6 +152,16 @@
       li.appendChild(a);
       ul.appendChild(li);
     });
+    // Encart des rapports : visible seulement quand rapports/rapports.json est en ligne.
+    $("zoneRapports").hidden = !rapports;
+    if (rapports) {
+      $("rubriqueRapports").textContent = t("rubrique");
+      $("nomRapports").textContent = t("rapports");
+      $("texteRapports").textContent = t("texteRapports", { n: rapports.length });
+      $("codesRapports").textContent = rapports.map(function (r) { return r.code; }).join(" · ");
+      $("allerRapports").textContent = t("allerRapports");
+      $("encartRapports").href = "rapports/?lang=" + langue;
+    }
   }
 
   $("langue").addEventListener("change", function (e) {
@@ -146,6 +181,9 @@
       }).catch(function () {});
     });
   });
+  fetch("rapports/rapports.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d.rapports && d.rapports.length) { rapports = d.rapports; rendre(); }
+  }).catch(function () {});
   rendre();
 })();
 </script>

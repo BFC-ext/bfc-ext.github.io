@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<!--
+  Rapports pour les tableaux de bord Odoo : https://bfc-ext.github.io/rapports/
+  Page commune du site bfc-ext.github.io (SITE-EXTENSIONS-mise-en-place.md, section 9).
+  Lit rapports.json (catalogue des rapports d'Odoo-30, quatre langues) et ../extensions.json
+  (formulaire, nom de l'outil qui les installe). Deux vues dans la même page :
+    rapports/                la liste, une carte par rapport ;
+    rapports/?code=AF-04     la fiche d'un rapport.
+  Maquettes facultatives dans rapports/maquettes/ (nom donné par « maquette » dans rapports.json).
+  Autonome : ni script ni police chargés d'ailleurs.
+  Paramètres : ?lang=fr|nl|en|de (sinon la langue du navigateur, sinon le français), ?code=<code>.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapports Odoo</title>
+<link rel="icon" href="../icone.png">
+<style>
+  :root {
+    --paper: #fbfbfa; --panel: #ffffff; --ink: #1d1e1c; --ink-soft: #6b6f72;
+    --line: #e4e6e7; --line-strong: #ccd1d4; --accent: #1780b4; --accent-bright: #157caf;
+    --on-accent: #ffffff; --ok: #147a5c; --warn: #a8721a; --err: #b23a4e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #15181a; --panel: #1c2023; --ink: #eceeed; --ink-soft: #99a1a6;
+      --line: #2a3033; --line-strong: #3b4348; --accent: #4fb8ea; --accent-bright: #6cc7f2;
+      --on-accent: #10151a; --ok: #46bd97; --warn: #d9a648; --err: #e8708a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.55 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .page { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; }
+  .fil { margin: 0 0 12px; font-size: 14px; }
+  .fil a { color: var(--accent); text-decoration: none; }
+  .fil a:hover { text-decoration: underline; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  header img { height: 34px; width: auto; display: block; }
+  header a.logo { display: block; border-radius: 4px; }
+  .titre { flex: 1 1 260px; }
+  h1 { margin: 0; font-size: 22px; line-height: 1.25; }
+  .sous-titre { margin: 2px 0 0; color: var(--ink-soft); font-size: 13px; }
+  label.langue { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+  select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 8px; }
+  a:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .intro { margin: 20px 0 0; }
+  .intro p { margin: 0 0 6px; }
+  .intro a, .fiche a, footer a { color: var(--accent); }
+  .note { color: var(--ink-soft); font-size: 13px; }
+  ul.liste { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+  a.carte { display: block; text-decoration: none; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+  a.carte:hover { border-color: var(--accent); }
+  .entete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .code { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .nom { font-weight: 600; font-size: 16px; }
+  .resume { display: block; margin-top: 4px; font-size: 14px; color: var(--ink-soft); }
+  .marque { font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 6px; border: 1px solid var(--line-strong); color: var(--ink-soft); white-space: nowrap; }
+  .marque.test { border-color: var(--warn); color: var(--warn); }
+  .chiffres { font-variant-numeric: tabular-nums; }
+  /* Fiche */
+  .fiche h1 { font-size: 22px; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); }
+  .chapo { font-size: 16px; margin: 18px 0 0; }
+  figure { margin: 20px 0 0; }
+  figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  figcaption { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+  .fiche h2 { font-size: 17px; margin: 28px 0 6px; }
+  .fiche p { margin: 0 0 8px; }
+  .fiche ol, .fiche ul { margin: 0; padding-left: 22px; }
+  .fiche li { margin: 3px 0; }
+  .exemple { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin: 10px 0 0; }
+  .exemple strong { font-weight: 600; }
+  .attention { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 6px; padding: 10px 14px; }
+  nav.suite { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; font-size: 14px; }
+  nav.suite a { color: var(--accent); text-decoration: none; }
+  nav.suite a:hover { text-decoration: underline; }
+  .erreur { color: var(--err); }
+  footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); }
+  footer p { margin: 4px 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="fil"><a id="filHaut" href="../"></a></p>
+  <header>
+    <a class="logo" href="../" id="logoAccueil"><picture>
+      <source srcset="../auren-logo-sombre.png" media="(prefers-color-scheme: dark)">
+      <img src="../auren-logo.png" alt="Auren" width="122" height="34">
+    </picture></a>
+    <div class="titre">
+      <h1 id="titre"></h1>
+      <p class="sous-titre" id="sousTitre"></p>
+    </div>
+    <label class="langue"><span id="libLangue"></span>
+      <select id="langue">
+        <option value="fr">Français</option>
+        <option value="nl">Nederlands</option>
+        <option value="de">Deutsch</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </header>
+
+  <main id="contenu"></main>
+
+  <footer>
+    <p><a id="retour" href="#" target="_blank" rel="noopener"></a> · <a id="accueil" href="../"></a></p>
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var T = {
+    fr: { titre: "Rapports pour les tableaux de bord Odoo", sousTitre: "Rapports comptables · Odoo 19", langue: "Langue",
+          intro: "Modèles de tableaux de bord que l'outil Rapports comptables de {o} installe dans une base Odoo. Choisissez un rapport : à quoi il sert, comment le lire, ce qu'il faut surveiller.",
+          intro2: "Modèles de tableaux de bord que l'outil Rapports comptables installe dans une base Odoo. Choisissez un rapport : à quoi il sert, comment le lire, ce qu'il faut surveiller.",
+          aJour: "Catalogue à jour au {d} (Rapports comptables Odoo {v}).", marques: "Chaque rapport existe aux marques Auren et Moore ; la version Moore est à remplacer par la version Auren à partir du {d}.",
+          test: "En test", prochain: "Bientôt dans {o}", prochainLong: "Pas encore dans la version de {o} publiée au store : il viendra avec sa prochaine mise à jour.", testLong: "En test : à installer d'abord dans une base de recette.", version: "Version {v}", ancien: "anciennement {c}",
+          tous: "Tous les rapports", accueil: "Toutes les extensions", retour: "Signaler une erreur ou proposer une idée",
+          usage: "À quoi il sert", exemple: "Exemple", lecture: "Comment le lire", surveiller: "À surveiller", variantes: "Variantes",
+          capacite: "Capacité", aSavoir: "À savoir", marquesFiche: "Auren et Moore", maquetteVersion: "Maquette établie sur la {v} : même présentation, version publiée {w}.", maquette: "Maquette annotée, chiffres inventés : une illustration, pas une capture d'Odoo.",
+          precedent: "‹ {c}", suivant: "{c} ›", introuvable: "Ce rapport ne figure pas au catalogue.", erreur: "Impossible de lire le catalogue des rapports." },
+    nl: { titre: "Rapporten voor de Odoo-dashboards", sousTitre: "Boekhoudrapporten · Odoo 19", langue: "Taal",
+          intro: "Dashboardmodellen die de tool Rapports comptables van {o} in een Odoo-database installeert. Kies een rapport: waarvoor het dient, hoe het te lezen, waarop te letten.",
+          intro2: "Dashboardmodellen die de tool Rapports comptables in een Odoo-database installeert. Kies een rapport: waarvoor het dient, hoe het te lezen, waarop te letten.",
+          aJour: "Catalogus bijgewerkt op {d} (Rapports comptables Odoo {v}).", marques: "Elk rapport bestaat in de merken Auren en Moore; de Moore-versie moet vanaf {d} door de Auren-versie worden vervangen.",
+          test: "In test", prochain: "Binnenkort in {o}", prochainLong: "Nog niet in de versie van {o} in de store: het komt met de volgende update.", testLong: "In test: eerst in een testdatabase installeren.", version: "Versie {v}", ancien: "vroeger {c}",
+          tous: "Alle rapporten", accueil: "Alle extensies", retour: "Een fout melden of een idee voorstellen",
+          usage: "Waarvoor", exemple: "Voorbeeld", lecture: "Hoe lezen", surveiller: "Let op", variantes: "Varianten",
+          capacite: "Capaciteit", aSavoir: "Goed om te weten", marquesFiche: "Auren en Moore", maquetteVersion: "Maquette gemaakt op versie {v}: zelfde opmaak, gepubliceerde versie {w}.", maquette: "Geannoteerde maquette, verzonnen cijfers: een illustratie, geen schermafbeelding van Odoo.",
+          precedent: "‹ {c}", suivant: "{c} ›", introuvable: "Dit rapport staat niet in de catalogus.", erreur: "De catalogus van de rapporten kan niet worden gelezen." },
+    en: { titre: "Reports for Odoo dashboards", sousTitre: "Accounting reports · Odoo 19", langue: "Language",
+          intro: "Dashboard templates that the Rapports comptables tool of {o} installs in an Odoo database. Choose a report: what it is for, how to read it, what to watch.",
+          intro2: "Dashboard templates that the Rapports comptables tool installs in an Odoo database. Choose a report: what it is for, how to read it, what to watch.",
+          aJour: "Catalogue up to date as of {d} (Rapports comptables Odoo {v}).", marques: "Each report exists in the Auren and Moore brands; the Moore version is to be replaced by the Auren version from {d}.",
+          test: "In testing", prochain: "Coming to {o}", prochainLong: "Not yet in the version of {o} on the store: it will come with its next update.", testLong: "In testing: install it in a test database first.", version: "Version {v}", ancien: "formerly {c}",
+          tous: "All reports", accueil: "All extensions", retour: "Report a problem or suggest an idea",
+          usage: "What it is for", exemple: "Example", lecture: "How to read it", surveiller: "Watch out", variantes: "Variants",
+          capacite: "Capacity", aSavoir: "Good to know", marquesFiche: "Auren and Moore", maquetteVersion: "Mock-up made from {v}: same layout, published version {w}.", maquette: "Annotated mock-up, invented figures: an illustration, not an Odoo screenshot.",
+          precedent: "‹ {c}", suivant: "{c} ›", introuvable: "This report is not in the catalogue.", erreur: "The report catalogue cannot be read." },
+    de: { titre: "Berichte für Odoo-Dashboards", sousTitre: "Buchhaltungsberichte · Odoo 19", langue: "Sprache",
+          intro: "Dashboard-Vorlagen, die das Werkzeug Rapports comptables von {o} in einer Odoo-Datenbank installiert. Wählen Sie einen Bericht: wozu er dient, wie man ihn liest, worauf zu achten ist.",
+          intro2: "Dashboard-Vorlagen, die das Werkzeug Rapports comptables in einer Odoo-Datenbank installiert. Wählen Sie einen Bericht: wozu er dient, wie man ihn liest, worauf zu achten ist.",
+          aJour: "Katalog auf dem Stand vom {d} (Rapports comptables Odoo {v}).", marques: "Jeder Bericht besteht in den Marken Auren und Moore; die Moore-Version ist ab dem {d} durch die Auren-Version zu ersetzen.",
+          test: "In Test", prochain: "Bald in {o}", prochainLong: "Noch nicht in der Store-Version von {o}: Er kommt mit dem nächsten Update.", testLong: "In Test: zuerst in einer Testdatenbank installieren.", version: "Version {v}", ancien: "früher {c}",
+          tous: "Alle Berichte", accueil: "Alle Erweiterungen", retour: "Fehler melden oder Idee vorschlagen",
+          usage: "Wozu", exemple: "Beispiel", lecture: "So liest man ihn", surveiller: "Zu beachten", variantes: "Varianten",
+          capacite: "Kapazität", aSavoir: "Gut zu wissen", marquesFiche: "Auren und Moore", maquetteVersion: "Modell auf Grundlage von {v}: gleicher Aufbau, veröffentlichte Version {w}.", maquette: "Kommentiertes Modell, erfundene Zahlen: eine Illustration, kein Odoo-Bildschirmfoto.",
+          precedent: "‹ {c}", suivant: "{c} ›", introuvable: "Dieser Bericht steht nicht im Katalog.", erreur: "Der Berichtskatalog kann nicht gelesen werden." }
+  };
+  var LOCALES = { fr: "fr-BE", nl: "nl-BE", de: "de-BE", en: "en-GB" };
+  var params = new URLSearchParams(location.search);
+  var nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
+  var langue = T[params.get("lang")] ? params.get("lang") : (T[nav] ? nav : "fr");
+  var donnees = null, commun = {}, erreur = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var t = function (k, v) { return (T[langue][k] || T.fr[k]).replace(/\{(\w)\}/g, function (_, x) { return v && x in v ? v[x] : ""; }); };
+  var texte = function (r) { return r.textes[langue] || r.textes.fr; };
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+  function date(iso) {
+    if (!iso) return "";
+    var p = iso.split("-");
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(LOCALES[langue], { day: "numeric", month: "long", year: "numeric" });
+  }
+  function lien(code) {
+    var p = new URLSearchParams(); p.set("lang", langue); if (code) p.set("code", code);
+    return "?" + p.toString();
+  }
+  // Paragraphe dont un passage {o} devient un lien vers la page de l'outil.
+  function phraseAvecLien(modele, libelle, href) {
+    var p = el("p"), morceaux = modele.split("{o}");
+    p.appendChild(document.createTextNode(morceaux[0]));
+    var a = el("a", null, libelle); a.href = href; p.appendChild(a);
+    p.appendChild(document.createTextNode(morceaux[1] || ""));
+    return p;
+  }
+  function badgeTest(r) { return r.statut === "test" ? el("span", "marque test", t("test")) : null; }
+  // Rapport pas encore dans la version de l'outil publiée au store.
+  function nomOutil() {
+    var o = (donnees && donnees.outil) || {}, e = (commun.extensions || []).filter(function (x) { return x.dossier === o.dossier; })[0];
+    return e ? e.nom : "Outils DB";
+  }
+  function badgeProchain(r) { return r.dans_outil === false ? el("span", "marque", t("prochain", { o: nomOutil() })) : null; }
+
+  function rendreListe(m) {
+    document.title = t("titre");
+    $("titre").textContent = t("titre");
+    $("sousTitre").textContent = t("sousTitre");
+    $("filHaut").textContent = "‹ " + t("accueil");
+    $("filHaut").href = "../?lang=" + langue;
+    var intro = el("div", "intro");
+    var outil = donnees.outil || {}, ext = (commun.extensions || []).filter(function (e) { return e.dossier === outil.dossier; })[0];
+    // Modèle brut (sans t(), qui viderait {o}) : {o} devient le lien vers la page de l'outil.
+    intro.appendChild(ext ? phraseAvecLien(T[langue].intro || T.fr.intro, ext.nom, "../" + ext.dossier + "/?lang=" + langue) : el("p", null, t("intro2")));
+    if (donnees.transition_moore) intro.appendChild(el("p", "note", t("marques", { d: date(donnees.transition_moore) })));
+    if (donnees.source) intro.appendChild(el("p", "note chiffres", t("aJour", { d: date(donnees.source.date), v: donnees.source.version })));
+    m.appendChild(intro);
+    var ul = el("ul", "liste");
+    donnees.rapports.forEach(function (r) {
+      var x = texte(r), li = el("li"), a = el("a", "carte");
+      a.href = lien(r.code); a.dataset.code = r.code;
+      var h = el("span", "entete");
+      h.appendChild(el("span", "code", r.code));
+      h.appendChild(el("span", "nom", x.intitule));
+      var b = badgeTest(r); if (b) h.appendChild(b);
+      var bp = badgeProchain(r); if (bp) h.appendChild(bp);
+      a.appendChild(h);
+      a.appendChild(el("span", "resume", x.resume));
+      li.appendChild(a); ul.appendChild(li);
+    });
+    m.appendChild(ul);
+  }
+
+  function section(m, titre, contenu) {
+    if (!contenu) return;
+    m.appendChild(el("h2", null, titre));
+    m.appendChild(contenu);
+  }
+  function liste(tag, items) {
+    if (!items || !items.length) return null;
+    var l = el(tag); items.forEach(function (i) { l.appendChild(el("li", null, i)); }); return l;
+  }
+
+  function rendreFiche(m, r) {
+    var x = texte(r), i = donnees.rapports.indexOf(r);
+    document.title = r.code + " – " + x.intitule;
+    $("titre").textContent = r.code + " – " + x.intitule;
+    $("sousTitre").textContent = t("titre");
+    $("filHaut").textContent = "‹ " + t("tous");
+    $("filHaut").href = lien(null);
+    m.className = "fiche";
+    var meta = el("p", "meta");
+    meta.appendChild(el("span", "chiffres", t("version", { v: r.version }) + (r.ancien_code ? " · " + t("ancien", { c: r.ancien_code }) : "") + " · " + t("marquesFiche")));
+    var b = badgeTest(r); if (b) { b.title = t("testLong"); meta.appendChild(b); }
+    var bp = badgeProchain(r); if (bp) { bp.title = t("prochainLong", { o: nomOutil() }); meta.appendChild(bp); }
+    m.appendChild(meta);
+    m.appendChild(el("p", "chapo", x.resume));
+
+    if (r.maquette) {
+      var fig = el("figure"), img = el("img");
+      img.src = "maquettes/" + encodeURIComponent(r.maquette);
+      img.alt = r.code + " – " + x.intitule; img.loading = "lazy";
+      img.onerror = function () { fig.hidden = true; };   // maquette pas encore déposée : la fiche reste complète
+      fig.appendChild(img); fig.appendChild(el("figcaption", null, t("maquette") + (r.maquette_version && r.maquette_version !== r.version ? " " + t("maquetteVersion", { v: r.maquette_version, w: r.version }) : "")));
+      m.appendChild(fig);
+    }
+
+    var u = el("div"); u.appendChild(el("p", null, x.usage));
+    if (x.exemple) { var ex = el("p", "exemple"); ex.appendChild(el("strong", null, t("exemple") + (langue === "fr" ? " : " : ": "))); ex.appendChild(document.createTextNode(x.exemple)); u.appendChild(ex); }
+    section(m, t("usage"), u);
+    section(m, t("lecture"), liste("ol", x.lecture));
+    section(m, t("surveiller"), x.surveiller ? el("p", "attention", x.surveiller) : null);
+    section(m, t("variantes"), liste("ul", x.variantes));
+    section(m, t("capacite"), x.capacite ? el("p", "chiffres", x.capacite) : null);
+    section(m, t("aSavoir"), x.a_savoir ? el("p", null, x.a_savoir) : null);
+    if (r.statut === "test") m.appendChild(el("p", "note", t("testLong")));
+    if (r.dans_outil === false) m.appendChild(el("p", "note", t("prochainLong", { o: nomOutil() })));
+
+    var nv = el("nav", "suite"), p = donnees.rapports[i - 1], s = donnees.rapports[i + 1];
+    var ap = el("a"), as = el("a");
+    if (p) { ap.href = lien(p.code); ap.dataset.code = p.code; ap.textContent = t("precedent", { c: p.code + " – " + texte(p).intitule }); }
+    if (s) { as.href = lien(s.code); as.dataset.code = s.code; as.textContent = t("suivant", { c: s.code + " – " + texte(s).intitule }); }
+    nv.appendChild(p ? ap : el("span")); nv.appendChild(s ? as : el("span"));
+    m.appendChild(nv);
+  }
+
+  function rendre() {
+    document.documentElement.lang = langue;
+    $("langue").value = langue;
+    $("libLangue").textContent = t("langue");
+    $("accueil").textContent = t("accueil");
+    $("accueil").href = "../?lang=" + langue;
+    $("logoAccueil").title = t("accueil");
+    $("logoAccueil").href = "../?lang=" + langue;
+    $("retour").textContent = t("retour");
+    if (commun.formulaire) { $("retour").href = commun.formulaire; $("retour").hidden = false; } else $("retour").hidden = true;
+    var m = $("contenu"); m.innerHTML = ""; m.className = "";
+    if (erreur) { $("titre").textContent = t("titre"); m.appendChild(el("p", "erreur intro", t("erreur"))); return; }
+    if (!donnees) { $("titre").textContent = t("titre"); return; }
+    var code = params.get("code");
+    if (!code) return rendreListe(m);
+    var r = donnees.rapports.filter(function (x) { return x.code.toLowerCase() === code.toLowerCase(); })[0];
+    if (r) return rendreFiche(m, r);
+    rendreListe(m);
+    m.insertBefore(el("p", "erreur intro", t("introuvable") + " (" + code + ")"), m.firstChild);
+  }
+
+  // Navigation entre la liste et les fiches sans recharger la page ; l'adresse reste partageable.
+  function aller(code) {
+    if (code) params.set("code", code); else params.delete("code");
+    params.set("lang", langue);
+    history.pushState(null, "", "?" + params.toString());
+    rendre();
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest("a");
+    if (!a || !donnees) return;
+    if (a.dataset.code) { e.preventDefault(); aller(a.dataset.code); }
+    else if (a.id === "filHaut" && params.get("code")) { e.preventDefault(); aller(null); }
+  });
+  window.addEventListener("popstate", function () {
+    params = new URLSearchParams(location.search);
+    if (T[params.get("lang")]) langue = params.get("lang");
+    rendre();
+  });
+  $("langue").addEventListener("change", function (e) {
+    langue = e.target.value;
+    params.set("lang", langue);
+    history.replaceState(null, "", "?" + params.toString());
+    rendre();
+  });
+
+  rendre();
+  Promise.all([
+    fetch("rapports.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch("../extensions.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; })
+  ]).then(function (res) {
+    donnees = res[0]; commun = res[1]; rendre();
+  }).catch(function () { erreur = true; rendre(); });
+})();
+</script>
+</body>
+</html>
