@@ -26,7 +26,7 @@
 <body>
 <main>
   <h1>Outils AP</h1>
-  <p class="meta">Extension de navigateur à usage interne du cabinet · version 1.12.0 · 14 décembre 2026</p>
+  <p class="meta">Extension de navigateur à usage interne du cabinet · version 1.14.0 · 17 décembre 2026</p>
   <nav aria-label="Langue"><a href="#fr">Français</a><a href="#nl">Nederlands</a><a href="#en">English</a><a href="#de">Deutsch</a></nav>
 
   <section id="fr" lang="fr">
@@ -44,7 +44,7 @@
     <h3>Ce qui est conservé</h3>
     <p>Dans le stockage local du navigateur : les réglages des outils, les devis, les dossiers lus par l'outil Forfait, les forfaits validés et leur historique, le journal des mails. Le dossier ouvert est gardé en stockage de session et effacé à la fermeture du navigateur. Les paramètres de l'outil Lettres de mission (signataires, montants, listes) sont rangés dans le stockage synchronisé de Chrome : si la synchronisation est activée, ils suivent le profil Chrome de l'utilisateur sur ses autres appareils.</p>
     <h3>Ce qui est écrit dans AdminPulse</h3>
-    <p>Seul l'outil Mail du forfait écrit dans AdminPulse, après confirmation : les paramètres de la tâche de facturation du forfait, son mail et le statut de sa sous-tâche e-mail. Rien n'est écrit dans Odoo.</p>
+    <p>Deux outils écrivent dans AdminPulse, chaque fois après confirmation de l'utilisateur. Mail du forfait : les paramètres de la tâche de facturation du forfait, son mail et le statut de sa sous-tâche e-mail. Lettres de mission, avec « Générer et déposer dans AdminPulse » : la lettre de mission produite, déposée dans les documents du client avec le type « Lettre de mission » et le statut « Signature nécessaire ». Rien n'est écrit dans Odoo.</p>
     <h3>Liens vers le site des extensions et le formulaire de retours</h3>
     <p>Au pied du panneau, « Nouveautés » et « Signaler ou proposer » ouvrent, sur un clic de l'utilisateur et dans un nouvel onglet, la page de l'extension sur le site des extensions du cabinet (bfc-ext.github.io, hébergé par GitHub) et le formulaire de retours (Microsoft Forms). L'extension ne leur transmet aucune donnée de dossier : seuls la langue d'affichage et le numéro de version de l'extension figurent dans l'adresse de la page des nouveautés. Ce que l'utilisateur écrit dans le formulaire, il l'envoie lui-même au cabinet ; il n'y met aucune donnée de client.</p>
     <h3>Suppression</h3>
@@ -68,7 +68,7 @@
     <h3>Wat bewaard wordt</h3>
     <p>In de lokale opslag van de browser: de instellingen van de tools, de offertes, de door de tool Forfait gelezen dossiers, de gevalideerde forfaits en hun geschiedenis, het logboek van de mails. Het open dossier wordt in sessieopslag bewaard en gewist wanneer de browser gesloten wordt. De instellingen van de tool Opdrachtbrieven (ondertekenaars, bedragen, lijsten) staan in de gesynchroniseerde opslag van Chrome: als synchronisatie ingeschakeld is, volgen ze het Chrome-profiel van de gebruiker op zijn andere toestellen.</p>
     <h3>Wat in AdminPulse geschreven wordt</h3>
-    <p>Alleen de tool Mail van het forfait schrijft in AdminPulse, na bevestiging: de parameters van de facturatietaak van het forfait, haar mail en de status van haar e-mail-subtaak. Er wordt niets in Odoo geschreven.</p>
+    <p>Twee tools schrijven in AdminPulse, telkens na bevestiging door de gebruiker. Mail van het forfait: de parameters van de facturatietaak van het forfait, haar mail en de status van haar e-mail-subtaak. Opdrachtbrieven, met « Générer et déposer dans AdminPulse »: de gemaakte opdrachtbrief, geplaatst bij de documenten van de klant met het type « Opdrachtbrief » en de status « Handtekening nodig ». Er wordt niets in Odoo geschreven.</p>
     <h3>Links naar de site van de extensies en het feedbackformulier</h3>
     <p>Onderaan het paneel openen „Nieuw” en „Melden of voorstellen”, na een klik van de gebruiker en in een nieuw tabblad, de pagina van de extensie op de site van de extensies van het kantoor (bfc-ext.github.io, gehost door GitHub) en het feedbackformulier (Microsoft Forms). De extensie geeft hun geen dossiergegevens door: alleen de weergavetaal en het versienummer van de extensie staan in het adres van de pagina met nieuwigheden. Wat de gebruiker in het formulier schrijft, stuurt hij zelf naar het kantoor; hij vermeldt er geen klantgegevens in.</p>
     <h3>Verwijdering</h3>
@@ -92,7 +92,7 @@
     <h3>What is kept</h3>
     <p>In the browser's local storage: the tools' settings, quotes, clients read by the Flat fee tool, validated fees and their history, the email log. The open client is kept in session storage and erased when the browser closes. The settings of the Engagement letters tool (signatories, amounts, lists) are kept in Chrome's synchronised storage: if sync is on, they follow the user's Chrome profile to their other devices.</p>
     <h3>What is written to AdminPulse</h3>
-    <p>Only the Flat fee email tool writes to AdminPulse, after confirmation: the parameters of the flat fee billing task, its email and the status of its email sub-task. Nothing is written to Odoo.</p>
+    <p>Two tools write to AdminPulse, each time after the user confirms. Flat fee email: the parameters of the flat fee billing task, its email and the status of its email sub-task. Engagement letters, with « Générer et déposer dans AdminPulse »: the engagement letter produced, filed in the client’s documents with the type “Engagement letter” and the status “Signature required”. Nothing is written to Odoo.</p>
     <h3>Links to the extensions site and the feedback form</h3>
     <p>At the foot of the panel, “What's new” and “Report or suggest” open, when the user clicks them and in a new tab, the extension's page on the firm's extensions site (bfc-ext.github.io, hosted by GitHub) and the feedback form (Microsoft Forms). The extension passes them no client data: only the display language and the extension's version number appear in the address of the what's-new page. What the user writes in the form, they send to the firm themselves; they put no client data in it.</p>
     <h3>Deletion</h3>
@@ -116,7 +116,7 @@
     <h3>Was gespeichert wird</h3>
     <p>Im lokalen Speicher des Browsers: die Einstellungen der Werkzeuge, die Angebote, die vom Werkzeug Pauschale gelesenen Akten, die bestätigten Pauschalen und ihr Verlauf, das Protokoll der E-Mails. Die geöffnete Akte wird im Sitzungsspeicher gehalten und beim Schließen des Browsers gelöscht. Die Einstellungen des Werkzeugs Auftragsschreiben (Unterzeichner, Beträge, Listen) liegen im synchronisierten Speicher von Chrome: Ist die Synchronisierung eingeschaltet, folgen sie dem Chrome-Profil des Benutzers auf seine anderen Geräte.</p>
     <h3>Was in AdminPulse geschrieben wird</h3>
-    <p>Nur das Werkzeug E-Mail zur Pauschale schreibt in AdminPulse, nach Bestätigung: die Parameter der Abrechnungsaufgabe der Pauschale, ihre E-Mail und den Status ihrer E-Mail-Teilaufgabe. In Odoo wird nichts geschrieben.</p>
+    <p>Zwei Werkzeuge schreiben in AdminPulse, jeweils nach Bestätigung durch den Benutzer. E-Mail zur Pauschale: die Parameter der Abrechnungsaufgabe der Pauschale, ihre E-Mail und den Status ihrer E-Mail-Teilaufgabe. Auftragsschreiben, mit « Générer et déposer dans AdminPulse »: das erstellte Auftragsschreiben, in den Dokumenten des Kunden abgelegt mit dem Typ „Auftragsschreiben“ und dem Status „Unterschrift erforderlich“. In Odoo wird nichts geschrieben.</p>
     <h3>Links zur Website der Erweiterungen und zum Rückmeldeformular</h3>
     <p>Am Fuß des Panels öffnen „Neuerungen“ und „Melden oder vorschlagen“ auf Klick des Benutzers in einem neuen Tab die Seite der Erweiterung auf der Website der Erweiterungen der Kanzlei (bfc-ext.github.io, gehostet von GitHub) und das Rückmeldeformular (Microsoft Forms). Die Erweiterung übermittelt ihnen keine Aktendaten: nur die Anzeigesprache und die Versionsnummer der Erweiterung stehen in der Adresse der Seite mit den Neuerungen. Was der Benutzer in das Formular schreibt, sendet er selbst an die Kanzlei; er gibt dort keine Mandantendaten an.</p>
     <h3>Löschung</h3>

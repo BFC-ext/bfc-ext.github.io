@@ -3,6 +3,58 @@
  "nom": "Outils AP",
  "versions": [
   {
+   "version": "1.14.0",
+   "date": "2026-12-17",
+   "textes": {
+    "fr": [
+     "Lettres de mission : nouveau bouton « Générer et déposer dans AdminPulse ». La lettre est déposée dans les documents du client, type « Lettre de mission », signature nécessaire, après confirmation.",
+     "Avant le dépôt, le numéro d'entreprise de la lettre est comparé à la fiche AdminPulse du dossier ; une lettre du même nom déjà déposée est signalée.",
+     "« Générer la lettre (Word) » reste inchangé : la lettre est téléchargée sur le poste."
+    ],
+    "nl": [
+     "Opdrachtbrieven: nieuwe knop „Générer et déposer dans AdminPulse”. De brief wordt na bevestiging bij de documenten van de klant geplaatst, type „Opdrachtbrief”, handtekening nodig.",
+     "Voor het plaatsen wordt het ondernemingsnummer van de brief vergeleken met de AdminPulse-fiche van het dossier; een brief met dezelfde naam die al geplaatst werd, wordt gemeld.",
+     "„Générer la lettre (Word)” blijft ongewijzigd: de brief wordt op de computer gedownload."
+    ],
+    "en": [
+     "Engagement letters: new “Générer et déposer dans AdminPulse” button. After confirmation, the letter is filed in the client’s documents, type “Engagement letter”, signature required.",
+     "Before filing, the letter’s company number is checked against the client’s AdminPulse record; a letter of the same name already filed is flagged.",
+     "“Générer la lettre (Word)” is unchanged: the letter is downloaded to the computer."
+    ],
+    "de": [
+     "Auftragsschreiben: neue Schaltfläche „Générer et déposer dans AdminPulse“. Nach Bestätigung wird das Schreiben in den Dokumenten des Kunden abgelegt, Typ „Auftragsschreiben“, Unterschrift erforderlich.",
+     "Vor dem Ablegen wird die Unternehmensnummer des Schreibens mit der AdminPulse-Karte der Akte verglichen; ein bereits abgelegtes gleichnamiges Schreiben wird gemeldet.",
+     "„Générer la lettre (Word)“ bleibt unverändert: Das Schreiben wird auf den Rechner heruntergeladen."
+    ]
+   }
+  },
+  {
+   "version": "1.13.0",
+   "date": "2026-12-16",
+   "textes": {
+    "fr": [
+     "Forfait du dossier : fiches de paie des dirigeants. Nombre de dirigeants lu dans AdminPulse ou saisi, prix d'une fiche mensuelle dans les paramètres, et tirette « Comprises » ou « Non comprises » dans le montant calculé.",
+     "« Valider ce forfait » garde aussi les fiches de paie : le forfait validé est celui de la tirette, fiches comprises ou ajoutées.",
+     "Lettres de mission : en reprenant le forfait validé, « Déclaration de retenue à la source » est cochée avec le nombre de dirigeants, et « Service aux chefs d'entreprise » avec le forfait précompte pro, 12 fiches d'un dirigeant."
+    ],
+    "nl": [
+     "Forfait van het dossier: loonfiches van de bedrijfsleiders. Aantal bedrijfsleiders gelezen in AdminPulse of ingegeven, prijs van een maandelijkse fiche in de instellingen, en schakelaar „Inbegrepen” of „Niet inbegrepen” in het berekende bedrag.",
+     "„Dit forfait valideren” bewaart ook de loonfiches: het gevalideerde forfait is dat van de schakelaar, fiches inbegrepen of opgeteld.",
+     "Opdrachtbrieven: bij het overnemen van het gevalideerde forfait wordt „Déclaration de retenue à la source” aangevinkt met het aantal bedrijfsleiders, en „Service aux chefs d'entreprise” met het forfait bedrijfsvoorheffing, 12 fiches van één bedrijfsleider."
+    ],
+    "en": [
+     "Client flat fee: directors' payslips. Number of directors read in AdminPulse or entered, price of a monthly payslip in the settings, and an “Included” or “Not included” switch in the calculated amount.",
+     "“Validate this fee” also keeps the payslips: the validated fee is the one set by the switch, payslips included or added.",
+     "Engagement letters: when the validated fee is used, “Déclaration de retenue à la source” is ticked with the number of directors, and “Service aux chefs d'entreprise” with the withholding tax fee, 12 payslips of one director."
+    ],
+    "de": [
+     "Pauschale der Akte: Lohnzettel der Geschäftsführer. Anzahl der Geschäftsführer aus AdminPulse gelesen oder erfasst, Preis eines monatlichen Lohnzettels in den Einstellungen, und Schalter „Enthalten“ oder „Nicht enthalten“ im berechneten Betrag.",
+     "„Diese Pauschale bestätigen“ bewahrt auch die Lohnzettel: die bestätigte Pauschale ist die des Schalters, Lohnzettel enthalten oder hinzugefügt.",
+     "Auftragsschreiben: beim Übernehmen der bestätigten Pauschale wird „Déclaration de retenue à la source“ mit der Anzahl der Geschäftsführer angekreuzt, und „Service aux chefs d'entreprise“ mit der Lohnsteuerpauschale, 12 Lohnzettel eines Geschäftsführers."
+    ]
+   }
+  },
+  {
    "version": "1.12.0",
    "date": "2026-12-14",
    "textes": {
@@ -311,13 +363,13 @@
   }
  ],
  "modeEmploi": {
-  "version": "1.12.0",
-  "adresse": "https://github.com/bfc-ext/bfc-ext.github.io/releases/download/ap-11-1.12.0/",
+  "version": "1.14.0",
+  "adresse": "https://github.com/bfc-ext/bfc-ext.github.io/releases/download/ap-11-1.14.0/",
   "fichiers": {
-   "fr": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_12_0.pdf",
-   "nl": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_12_0_NL.pdf",
-   "en": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_12_0_EN.pdf",
-   "de": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_12_0_DE.pdf"
+   "fr": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_14_0.pdf",
+   "nl": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_14_0_NL.pdf",
+   "en": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_14_0_EN.pdf",
+   "de": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_14_0_DE.pdf"
   }
  },
  "equipe": "Fabian BOSTEM - Alain HACON - Robert GUIAUX - Loïc GIOT - Bertrand NOEZ"
