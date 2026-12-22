@@ -3,6 +3,58 @@
  "nom": "Outils AP",
  "versions": [
   {
+   "version": "1.16.0",
+   "date": "2026-12-22",
+   "textes": {
+    "fr": [
+     "Mail du forfait : envoyé par AdminPulse, le mail peut emporter la lettre de mission déposée par Lettres de mission, en Word. La signature reste demandée à part.",
+     "La lettre est proposée cochée quand elle correspond au forfait validé ; sinon l'outil dit pourquoi. La confirmation d'envoi cite la pièce jointe."
+    ],
+    "nl": [
+     "Mail van het forfait: verstuurd via AdminPulse kan de mail de opdrachtbrief meenemen die Opdrachtbrieven geplaatst heeft, in Word. De handtekening blijft apart gevraagd.",
+     "De brief wordt aangevinkt voorgesteld wanneer hij overeenkomt met het gevalideerde forfait; anders zegt de tool waarom. De bevestiging van de verzending vermeldt de bijlage."
+    ],
+    "en": [
+     "Flat fee email: sent through AdminPulse, the email can carry the engagement letter filed by Engagement letters, in Word. Signature is still requested separately.",
+     "The letter is offered ticked when it matches the validated fee; otherwise the tool says why. The sending confirmation names the attachment."
+    ],
+    "de": [
+     "E-Mail zur Pauschale: Über AdminPulse versandt, kann die E-Mail das von Auftragsschreiben abgelegte Auftragsschreiben in Word mitnehmen. Die Unterschrift wird weiter getrennt angefordert.",
+     "Das Schreiben wird angehakt angeboten, wenn es zur bestätigten Pauschale passt; sonst sagt das Werkzeug warum. Die Versandbestätigung nennt den Anhang."
+    ]
+   }
+  },
+  {
+   "version": "1.15.0",
+   "date": "2026-12-22",
+   "textes": {
+    "fr": [
+     "Forfait du dossier passe en 1.7.1 : forfait libre mensuel ou annuel, détail de ce qui est facturé (IT, prestations, fiches de paie, forfait complet) et paramètres propres à votre bureau.",
+     "Lettres de mission : une tirette dit si le forfait annuel comprend les fiches de paie ; un encadré, avant « Facturation du prix annuel », reprend les montants facturés en mensuel et en annuel.",
+     "Lettres de mission, Paramètres : « Votre bureau » (fiches de paie, tarifs horaires de la lettre, lieux, signataires). Nouvelle rubrique « Missions spécifiques et diverses ».",
+     "Lettres : « Honoraires récurrents » ; le forfait annuel est « hors TVA et hors forfait IT »."
+    ],
+    "nl": [
+     "Forfait van het dossier gaat naar 1.7.1: vrij forfait per maand of per jaar, detail van wat gefactureerd wordt (IT, prestaties, loonfiches, volledig forfait) en parameters eigen aan uw kantoor.",
+     "Opdrachtbrieven: een schakelaar zegt of het jaarforfait de loonfiches bevat; een kader vóór „Facturation du prix annuel” toont de gefactureerde bedragen per maand en per jaar.",
+     "Opdrachtbrieven, Parameters: „Votre bureau” (loonfiches, uurtarieven van de brief, plaatsen, ondertekenaars). Nieuwe rubriek „Missions spécifiques et diverses”.",
+     "Brieven: „Honoraires récurrents”; het jaarforfait is „hors TVA et hors forfait IT”."
+    ],
+    "en": [
+     "Client flat fee moves to 1.7.1: free fee per month or per year, breakdown of what is invoiced (IT, services, payslips, full fee) and settings specific to your office.",
+     "Engagement letters: a switch says whether the annual fee includes payslips; a box before “Facturation du prix annuel” shows the invoiced amounts per month and per year.",
+     "Engagement letters, Settings: “Votre bureau” (payslips, hourly rates in the letter, places, signatories). New “Missions spécifiques et diverses” section.",
+     "Letters: “Honoraires récurrents”; the annual fee is “hors TVA et hors forfait IT”."
+    ],
+    "de": [
+     "Pauschale der Akte geht auf 1.7.1: freie Pauschale pro Monat oder pro Jahr, Aufschlüsselung des Berechneten (IT, Leistungen, Lohnzettel, Gesamtpauschale) und Einstellungen Ihres Büros.",
+     "Auftragsschreiben: Ein Schalter sagt, ob die Jahrespauschale die Lohnzettel enthält; ein Kasten vor „Facturation du prix annuel“ zeigt die berechneten Beträge pro Monat und pro Jahr.",
+     "Auftragsschreiben, Einstellungen: „Votre bureau“ (Lohnzettel, Stundensätze im Schreiben, Orte, Unterzeichner). Neue Rubrik „Missions spécifiques et diverses“.",
+     "Schreiben: „Honoraires récurrents“; die Jahrespauschale ist „hors TVA et hors forfait IT“."
+    ]
+   }
+  },
+  {
    "version": "1.14.0",
    "date": "2026-12-17",
    "textes": {
@@ -363,13 +415,13 @@
   }
  ],
  "modeEmploi": {
-  "version": "1.14.0",
-  "adresse": "https://github.com/bfc-ext/bfc-ext.github.io/releases/download/ap-11-1.14.0/",
+  "version": "1.16.0",
+  "adresse": "https://github.com/bfc-ext/bfc-ext.github.io/releases/download/ap-11-1.16.0/",
   "fichiers": {
-   "fr": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_14_0.pdf",
-   "nl": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_14_0_NL.pdf",
-   "en": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_14_0_EN.pdf",
-   "de": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_14_0_DE.pdf"
+   "fr": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_16_0.pdf",
+   "nl": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_16_0_NL.pdf",
+   "en": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_16_0_EN.pdf",
+   "de": "EXTN-AP-11_-_Mode-emploi-Outils-AP_1_16_0_DE.pdf"
   }
  },
  "equipe": "Fabian BOSTEM - Alain HACON - Robert GUIAUX - Loïc GIOT - Bertrand NOEZ"
