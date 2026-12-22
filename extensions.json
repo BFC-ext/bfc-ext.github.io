@@ -12,25 +12,25 @@
    "reference": "Odoo-28",
    "dossier": "odoo-28",
    "nom": "Outils DB Multi",
-   "politique": "https://bfc-ext.github.io/odoo-28/confidentialite/"
+   "politique": "https://bfc-ext.github.io/outildbmulti/"
   },
   {
    "reference": "Odoo-1",
    "dossier": "odoo-1",
    "nom": "Suivi comptable Odoo",
-   "politique": null
+   "politique": "https://bfc-ext.github.io/odoo-1/confidentialite/"
   },
   {
    "reference": "AP-11",
    "dossier": "ap-11",
    "nom": "Outils AP",
-   "politique": "https://bfc-ext.github.io/ap-11/confidentialite/"
+   "politique": null
   },
   {
    "reference": "AP-10",
    "dossier": "ap-10",
    "nom": "Outils AP Multi",
-   "politique": "https://bfc-ext.github.io/ap-10/confidentialite/"
+   "politique": null
   }
  ]
 }

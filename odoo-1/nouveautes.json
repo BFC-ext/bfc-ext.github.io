@@ -3,6 +3,33 @@
  "nom": "Suivi comptable Odoo",
  "versions": [
   {
+   "version": "1.18.0",
+   "date": "2026-12-22",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Analyse automatique : une analyse part seule chaque jour à 8 h, et une seconde à midi peut être activée.",
+     "Les heures se règlent dans les Réglages, section « Analyse automatique », qui affiche le prochain rendez-vous.",
+     "Navigateur fermé à l’heure dite : l’analyse est reportée à son prochain démarrage, pas perdue."
+    ],
+    "nl": [
+     "Automatische analyse: elke dag om 8 uur start vanzelf een analyse, en een tweede om 12 uur kan worden ingeschakeld.",
+     "De uren stelt u in bij de Instellingen, rubriek « Automatische analyse », die ook de volgende afspraak toont.",
+     "Browser gesloten op het afgesproken uur: de analyse wordt uitgesteld tot de volgende opstart, niet overgeslagen."
+    ],
+    "en": [
+     "Automatic analysis: one starts on its own every day at 8 am, and a second one at midday can be switched on.",
+     "The times are set in Settings, under “Automatic analysis”, which also shows the next appointment.",
+     "Browser closed at the set time: the analysis is put off until it next opens, not skipped."
+    ],
+    "de": [
+     "Automatische Analyse: täglich um 8 Uhr startet von selbst eine Analyse, eine zweite um 12 Uhr lässt sich einschalten.",
+     "Die Zeiten werden in den Einstellungen unter „Automatische Analyse“ gesetzt, wo auch der nächste Termin steht.",
+     "Browser zur eingestellten Zeit geschlossen: die Analyse wird auf den nächsten Start verschoben, nicht ausgelassen."
+    ]
+   }
+  },
+  {
    "version": "1.17.0",
    "date": "2026-12-14",
    "corrective": false,
@@ -397,12 +424,12 @@
   }
  ],
  "modeEmploi": {
-  "version": "1.17.0",
+  "version": "1.18.0",
   "fichiers": {
-   "fr": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_17_0.pdf",
-   "nl": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_17_0_NL.pdf",
-   "en": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_17_0_EN.pdf",
-   "de": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_17_0_DE.pdf"
+   "fr": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_18_0.pdf",
+   "nl": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_18_0_NL.pdf",
+   "en": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_18_0_EN.pdf",
+   "de": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_18_0_DE.pdf"
   }
  },
  "equipe": "Fabian BOSTEM - Alain HACON - Robert GUIAUX - Loïc GIOT - Bertrand NOEZ"
