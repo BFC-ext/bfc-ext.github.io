@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<!--
+  Notes de fonctionnement : https://bfc-ext.github.io/notes/
+  Page commune du site bfc-ext.github.io. Lit notes.json (catalogue, quatre langues),
+  contenu/<code en minuscules>.json (texte d'une note) et ../extensions.json (formulaire).
+    notes/                 la liste, une carte par note ;
+    notes/?code=ODOO2      la note.
+  Images d'une note : images/<code en minuscules>-<langue>.json (un seul fichier, car GitHub
+  limite un envoi à 100 fichiers). Fichiers écrits par notes_donnees.py et maquettes_notes.py. Autonome : ni script ni police chargés d'ailleurs.
+  Paramètres : ?lang=fr|nl|en|de (sinon la langue du navigateur, sinon le français), ?code=<code>.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes de fonctionnement</title>
+<link rel="icon" href="../icone.png">
+<style>
+  :root {
+    --paper: #fbfbfa; --panel: #ffffff; --ink: #1d1e1c; --ink-soft: #6b6f72;
+    --line: #e4e6e7; --line-strong: #ccd1d4; --accent: #1780b4; --accent-bright: #157caf;
+    --on-accent: #ffffff; --ok: #147a5c; --warn: #a8721a; --err: #b23a4e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #15181a; --panel: #1c2023; --ink: #eceeed; --ink-soft: #99a1a6;
+      --line: #2a3033; --line-strong: #3b4348; --accent: #4fb8ea; --accent-bright: #6cc7f2;
+      --on-accent: #10151a; --ok: #46bd97; --warn: #d9a648; --err: #e8708a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.55 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .page { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; }
+  .fil { margin: 0 0 12px; font-size: 14px; }
+  .fil a { color: var(--accent); text-decoration: none; }
+  .fil a:hover { text-decoration: underline; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  header img { height: 34px; width: auto; display: block; }
+  header a.logo { display: block; border-radius: 4px; }
+  .titre { flex: 1 1 260px; }
+  h1 { margin: 0; font-size: 22px; line-height: 1.25; }
+  .sous-titre { margin: 2px 0 0; color: var(--ink-soft); font-size: 13px; }
+  label.langue { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+  select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 8px; }
+  a:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .intro { margin: 20px 0 0; }
+  .intro p { margin: 0 0 6px; }
+  .intro a, .fiche a, footer a { color: var(--accent); }
+  .note { color: var(--ink-soft); font-size: 13px; }
+  ul.liste { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+  a.carte { display: block; text-decoration: none; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+  a.carte:hover { border-color: var(--accent); }
+  .entete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .code { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .nom { font-weight: 600; font-size: 16px; }
+  .resume { display: block; margin-top: 4px; font-size: 14px; color: var(--ink-soft); }
+  .marque { font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 6px; border: 1px solid var(--line-strong); color: var(--ink-soft); white-space: nowrap; }
+  .marque.test { border-color: var(--warn); color: var(--warn); }
+  .chiffres { font-variant-numeric: tabular-nums; }
+  /* Fiche */
+  .fiche h1 { font-size: 22px; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); }
+  .chapo { font-size: 16px; margin: 18px 0 0; }
+  figure { margin: 20px 0 0; }
+  figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  figcaption { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+  .fiche h2 { font-size: 17px; margin: 28px 0 6px; }
+  .fiche p { margin: 0 0 8px; }
+  .fiche ol, .fiche ul { margin: 0; padding-left: 22px; }
+  .fiche li { margin: 3px 0; }
+  .exemple { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin: 10px 0 0; }
+  .exemple strong { font-weight: 600; }
+  .attention { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 6px; padding: 10px 14px; }
+  nav.suite { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; font-size: 14px; }
+  nav.suite a { color: var(--accent); text-decoration: none; }
+  nav.suite a:hover { text-decoration: underline; }
+  .erreur { color: var(--err); }
+  footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); }
+  footer p { margin: 4px 0; }
+  [hidden] { display: none !important; }
+  /* Notes de fonctionnement */
+  .fiche h2 { font-size: 19px; margin: 34px 0 8px; scroll-margin-top: 12px; }
+  .fiche ol, .fiche ul { margin: 0 0 8px; }
+  .fiche li { margin: 5px 0; }
+  .sommaire { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 18px; margin: 20px 0; }
+  .sommaire h2 { margin: 0 0 4px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+  .sommaire ul { list-style: none; padding: 0; margin: 0; }
+  .sommaire a { display: inline-block; padding: 3px 0; text-decoration: none; }
+  .sommaire a:hover { text-decoration: underline; }
+  .fiche h3 { font-size: 16px; margin: 22px 0 6px; }
+  h2.groupe { margin: 28px 0 0; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+  h2.groupe + ul.liste { margin-top: 10px; }
+  .conseil, .savoir, .attention { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin: 14px 0 0 !important; }
+  .savoir, .attention { border-left-color: var(--warn); }
+  figure { margin: 16px 0 20px; }
+  button.imprimer { font: inherit; font-size: 13px; color: var(--accent); background: none; border: 1px solid var(--line-strong); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+  button.imprimer:hover { border-color: var(--accent); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media print {
+    :root { --paper: #fff; --panel: #fff; --ink: #1d1e1c; --ink-soft: #55595c; --line: #ccd1d4; --line-strong: #999; --accent: #157caf; --warn: #a8721a; }
+    .page { max-width: none; padding: 0; }
+    .fil, label.langue, .sommaire, .imprimer, nav.suite, footer { display: none !important; }
+    figure, .conseil, .savoir, li { break-inside: avoid; } h2 { break-after: avoid; }
+    figure img { max-width: 420px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="fil"><a id="filHaut" href="../"></a></p>
+  <header>
+    <a class="logo" href="../" id="logoAccueil"><picture>
+      <source srcset="../auren-logo-sombre.png" media="(prefers-color-scheme: dark)">
+      <img src="../auren-logo.png" alt="Auren" width="122" height="34">
+    </picture></a>
+    <div class="titre">
+      <h1 id="titre"></h1>
+      <p class="sous-titre" id="sousTitre"></p>
+    </div>
+    <label class="langue"><span id="libLangue"></span>
+      <select id="langue">
+        <option value="fr">Français</option>
+        <option value="nl">Nederlands</option>
+        <option value="de">Deutsch</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </header>
+
+  <main id="contenu"></main>
+
+  <footer>
+    <p><a id="retour" href="#" target="_blank" rel="noopener"></a> · <a id="accueil" href="../"></a></p>
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var T = {
+    fr: { titre: "Notes de fonctionnement", sousTitre: "Procédures pas à pas", intro: "Choisissez une note : la procédure s'ouvre, étape par étape, avec ses illustrations.", langue: "Langue",
+          toutes: "Toutes les notes", accueil: "Accueil du site", retour: "Signaler une erreur ou proposer une idée", version: "Version {v} du {d}", sommaire: "Dans cette note", attention: "Attention : ", client: "Pour les clients", cabinet: "Pour les collaborateurs du cabinet", odoo: "écrite sur Odoo {o}", conseil: "Conseil : ", savoir: "À savoir : ",
+          illustration: "Illustration, données fictives.", imprimer: "Imprimer", introuvable: "Cette note ne figure pas dans la liste.", erreur: "Impossible de lire les notes de fonctionnement." },
+    nl: { titre: "Werkingsnota's", sousTitre: "Procedures stap voor stap", intro: "Kies een nota: de procedure gaat open, stap voor stap, met illustraties.", langue: "Taal",
+          toutes: "Alle nota's", accueil: "Startpagina", retour: "Een fout melden of een idee voorstellen", version: "Versie {v} van {d}", sommaire: "In deze nota", attention: "Let op: ", client: "Voor klanten", cabinet: "Voor medewerkers van het kantoor", odoo: "geschreven op Odoo {o}", conseil: "Tip: ", savoir: "Goed om te weten: ",
+          illustration: "Illustratie, fictieve gegevens.", imprimer: "Afdrukken", introuvable: "Deze nota staat niet in de lijst.", erreur: "De werkingsnota's kunnen niet worden gelezen." },
+    en: { titre: "Operating notes", sousTitre: "Step-by-step procedures", intro: "Choose a note: the procedure opens, step by step, with illustrations.", langue: "Language",
+          toutes: "All notes", accueil: "Site home page", retour: "Report a problem or suggest an idea", version: "Version {v} of {d}", sommaire: "In this note", attention: "Important: ", client: "For clients", cabinet: "For the firm's staff", odoo: "written on Odoo {o}", conseil: "Tip: ", savoir: "Good to know: ",
+          illustration: "Illustration, fictitious data.", imprimer: "Print", introuvable: "This note is not in the list.", erreur: "The operating notes cannot be read." },
+    de: { titre: "Betriebsnotizen", sousTitre: "Anleitungen Schritt für Schritt", intro: "Wählen Sie eine Notiz: Die Anleitung öffnet sich, Schritt für Schritt, mit Abbildungen.", langue: "Sprache",
+          toutes: "Alle Notizen", accueil: "Startseite", retour: "Fehler melden oder Idee vorschlagen", version: "Version {v} vom {d}", sommaire: "In dieser Notiz", attention: "Achtung: ", client: "Für Kunden", cabinet: "Für Mitarbeiter der Kanzlei", odoo: "geschrieben mit Odoo {o}", conseil: "Tipp: ", savoir: "Gut zu wissen: ",
+          illustration: "Abbildung, fiktive Daten.", imprimer: "Drucken", introuvable: "Diese Notiz steht nicht in der Liste.", erreur: "Die Betriebsnotizen können nicht gelesen werden." }
+  };
+  var LOCALES = { fr: "fr-BE", nl: "nl-BE", de: "de-BE", en: "en-GB" };
+  var params = new URLSearchParams(location.search);
+  var nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
+  var langue = T[params.get("lang")] ? params.get("lang") : (T[nav] ? nav : "fr");
+  var donnees = null, commun = {}, contenus = {}, images = {}, erreur = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var t = function (k, v) { return T[langue][k].replace(/\{(\w)\}/g, function (_, x) { return v && x in v ? v[x] : ""; }); };
+  var tx = function (o) { return o[langue] || o.fr; };
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+  // Texte où **mot** passe en gras et [[ODOO7]] en lien vers une note, sans HTML interprété.
+  function riche(e, s) {
+    s.split(/(\*\*[^*]+\*\*|\[\[\w+\]\])/).forEach(function (m) {
+      if (m.slice(0, 2) === "**") e.appendChild(el("strong", null, m.slice(2, -2)));
+      else if (m.slice(0, 2) === "[[") { var a = el("a", null, m.slice(2, -2)); a.href = lien(a.textContent); a.dataset.code = a.textContent; e.appendChild(a); }
+      else if (m) e.appendChild(document.createTextNode(m));
+    });
+    return e;
+  }
+  function date(iso) {
+    var p = iso.split("-");
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(LOCALES[langue], { day: "numeric", month: "long", year: "numeric" });
+  }
+  function lien(code) {
+    var p = new URLSearchParams(); p.set("lang", langue); if (code) p.set("code", code);
+    return "?" + p.toString();
+  }
+
+  function rendreListe(m) {
+    document.title = t("titre");
+    $("titre").textContent = t("titre");
+    $("sousTitre").textContent = t("sousTitre");
+    $("filHaut").textContent = "‹ " + t("accueil");
+    $("filHaut").href = "../?lang=" + langue;
+    var intro = el("div", "intro"); intro.appendChild(el("p", null, t("intro"))); m.appendChild(intro);
+    ["client", "cabinet"].forEach(function (g) {
+      var notes = donnees.notes.filter(function (n) { return n.public === g; });
+      if (!notes.length) return;
+      m.appendChild(el("h2", "groupe", t(g)));
+      var ul = el("ul", "liste");
+      notes.forEach(function (n) {
+        var li = el("li"), a = el("a", "carte"), h = el("span", "entete");
+        a.href = lien(n.code); a.dataset.code = n.code;
+        h.appendChild(el("span", "code", n.code)); h.appendChild(el("span", "nom", tx(n.titre)));
+        a.appendChild(h); a.appendChild(el("span", "resume", tx(n.resume)));
+        li.appendChild(a); ul.appendChild(li);
+      });
+      m.appendChild(ul);
+    });
+  }
+
+  function bloc(b, n) {
+    var e;
+    if (b.type === "titre") { e = el("h2", null, tx(b.texte)); e.id = b.id; return e; }
+    if (b.type === "sous") return el("h3", null, tx(b.texte));
+    if (b.type === "liste" || b.type === "etapes") {
+      e = el(b.type === "liste" ? "ul" : "ol");
+      if (b.debut > 1) e.start = b.debut;
+      b.items.forEach(function (i) { e.appendChild(riche(el("li"), tx(i))); });
+      return e;
+    }
+    if (b.type === "figure") {
+      e = el("figure"); var img = el("img");
+      var d = images[n.code + langue][b.image];
+      img.src = d.src; img.width = d.l; img.height = d.h; img.alt = tx(b.legende);
+      e.appendChild(img); e.appendChild(el("figcaption", null, tx(b.legende) + " " + t("illustration")));
+      return e;
+    }
+    e = el("p", b.type === "texte" ? null : b.type);
+    if (b.type !== "texte") e.appendChild(el("strong", null, t(b.type)));
+    return riche(e, tx(b.texte));
+  }
+
+  function rendreNote(m, n) {
+    document.title = n.code + " – " + tx(n.titre);
+    $("titre").textContent = tx(n.titre);
+    $("sousTitre").textContent = t("titre") + " · " + n.code;
+    $("filHaut").textContent = "‹ " + t("toutes");
+    $("filHaut").href = lien(null);
+    m.className = "fiche";
+    var meta = el("p", "meta"); meta.style.marginTop = "14px";
+    meta.appendChild(el("span", "code", n.code));
+    meta.appendChild(el("span", "chiffres", t("version", { v: n.version, d: date(n.date) }) + (n.odoo ? " · " + t("odoo", { o: n.odoo }) : "")));
+    var b = el("button", "imprimer", t("imprimer")); b.type = "button"; b.onclick = function () { window.print(); }; meta.appendChild(b);
+    m.appendChild(meta);
+    var c = contenus[n.code];
+    if (!c || !images[n.code + langue]) return charger(n.code, langue);
+    var titres = c.blocs.filter(function (x) { return x.type === "titre"; }), pose = false;
+    c.blocs.forEach(function (x) {
+      // Le sommaire se place après l'introduction, devant le premier titre.
+      if (x.type === "titre" && !pose) {
+        pose = true;
+        var s = el("nav", "sommaire"), ul = el("ul"); s.appendChild(el("h2", null, t("sommaire")));
+        titres.forEach(function (y) { var li = el("li"), a = el("a", null, tx(y.texte)); a.href = "#" + y.id; a.dataset.ancre = y.id; li.appendChild(a); ul.appendChild(li); });
+        s.appendChild(ul); m.appendChild(s);
+      }
+      m.appendChild(bloc(x, n));
+    });
+    m.querySelector("p:not(.meta)").style.marginTop = "18px";
+    var i = donnees.notes.indexOf(n), nv = el("nav", "suite");
+    [[donnees.notes[i - 1], "‹ ", ""], [donnees.notes[i + 1], "", " ›"]].forEach(function (x) {
+      var a = el(x[0] ? "a" : "span");
+      if (x[0]) { a.href = lien(x[0].code); a.dataset.code = x[0].code; a.textContent = x[1] + x[0].code + " – " + tx(x[0].titre) + x[2]; }
+      nv.appendChild(a);
+    });
+    m.appendChild(nv);
+  }
+  function charger(code, l) {
+    var d = code.toLowerCase();
+    Promise.all([contenus[code] || lire("contenu/" + d + ".json"), lire("images/" + d + "-" + l + ".json")]).then(function (r) {
+      contenus[code] = r[0]; images[code + l] = r[1];
+      if ((params.get("code") || "").toLowerCase() !== d || l !== langue) return;   // le lecteur est passé à autre chose
+      rendre();
+      var a = location.hash && document.getElementById(location.hash.slice(1)); if (a) a.scrollIntoView();
+    }).catch(function () { erreur = true; rendre(); });
+  }
+  function lire(f) { return fetch(f, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
+
+  function rendre() {
+    document.documentElement.lang = langue;
+    $("langue").value = langue;
+    $("libLangue").textContent = t("langue");
+    $("accueil").textContent = t("accueil");
+    $("accueil").href = $("logoAccueil").href = "../?lang=" + langue;
+    $("logoAccueil").title = t("accueil");
+    $("retour").textContent = t("retour");
+    $("retour").hidden = !commun.formulaire;
+    if (commun.formulaire) $("retour").href = commun.formulaire;
+    var m = $("contenu"); m.innerHTML = ""; m.className = "";
+    if (erreur || !donnees) { $("titre").textContent = t("titre"); if (erreur) m.appendChild(el("p", "erreur intro", t("erreur"))); return; }
+    var code = params.get("code");
+    if (!code) return rendreListe(m);
+    var n = donnees.notes.filter(function (x) { return x.code.toLowerCase() === code.toLowerCase(); })[0];
+    if (n) return rendreNote(m, n);
+    rendreListe(m);
+    m.insertBefore(el("p", "erreur intro", t("introuvable") + " (" + code + ")"), m.firstChild);
+  }
+
+  function adresse(methode, ancre) { try { history[methode](null, "", "?" + params.toString() + (ancre ? "#" + ancre : "")); } catch (e) {} }
+  // Navigation sans recharger la page ; l'adresse reste partageable.
+  function aller(code) {
+    if (code) params.set("code", code); else params.delete("code");
+    params.set("lang", langue);
+    adresse("pushState");
+    rendre();
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest("a");
+    if (!a || !donnees) return;
+    if (a.dataset.code) { e.preventDefault(); aller(a.dataset.code); }
+    else if (a.dataset.ancre) { e.preventDefault(); adresse("replaceState", a.dataset.ancre); document.getElementById(a.dataset.ancre).scrollIntoView(); }
+    else if (a.id === "filHaut" && params.get("code")) { e.preventDefault(); aller(null); }
+  });
+  window.addEventListener("popstate", function () {
+    params = new URLSearchParams(location.search);
+    if (T[params.get("lang")]) langue = params.get("lang");
+    rendre();
+  });
+  $("langue").addEventListener("change", function (e) {
+    langue = e.target.value;
+    params.set("lang", langue);
+    adresse("replaceState");
+    rendre();
+  });
+
+  rendre();
+  Promise.all([lire("notes.json"), lire("../extensions.json").catch(function () { return {}; })]).then(function (res) {
+    donnees = res[0]; commun = res[1]; rendre();
+  }).catch(function () { erreur = true; rendre(); });
+})();
+</script>
+</body>
+</html>
