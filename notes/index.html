@@ -5,8 +5,8 @@
   contenu.json (texte de toutes les notes) et ../extensions.json (formulaire).
     notes/                 la liste, une carte par note ;
     notes/?code=ODOO2      la note.
-  Images d'une note : images/<code en minuscules>-<langue>.json (un seul fichier, car GitHub
-  limite un envoi à 100 fichiers). Fichiers écrits par notes_donnees.py et maquettes_notes.py. Vidéo d'une note : rien n'est
+  Images d'une note : images/<code en minuscules>.json (un seul fichier, les quatre
+  langues, car GitHub limite un envoi à 100 fichiers). Fichiers écrits par notes_donnees.py et maquettes_notes.py. Vidéo d'une note : rien n'est
   chargé depuis YouTube avant le clic sur « Lire la vidéo » (lecteur youtube-nocookie.com).
   Programmes à télécharger : joints à une Release GitHub, adresse et empreinte dans notes.json.
   Autonome : ni script ni police chargés d'ailleurs.
@@ -265,7 +265,7 @@
     }
     if (b.type === "figure") {
       e = el("figure"); var img = el("img");
-      var d = images[n.code + langue][b.image];
+      var d = images[n.code][langue][b.image];
       img.src = d.src; img.width = d.l; img.height = d.h; img.alt = tx(b.legende);
       e.appendChild(img); e.appendChild(el("figcaption", null, tx(b.legende) + " " + t("illustration")));
       return e;
@@ -290,7 +290,7 @@
     if (n.video) m.appendChild(cadreVideo(n));
     if (n.outils) m.appendChild(cadreOutils(n));
     var c = contenus && contenus[n.code];
-    if (!c || !images[n.code + langue]) return charger(n.code, langue);
+    if (!c || !images[n.code]) return charger(n.code);
     var titres = c.filter(function (x) { return x.type === "titre"; }), pose = false;
     c.forEach(function (x) {
       // Le sommaire se place après l'introduction, devant le premier titre.
@@ -311,11 +311,11 @@
     });
     m.appendChild(nv);
   }
-  function charger(code, l) {
+  function charger(code) {
     var d = code.toLowerCase();
-    Promise.all([contenus || lire("contenu.json"), lire("images/" + d + "-" + l + ".json")]).then(function (r) {
-      contenus = r[0]; images[code + l] = r[1];
-      if ((params.get("code") || "").toLowerCase() !== d || l !== langue) return;   // le lecteur est passé à autre chose
+    Promise.all([contenus || lire("contenu.json"), lire("images/" + d + ".json")]).then(function (r) {
+      contenus = r[0]; images[code] = r[1];
+      if ((params.get("code") || "").toLowerCase() !== d) return;   // le lecteur est passé à autre chose
       rendre();
       var a = location.hash && document.getElementById(location.hash.slice(1)); if (a) a.scrollIntoView();
     }).catch(function () { erreur = true; rendre(); });
