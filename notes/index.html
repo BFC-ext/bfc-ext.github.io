@@ -2,11 +2,14 @@
 <!--
   Notes de fonctionnement : https://bfc-ext.github.io/notes/
   Page commune du site bfc-ext.github.io. Lit notes.json (catalogue, quatre langues),
-  contenu/<code en minuscules>.json (texte d'une note) et ../extensions.json (formulaire).
+  contenu.json (texte de toutes les notes) et ../extensions.json (formulaire).
     notes/                 la liste, une carte par note ;
     notes/?code=ODOO2      la note.
   Images d'une note : images/<code en minuscules>-<langue>.json (un seul fichier, car GitHub
-  limite un envoi à 100 fichiers). Fichiers écrits par notes_donnees.py et maquettes_notes.py. Autonome : ni script ni police chargés d'ailleurs.
+  limite un envoi à 100 fichiers). Fichiers écrits par notes_donnees.py et maquettes_notes.py. Vidéo d'une note : rien n'est
+  chargé depuis YouTube avant le clic sur « Lire la vidéo » (lecteur youtube-nocookie.com).
+  Programmes à télécharger : joints à une Release GitHub, adresse et empreinte dans notes.json.
+  Autonome : ni script ni police chargés d'ailleurs.
   Paramètres : ?lang=fr|nl|en|de (sinon la langue du navigateur, sinon le français), ?code=<code>.
 -->
 <html lang="fr">
@@ -90,8 +93,22 @@
   .sommaire a { display: inline-block; padding: 3px 0; text-decoration: none; }
   .sommaire a:hover { text-decoration: underline; }
   .fiche h3 { font-size: 16px; margin: 22px 0 6px; }
-  h2.groupe { margin: 28px 0 0; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
-  h2.groupe + ul.liste { margin-top: 10px; }
+  .encadre { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; margin: 18px 0 0; }
+  .fiche .encadre h2 { margin: 0 0 8px; font-size: 16px; }
+  .ecran { position: relative; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #1d1e1c; }
+  .ecran iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  button.lire { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; cursor: pointer; color: #fff; font: inherit; font-weight: 600;
+    background: linear-gradient(135deg, #1d2a33, #11171b); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  button.lire .rond { width: 56px; height: 56px; border-radius: 50%; background: #157caf; display: flex; align-items: center; justify-content: center; }
+  button.lire .rond::after { content: ""; margin-left: 6px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #fff; }
+  button.lire:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  button.lire small { font-weight: 400; font-size: 12px; color: #c9d0d4; padding: 0 12px; text-align: center; }
+  .encadre .note { margin: 8px 0 0; }
+  .outil { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .outil div { flex: 1 1 260px; }
+  .outil small { display: block; color: var(--ink-soft); font-size: 13px; }
+  .outil code { font-size: 11px; word-break: break-all; }
+  .fiche a.bouton { background: var(--accent-bright); color: var(--on-accent); text-decoration: none; font-weight: 600; border-radius: 6px; padding: 7px 14px; }
   .conseil, .savoir, .attention { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin: 14px 0 0 !important; }
   .savoir, .attention { border-left-color: var(--warn); }
   figure { margin: 16px 0 20px; }
@@ -101,7 +118,7 @@
   @media print {
     :root { --paper: #fff; --panel: #fff; --ink: #1d1e1c; --ink-soft: #55595c; --line: #ccd1d4; --line-strong: #999; --accent: #157caf; --warn: #a8721a; }
     .page { max-width: none; padding: 0; }
-    .fil, label.langue, .sommaire, .imprimer, nav.suite, footer { display: none !important; }
+    .fil, label.langue, .sommaire, .imprimer, .encadre, nav.suite, footer { display: none !important; }
     figure, .conseil, .savoir, li { break-inside: avoid; } h2 { break-after: avoid; }
     figure img { max-width: 420px; }
   }
@@ -140,23 +157,23 @@
   "use strict";
   var T = {
     fr: { titre: "Notes de fonctionnement", sousTitre: "Procédures pas à pas", intro: "Choisissez une note : la procédure s'ouvre, étape par étape, avec ses illustrations.", langue: "Langue",
-          toutes: "Toutes les notes", accueil: "Accueil du site", retour: "Signaler une erreur ou proposer une idée", version: "Version {v} du {d}", sommaire: "Dans cette note", attention: "Attention : ", client: "Pour les clients", cabinet: "Pour les collaborateurs du cabinet", odoo: "écrite sur Odoo {o}", conseil: "Conseil : ", savoir: "À savoir : ",
+          toutes: "Toutes les notes", accueil: "Accueil du site", retour: "Signaler une erreur ou proposer une idée", version: "Version {v} du {d}", sommaire: "Dans cette note", attention: "Attention : ", video: "Vidéo de démonstration", lire: "Lire la vidéo", charge: "La vidéo se charge depuis YouTube au moment du clic.", youtube: "Ouvrir sur YouTube", parle: "", outils: "Outil à télécharger", telecharger: "Télécharger", poids: "Programme Windows, {m} Mo.", signe: "Ce programme n'est pas signé : Windows peut afficher un avertissement au premier lancement. En cas de doute, comparez l'empreinte SHA-256 du fichier reçu avec celle-ci, ou demandez à votre service informatique.", marqueVideo: "Vidéo", marqueOutil: "Outil", odoo: "écrite sur Odoo {o}", conseil: "Conseil : ", savoir: "À savoir : ",
           illustration: "Illustration, données fictives.", imprimer: "Imprimer", introuvable: "Cette note ne figure pas dans la liste.", erreur: "Impossible de lire les notes de fonctionnement." },
     nl: { titre: "Werkingsnota's", sousTitre: "Procedures stap voor stap", intro: "Kies een nota: de procedure gaat open, stap voor stap, met illustraties.", langue: "Taal",
-          toutes: "Alle nota's", accueil: "Startpagina", retour: "Een fout melden of een idee voorstellen", version: "Versie {v} van {d}", sommaire: "In deze nota", attention: "Let op: ", client: "Voor klanten", cabinet: "Voor medewerkers van het kantoor", odoo: "geschreven op Odoo {o}", conseil: "Tip: ", savoir: "Goed om te weten: ",
+          toutes: "Alle nota's", accueil: "Startpagina", retour: "Een fout melden of een idee voorstellen", version: "Versie {v} van {d}", sommaire: "In deze nota", attention: "Let op: ", video: "Demonstratievideo", lire: "Video afspelen", charge: "De video wordt pas bij het klikken van YouTube geladen.", youtube: "Openen op YouTube", parle: "Video in het Frans.", outils: "Programma om te downloaden", telecharger: "Downloaden", poids: "Windows-programma, {m} MB.", signe: "Dit programma is niet ondertekend: Windows kan bij de eerste start een waarschuwing tonen. Vergelijk bij twijfel de SHA-256-code van het ontvangen bestand met deze, of vraag het aan uw IT-dienst.", marqueVideo: "Video", marqueOutil: "Programma", odoo: "geschreven op Odoo {o}", conseil: "Tip: ", savoir: "Goed om te weten: ",
           illustration: "Illustratie, fictieve gegevens.", imprimer: "Afdrukken", introuvable: "Deze nota staat niet in de lijst.", erreur: "De werkingsnota's kunnen niet worden gelezen." },
     en: { titre: "Operating notes", sousTitre: "Step-by-step procedures", intro: "Choose a note: the procedure opens, step by step, with illustrations.", langue: "Language",
-          toutes: "All notes", accueil: "Site home page", retour: "Report a problem or suggest an idea", version: "Version {v} of {d}", sommaire: "In this note", attention: "Important: ", client: "For clients", cabinet: "For the firm's staff", odoo: "written on Odoo {o}", conseil: "Tip: ", savoir: "Good to know: ",
+          toutes: "All notes", accueil: "Site home page", retour: "Report a problem or suggest an idea", version: "Version {v} of {d}", sommaire: "In this note", attention: "Important: ", video: "Demonstration video", lire: "Play the video", charge: "The video loads from YouTube only when you click.", youtube: "Open on YouTube", parle: "Video in French.", outils: "Program to download", telecharger: "Download", poids: "Windows program, {m} MB.", signe: "This program is not signed: Windows may show a warning the first time it starts. If in doubt, compare the SHA-256 hash of the file you received with this one, or ask your IT department.", marqueVideo: "Video", marqueOutil: "Program", odoo: "written on Odoo {o}", conseil: "Tip: ", savoir: "Good to know: ",
           illustration: "Illustration, fictitious data.", imprimer: "Print", introuvable: "This note is not in the list.", erreur: "The operating notes cannot be read." },
     de: { titre: "Betriebsnotizen", sousTitre: "Anleitungen Schritt für Schritt", intro: "Wählen Sie eine Notiz: Die Anleitung öffnet sich, Schritt für Schritt, mit Abbildungen.", langue: "Sprache",
-          toutes: "Alle Notizen", accueil: "Startseite", retour: "Fehler melden oder Idee vorschlagen", version: "Version {v} vom {d}", sommaire: "In dieser Notiz", attention: "Achtung: ", client: "Für Kunden", cabinet: "Für Mitarbeiter der Kanzlei", odoo: "geschrieben mit Odoo {o}", conseil: "Tipp: ", savoir: "Gut zu wissen: ",
+          toutes: "Alle Notizen", accueil: "Startseite", retour: "Fehler melden oder Idee vorschlagen", version: "Version {v} vom {d}", sommaire: "In dieser Notiz", attention: "Achtung: ", video: "Vorführvideo", lire: "Video abspielen", charge: "Das Video wird erst beim Klicken von YouTube geladen.", youtube: "Auf YouTube öffnen", parle: "Video auf Französisch.", outils: "Programm zum Herunterladen", telecharger: "Herunterladen", poids: "Windows-Programm, {m} MB.", signe: "Dieses Programm ist nicht signiert: Windows kann beim ersten Start eine Warnung anzeigen. Vergleichen Sie im Zweifel den SHA-256-Wert der erhaltenen Datei mit diesem oder fragen Sie Ihre IT-Abteilung.", marqueVideo: "Video", marqueOutil: "Programm", odoo: "geschrieben mit Odoo {o}", conseil: "Tipp: ", savoir: "Gut zu wissen: ",
           illustration: "Abbildung, fiktive Daten.", imprimer: "Drucken", introuvable: "Diese Notiz steht nicht in der Liste.", erreur: "Die Betriebsnotizen können nicht gelesen werden." }
   };
   var LOCALES = { fr: "fr-BE", nl: "nl-BE", de: "de-BE", en: "en-GB" };
   var params = new URLSearchParams(location.search);
   var nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
   var langue = T[params.get("lang")] ? params.get("lang") : (T[nav] ? nav : "fr");
-  var donnees = null, commun = {}, contenus = {}, images = {}, erreur = false;
+  var donnees = null, commun = {}, contenus = null, images = {}, erreur = false;
   var $ = function (id) { return document.getElementById(id); };
   var t = function (k, v) { return T[langue][k].replace(/\{(\w)\}/g, function (_, x) { return v && x in v ? v[x] : ""; }); };
   var tx = function (o) { return o[langue] || o.fr; };
@@ -192,20 +209,48 @@
     $("filHaut").textContent = "‹ " + t("accueil");
     $("filHaut").href = "../?lang=" + langue;
     var intro = el("div", "intro"); intro.appendChild(el("p", null, t("intro"))); m.appendChild(intro);
-    ["client", "cabinet"].forEach(function (g) {
-      var notes = donnees.notes.filter(function (n) { return n.public === g; });
-      if (!notes.length) return;
-      m.appendChild(el("h2", "groupe", t(g)));
-      var ul = el("ul", "liste");
-      notes.forEach(function (n) {
-        var li = el("li"), a = el("a", "carte"), h = el("span", "entete");
-        a.href = lien(n.code); a.dataset.code = n.code;
-        h.appendChild(el("span", "code", n.code)); h.appendChild(el("span", "nom", tx(n.titre)));
-        a.appendChild(h); a.appendChild(el("span", "resume", tx(n.resume)));
-        li.appendChild(a); ul.appendChild(li);
-      });
-      m.appendChild(ul);
+    var ul = el("ul", "liste");
+    donnees.notes.forEach(function (n) {
+      var li = el("li"), a = el("a", "carte"), h = el("span", "entete");
+      a.href = lien(n.code); a.dataset.code = n.code;
+      h.appendChild(el("span", "code", n.code)); h.appendChild(el("span", "nom", tx(n.titre)));
+      if (n.video) h.appendChild(el("span", "marque", t("marqueVideo")));
+      if (n.outils) h.appendChild(el("span", "marque", t("marqueOutil")));
+      a.appendChild(h); a.appendChild(el("span", "resume", tx(n.resume)));
+      li.appendChild(a); ul.appendChild(li);
     });
+    m.appendChild(ul);
+  }
+
+  // Cadre vidéo : le lecteur YouTube n'est inséré qu'au clic.
+  function cadreVideo(n) {
+    var c = el("section", "encadre"), e = el("div", "ecran"), b = el("button", "lire"), p = el("p", "note"), a = el("a", null, t("youtube") + " ›");
+    c.appendChild(el("h2", null, t("video")));
+    b.type = "button"; b.appendChild(el("span", "rond")); b.appendChild(el("span", null, t("lire"))); b.appendChild(el("small", null, t("charge")));
+    b.addEventListener("click", function () {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(n.video) + "?autoplay=1&rel=0&hl=" + langue;
+      f.title = tx(n.titre); f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      e.replaceChild(f, b);
+    });
+    a.href = "https://youtu.be/" + encodeURIComponent(n.video); a.target = "_blank"; a.rel = "noopener";
+    e.appendChild(b); c.appendChild(e);
+    if (t("parle")) p.appendChild(document.createTextNode(t("parle") + " "));
+    p.appendChild(a); c.appendChild(p);
+    return c;
+  }
+  function cadreOutils(n) {
+    var c = el("section", "encadre"); c.appendChild(el("h2", null, t("outils")));
+    n.outils.forEach(function (o) {
+      var r = el("div", "outil"), d = el("div"), a = el("a", "bouton", t("telecharger")), x = el("small");
+      d.appendChild(el("strong", null, o.nom)); d.appendChild(el("small", null, tx(o.usage) + " " + t("poids", { m: o.mo })));
+      x.appendChild(document.createTextNode("SHA-256 : ")); x.appendChild(el("code", null, o.sha256)); d.appendChild(x);
+      a.href = o.adresse; a.setAttribute("aria-label", t("telecharger") + " " + o.nom);
+      r.appendChild(d); r.appendChild(a); c.appendChild(r);
+    });
+    c.appendChild(el("p", "note", t("signe")));
+    return c;
   }
 
   function bloc(b, n) {
@@ -242,10 +287,12 @@
     meta.appendChild(el("span", "chiffres", t("version", { v: n.version, d: date(n.date) }) + (n.odoo ? " · " + t("odoo", { o: n.odoo }) : "")));
     var b = el("button", "imprimer", t("imprimer")); b.type = "button"; b.onclick = function () { window.print(); }; meta.appendChild(b);
     m.appendChild(meta);
-    var c = contenus[n.code];
+    if (n.video) m.appendChild(cadreVideo(n));
+    if (n.outils) m.appendChild(cadreOutils(n));
+    var c = contenus && contenus[n.code];
     if (!c || !images[n.code + langue]) return charger(n.code, langue);
-    var titres = c.blocs.filter(function (x) { return x.type === "titre"; }), pose = false;
-    c.blocs.forEach(function (x) {
+    var titres = c.filter(function (x) { return x.type === "titre"; }), pose = false;
+    c.forEach(function (x) {
       // Le sommaire se place après l'introduction, devant le premier titre.
       if (x.type === "titre" && !pose) {
         pose = true;
@@ -255,7 +302,7 @@
       }
       m.appendChild(bloc(x, n));
     });
-    m.querySelector("p:not(.meta)").style.marginTop = "18px";
+    var un = m.querySelector("p:not(.meta):not(.note)"); if (un && un.parentNode === m) un.style.marginTop = "18px";
     var i = donnees.notes.indexOf(n), nv = el("nav", "suite");
     [[donnees.notes[i - 1], "‹ ", ""], [donnees.notes[i + 1], "", " ›"]].forEach(function (x) {
       var a = el(x[0] ? "a" : "span");
@@ -266,8 +313,8 @@
   }
   function charger(code, l) {
     var d = code.toLowerCase();
-    Promise.all([contenus[code] || lire("contenu/" + d + ".json"), lire("images/" + d + "-" + l + ".json")]).then(function (r) {
-      contenus[code] = r[0]; images[code + l] = r[1];
+    Promise.all([contenus || lire("contenu.json"), lire("images/" + d + "-" + l + ".json")]).then(function (r) {
+      contenus = r[0]; images[code + l] = r[1];
       if ((params.get("code") || "").toLowerCase() !== d || l !== langue) return;   // le lecteur est passé à autre chose
       rendre();
       var a = location.hash && document.getElementById(location.hash.slice(1)); if (a) a.scrollIntoView();
