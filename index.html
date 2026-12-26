@@ -5,10 +5,7 @@
   extensions.json ; pour chacune, lit <dossier>/nouveautes.json et montre sa
   dernière version. Ajouter une extension : une entrée dans extensions.json et
   son dossier. Encart « Rapports » : lit rapports/rapports.json, absent tant que
-  ce fichier n'est pas en ligne. Encart « Notes de
-  fonctionnement » : même principe, lit notes/notes.json. Cadres « Vidéos » : liste « videos » d'extensions.json ;
-  rien n'est chargé depuis YouTube avant le clic sur « Lire la vidéo » (lecteur
-  youtube-nocookie.com inséré à ce moment). Autonome : ni script ni police chargés d'ailleurs.
+  ce fichier n'est pas en ligne. Autonome : ni script ni police chargés d'ailleurs.
 -->
 <html lang="fr">
 <head>
@@ -56,19 +53,6 @@
   a.encart:hover { border-color: var(--accent); }
   a.encart .derniere { color: var(--ink-soft); }
   a.encart .aller { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--accent); }
-  .video { margin-top: 10px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 18px; }
-  .video .derniere { margin-bottom: 10px; }
-  .ecran { position: relative; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #1d1e1c; }
-  .ecran iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  button.lire { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; cursor: pointer; color: #fff; font: inherit; font-weight: 600;
-    background: linear-gradient(135deg, #1d2a33, #11171b); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
-  button.lire .rond { width: 56px; height: 56px; border-radius: 50%; background: #157caf; display: flex; align-items: center; justify-content: center; }
-  button.lire .rond::after { content: ""; margin-left: 6px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #fff; }
-  button.lire:hover .rond { background: #1780b4; }
-  button.lire:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
-  button.lire small { font-weight: 400; font-size: 12px; color: #c9d0d4; }
-  .liens-video { margin-top: 8px; font-size: 13px; }
-  .liens-video a { color: var(--accent); }
   [hidden] { display: none !important; }
   .retour { display: inline-block; margin-top: 28px; color: var(--accent); }
   footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); }
@@ -104,19 +88,6 @@
       <span class="aller" id="allerRapports"></span>
     </a>
   </section>
-  <section id="zoneNotes" hidden>
-    <h2 class="rubrique" id="rubriqueNotes"></h2>
-    <a class="encart" id="encartNotes" href="notes/">
-      <span class="nom" id="nomNotes"></span>
-      <span class="derniere" id="texteNotes"></span>
-      <span class="derniere chiffres" id="codesNotes"></span>
-      <span class="aller" id="allerNotes"></span>
-    </a>
-  </section>
-  <section id="zoneVideos" hidden>
-    <h2 class="rubrique" id="rubriqueVideos"></h2>
-    <div id="videos"></div>
-  </section>
   <a class="retour" id="retour" href="#" target="_blank" rel="noopener"></a>
   <footer id="pied"></footer>
 </div>
@@ -127,35 +98,27 @@
     fr: { titre: "Extensions de navigateur du cabinet", intro: "Choisissez une extension : ses nouveautés, version par version, et son mode d'emploi.",
           langue: "Langue", derniere: "Dernière version : {v}", retour: "Signaler une erreur ou proposer une idée", preparation: "Page en préparation", pied: "Auren — extensions Odoo et AdminPulse",
           rubrique: "Rapports Odoo", rapports: "Rapports pour les tableaux de bord Odoo",
-          texteRapports: "{n} modèles de tableaux de bord installés dans Odoo par l'outil Rapports comptables : à quoi sert chacun et comment le lire.", allerRapports: "Voir les rapports ›",
-          rubriqueNotes: "Notes de fonctionnement", nomNotes: "Procédures pas à pas", texteNotes: "Des explications illustrées, étape par étape, pour travailler avec Odoo.", allerNotes: "Voir les notes ›",
-          rubriqueVideos: "Vidéos", lire: "Lire la vidéo", chargeYoutube: "La vidéo se charge depuis YouTube au moment du clic.", ouvrirYoutube: "Ouvrir sur YouTube", pageExt: "Page de {e}", videoEn: "Vidéo en {l}", lfr: "français", lnl: "néerlandais", len: "anglais", lde: "allemand" },
+          texteRapports: "{n} modèles de tableaux de bord installés dans Odoo par l'outil Rapports comptables : à quoi sert chacun et comment le lire.", allerRapports: "Voir les rapports ›" },
     nl: { titre: "Browserextensies van het kantoor", intro: "Kies een extensie: haar nieuwigheden, versie per versie, en haar handleiding.",
           langue: "Taal", derniere: "Laatste versie: {v}", retour: "Een fout melden of een idee voorstellen", preparation: "Pagina in voorbereiding", pied: "Auren — extensies voor Odoo en AdminPulse",
           rubrique: "Odoo-rapporten", rapports: "Rapporten voor de Odoo-dashboards",
-          texteRapports: "{n} dashboardmodellen die de tool Rapports comptables in Odoo installeert: waarvoor elk dient en hoe het te lezen.", allerRapports: "Rapporten bekijken ›",
-          rubriqueNotes: "Werkingsnota's", nomNotes: "Procedures stap voor stap", texteNotes: "Geïllustreerde uitleg, stap voor stap, om met Odoo te werken.", allerNotes: "Nota's bekijken ›",
-          rubriqueVideos: "Video's", lire: "Video afspelen", chargeYoutube: "De video wordt pas bij het klikken van YouTube geladen.", ouvrirYoutube: "Openen op YouTube", pageExt: "Pagina van {e}", videoEn: "Video in het {l}", lfr: "Frans", lnl: "Nederlands", len: "Engels", lde: "Duits" },
+          texteRapports: "{n} dashboardmodellen die de tool Rapports comptables in Odoo installeert: waarvoor elk dient en hoe het te lezen.", allerRapports: "Rapporten bekijken ›" },
     en: { titre: "The firm's browser extensions", intro: "Choose an extension: what's new, version by version, and its user guide.",
           langue: "Language", derniere: "Latest version: {v}", retour: "Report a problem or suggest an idea", preparation: "Page in preparation", pied: "Auren — extensions for Odoo and AdminPulse",
           rubrique: "Odoo reports", rapports: "Reports for Odoo dashboards",
-          texteRapports: "{n} dashboard templates that the Rapports comptables tool installs in Odoo: what each is for and how to read it.", allerRapports: "See the reports ›",
-          rubriqueNotes: "Operating notes", nomNotes: "Step-by-step procedures", texteNotes: "Illustrated explanations, step by step, for working with Odoo.", allerNotes: "See the notes ›",
-          rubriqueVideos: "Videos", lire: "Play the video", chargeYoutube: "The video loads from YouTube only when you click.", ouvrirYoutube: "Open on YouTube", pageExt: "{e} page", videoEn: "Video in {l}", lfr: "French", lnl: "Dutch", len: "English", lde: "German" },
+          texteRapports: "{n} dashboard templates that the Rapports comptables tool installs in Odoo: what each is for and how to read it.", allerRapports: "See the reports ›" },
     de: { titre: "Browsererweiterungen der Kanzlei", intro: "Wählen Sie eine Erweiterung: ihre Neuerungen, Version für Version, und ihre Bedienungsanleitung.",
           langue: "Sprache", derniere: "Neueste Version: {v}", retour: "Fehler melden oder Idee vorschlagen", preparation: "Seite in Vorbereitung", pied: "Auren — Erweiterungen für Odoo und AdminPulse",
           rubrique: "Odoo-Berichte", rapports: "Berichte für Odoo-Dashboards",
-          texteRapports: "{n} Dashboard-Vorlagen, die das Werkzeug Rapports comptables in Odoo installiert: wozu jede dient und wie man sie liest.", allerRapports: "Berichte ansehen ›",
-          rubriqueNotes: "Betriebsnotizen", nomNotes: "Anleitungen Schritt für Schritt", texteNotes: "Illustrierte Erklärungen, Schritt für Schritt, für die Arbeit mit Odoo.", allerNotes: "Notizen ansehen ›",
-          rubriqueVideos: "Videos", lire: "Video abspielen", chargeYoutube: "Das Video wird erst beim Klicken von YouTube geladen.", ouvrirYoutube: "Auf YouTube öffnen", pageExt: "Seite von {e}", videoEn: "Video auf {l}", lfr: "Französisch", lnl: "Niederländisch", len: "Englisch", lde: "Deutsch" }
+          texteRapports: "{n} Dashboard-Vorlagen, die das Werkzeug Rapports comptables in Odoo installiert: wozu jede dient und wie man sie liest.", allerRapports: "Berichte ansehen ›" }
   };
   var LOCALES = { fr: "fr-BE", nl: "nl-BE", de: "de-BE", en: "en-GB" };
   var params = new URLSearchParams(location.search);
   var nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
   var langue = T[params.get("lang")] ? params.get("lang") : (T[nav] ? nav : "fr");
-  var donnees = { extensions: [] }, dernieres = {}, rapports = null, notes = null;
+  var donnees = { extensions: [] }, dernieres = {}, rapports = null;
   var $ = function (id) { return document.getElementById(id); };
-  var t = function (k, v) { return (T[langue][k] || T.fr[k]).replace(/\{(\w+)\}/g, function (_, x) { return v && x in v ? v[x] : ""; }); };
+  var t = function (k, v) { return (T[langue][k] || T.fr[k]).replace(/\{(\w)\}/g, function (_, x) { return v && x in v ? v[x] : ""; }); };
 
   function date(iso) {
     if (!iso) return "";
@@ -199,67 +162,6 @@
       $("allerRapports").textContent = t("allerRapports");
       $("encartRapports").href = "rapports/?lang=" + langue;
     }
-    // Encart des notes de fonctionnement : visible seulement quand notes/notes.json est en ligne.
-    $("zoneNotes").hidden = !notes;
-    if (notes) {
-      ["rubriqueNotes", "nomNotes", "texteNotes", "allerNotes"].forEach(function (k) { $(k).textContent = t(k); });
-      $("codesNotes").textContent = notes.map(function (n) { return n.code; }).join(" · ");
-      $("encartNotes").href = "notes/?lang=" + langue;
-    }
-    rendreVideos();
-  }
-
-  // Cadres vidéo : construits une seule fois (un lecteur lancé n'est jamais recréé, il ne
-  // redémarre donc pas au changement de langue) ; seuls les textes suivent la langue.
-  // Le lecteur YouTube (youtube-nocookie.com) n'est inséré qu'au clic sur « Lire la vidéo ».
-  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  var cadres = null;
-  function rendreVideos() {
-    if (!cadres) {
-      if (!donnees.videos) return;
-      cadres = [];
-      donnees.videos.filter(function (v) { return v && /^[\w-]{6,20}$/.test(v.youtube || ""); }).forEach(function (v) {
-        var c = { v: v, boite: el("div", "video"), nom: el("span", "nom"), texte: el("span", "derniere"), ecran: el("div", "ecran"),
-                  bouton: el("button", "lire"), libLire: el("span"), libCharge: el("small"), liens: el("p", "liens-video"),
-                  youtube: el("a"), sep: document.createTextNode(" · "), ext: el("a") };
-        c.bouton.type = "button";
-        c.bouton.appendChild(el("span", "rond")); c.bouton.appendChild(c.libLire); c.bouton.appendChild(c.libCharge);
-        c.bouton.addEventListener("click", function () {
-          var f = document.createElement("iframe");
-          f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.youtube) + "?autoplay=1&rel=0&hl=" + langue;
-          f.title = c.nom.textContent;
-          f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-          f.allowFullscreen = true;
-          f.referrerPolicy = "strict-origin-when-cross-origin";
-          c.ecran.replaceChild(f, c.bouton);
-        });
-        c.ecran.appendChild(c.bouton);
-        c.youtube.href = "https://youtu.be/" + encodeURIComponent(v.youtube); c.youtube.target = "_blank"; c.youtube.rel = "noopener";
-        c.liens.appendChild(c.youtube); c.liens.appendChild(c.sep); c.liens.appendChild(c.ext);
-        [c.nom, c.texte, c.ecran, c.liens].forEach(function (x) { c.boite.appendChild(x); });
-        $("videos").appendChild(c.boite);
-        cadres.push(c);
-      });
-    }
-    $("zoneVideos").hidden = !cadres.length;
-    if (!cadres.length) return;
-    $("rubriqueVideos").textContent = t("rubriqueVideos");
-    cadres.forEach(function (c) {
-      var v = c.v, lv = v.langue_video;
-      var tx = function (k) { return (v[k] && (v[k][langue] || v[k].fr)) || ""; };
-      c.nom.textContent = tx("titre");
-      c.texte.textContent = tx("texte") + (lv && lv !== langue ? " " + t("videoEn", { l: t("l" + lv) }) + "." : "");
-      c.libLire.textContent = t("lire");
-      c.libCharge.textContent = t("chargeYoutube");
-      c.bouton.setAttribute("aria-label", t("lire") + " : " + tx("titre"));
-      c.youtube.textContent = t("ouvrirYoutube") + " ›";
-      // Lien vers la page de l'extension, seulement quand elle est en ligne.
-      var ext = donnees.extensions.filter(function (e) { return e.dossier === v.extension; })[0];
-      var enLigne = !!(ext && dernieres[ext.dossier]);
-      c.sep.textContent = enLigne ? " · " : "";
-      c.ext.hidden = !enLigne;
-      if (enLigne) { c.ext.textContent = t("pageExt", { e: ext.nom }) + " ›"; c.ext.href = ext.dossier + "/?lang=" + langue; }
-    });
   }
 
   $("langue").addEventListener("change", function (e) {
@@ -281,9 +183,6 @@
   });
   fetch("rapports/rapports.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
     if (d.rapports && d.rapports.length) { rapports = d.rapports; rendre(); }
-  }).catch(function () {});
-  fetch("notes/notes.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
-    if (d.notes && d.notes.length) { notes = d.notes; rendre(); }
   }).catch(function () {});
   rendre();
 })();

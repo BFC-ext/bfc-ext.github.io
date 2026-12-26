@@ -1,10 +1,10 @@
 {
- "_note": "Catalogue public des rapports d'Odoo-30 (Rapports comptables Odoo), lu par rapports/index.html. Mis à jour à chaque version d'Odoo-30 qui ajoute, retire ou change un rapport : une entrée par code du registre maître, mêmes champs dans les quatre langues. « statut » : \"test\" tant que le catalogue de l'extension marque le rapport TEST, sinon null. « dans_outil » : false tant que le rapport n'est pas dans la version d'Outils DB publiée au store (mention « Bientôt dans Outils DB »). « maquette » : nom du fichier dans rapports/maquettes/ (maquette annotée Auren du mode d'emploi) ; absente, la fiche s'affiche sans image. « maquette_version » : version du rapport sur laquelle la maquette a été établie, si ce n'est pas « version » (mention sous l'image), sinon null.",
+ "_note": "Catalogue public des rapports d'Odoo-30 (Rapports comptables Odoo), lu par rapports/index.html. Mis à jour à chaque version d'Odoo-30 qui ajoute, retire ou change un rapport : une entrée par code du registre maître, mêmes champs dans les quatre langues. « statut » : \"test\" tant que le catalogue de l'extension marque le rapport TEST, sinon null (depuis 1.30.0, plus aucun rapport publié n'est en TEST ; une version de recette interne ne figure pas au site). « dans_outil » : false tant que le rapport n'est pas dans la version d'Outils DB publiée au store (mention « Bientôt dans Outils DB »). « maquette » : nom du fichier dans rapports/maquettes/ (maquette annotée Auren du mode d'emploi) ; absente, la fiche s'affiche sans image. « maquette_version » : version du rapport sur laquelle la maquette a été établie, si ce n'est pas « version » (mention sous l'image), sinon null.",
  "source": {
   "reference": "Odoo-30",
   "nom": "Rapports comptables Odoo",
-  "version": "1.20.0",
-  "date": "2026-12-14"
+  "version": "1.32.0",
+  "date": "2026-12-26"
  },
  "outil": {
   "dossier": "odoo-16",
@@ -89,8 +89,8 @@
   },
   {
    "code": "AF-01",
-   "version": "V1.0",
-   "statut": "test",
+   "version": "V1.0.1",
+   "statut": null,
    "ancien_code": null,
    "dans_outil": true,
    "marques": [
@@ -98,7 +98,7 @@
     "Moore"
    ],
    "maquette": "AF-01-Auren.png",
-   "maquette_version": null,
+   "maquette_version": "V1.0",
    "textes": {
     "fr": {
      "intitule": "Analyse pour dirigeants",
@@ -314,8 +314,8 @@
   },
   {
    "code": "AF-03",
-   "version": "V4",
-   "statut": "test",
+   "version": "V4.0.1",
+   "statut": null,
    "ancien_code": null,
    "dans_outil": true,
    "marques": [
@@ -472,7 +472,7 @@
   },
   {
    "code": "AF-05",
-   "version": "V1.2",
+   "version": "V1.2.1",
    "statut": null,
    "ancien_code": "GL-01",
    "dans_outil": true,
@@ -481,7 +481,7 @@
     "Moore"
    ],
    "maquette": "AF-05-Auren.png",
-   "maquette_version": null,
+   "maquette_version": "V1.2",
    "textes": {
     "fr": {
      "intitule": "Grand livre interactif – suivi d'un compte",
@@ -567,8 +567,8 @@
   },
   {
    "code": "AF-06",
-   "version": "V1.0.2",
-   "statut": "test",
+   "version": "V1.0.3",
+   "statut": null,
    "ancien_code": null,
    "dans_outil": true,
    "marques": [
@@ -576,7 +576,7 @@
     "Moore"
    ],
    "maquette": "AF-06-Auren.png",
-   "maquette_version": null,
+   "maquette_version": "V1.0.2",
    "textes": {
     "fr": {
      "intitule": "Tableau de bord de trésorerie",
@@ -646,8 +646,8 @@
   },
   {
    "code": "AF-07",
-   "version": "V1.0",
-   "statut": "test",
+   "version": "V1.0.1",
+   "statut": null,
    "ancien_code": null,
    "dans_outil": true,
    "marques": [
@@ -655,7 +655,7 @@
     "Moore"
    ],
    "maquette": "AF-07-Auren.png",
-   "maquette_version": null,
+   "maquette_version": "V1.0",
    "textes": {
     "fr": {
      "intitule": "Santé du dossier comptable",
@@ -732,9 +732,84 @@
    }
   },
   {
+   "code": "AF-08",
+   "version": "V1.0",
+   "statut": null,
+   "ancien_code": null,
+   "dans_outil": false,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-08-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Créances clients",
+     "resume": "Créances commerciales ouvertes à ce jour : balance âgée, principaux débiteurs, échéances, DSO estimatif, délais de paiement et historique.",
+     "usage": "Voir ce qui est en retard, chez qui, et ce qu'il faut vérifier avant de relancer : crédits ouverts, paiements non lettrés, litiges.",
+     "exemple": "30 000 € de créances positives, dont 20 000 € échues (66,7 %), et 5 000 € de crédits : 25 000 € d'encours net. Avec 250 000 € facturés TTC sur un an, DSO estimatif de 36,5 jours.",
+     "lecture": [
+      "Lire l'encours net global, les créances échues et les crédits, puis le message de contrôle : sans « Contrôles internes OK », aucun chiffre n'est affiché.",
+      "Examiner la balance âgée, le Top 10 des débiteurs, les échéances à venir et les clients à examiner avant relance.",
+      "Comparer les douze fins de mois et la balance âgée de la dernière fin de mois ; le DSO estimatif et les délais des règlements affectés mesurent des populations différentes."
+     ],
+     "surveiller": "Retards, concentration des débiteurs, crédits non affectés et créances sans échéance ; un net négatif signale un excédent de crédits. Une section dont le contrôle échoue est masquée : ne pas reconstituer de chiffres partiels.",
+     "variantes": [],
+     "capacite": "Une société en EUR ; 2 000 lignes ouvertes et 2 000 lettrages sur 365 jours, au seuil les chiffres sont masqués.",
+     "a_savoir": "Situation au jour de l'ouverture, sans date historique libre. Filtres Société et Client (facultatif). Aucune relance envoyée. Maquette fictive, non native."
+    },
+    "nl": {
+     "intitule": "Klantvorderingen",
+     "resume": "Openstaande handelsvorderingen vandaag: ouderdomsbalans, belangrijkste debiteuren, vervaldagen, geschatte DSO, betaaltermijnen en historiek.",
+     "usage": "Zien wat achterstaat, bij wie, en wat vóór een aanmaning moet worden nagekeken: openstaande creditbedragen, niet-afgeletterde betalingen, geschillen.",
+     "exemple": "€ 30.000 positieve vorderingen, waarvan € 20.000 vervallen (66,7 %), en € 5.000 creditbedragen: € 25.000 netto uitstaand. Met € 250.000 gefactureerd incl. btw over een jaar, geschatte DSO van 36,5 dagen.",
+     "lecture": [
+      "Lees het globale netto uitstaande bedrag, de vervallen vorderingen en de creditbedragen, dan het controlebericht: zonder „Contrôles internes OK” wordt geen cijfer getoond.",
+      "Bekijk de ouderdomsbalans, de top 10 van de debiteuren, de komende vervaldagen en de klanten na te kijken vóór aanmaning.",
+      "Vergelijk de twaalf maandeinden en de ouderdomsbalans van het laatste maandeinde; de geschatte DSO en de termijnen van de toegewezen betalingen meten verschillende populaties."
+     ],
+     "surveiller": "Achterstanden, concentratie van debiteuren, niet-toegewezen creditbedragen en vorderingen zonder vervaldag; een negatief netto wijst op een overschot aan creditbedragen. Een sectie waarvan de controle faalt, wordt verborgen: geen gedeeltelijke cijfers reconstrueren.",
+     "variantes": [],
+     "capacite": "Eén bedrijf in EUR; 2 000 openstaande regels en 2 000 afletteringen over 365 dagen, bij de grens worden de cijfers verborgen.",
+     "a_savoir": "Toestand op de dag van opening, zonder vrije historische datum. Filters bedrijf en klant (facultatief). Er wordt geen aanmaning verstuurd. Fictieve, niet-native maquette."
+    },
+    "en": {
+     "intitule": "Customer receivables",
+     "resume": "Open trade receivables as of today: aged balance, main debtors, due dates, estimated DSO, payment delays and history.",
+     "usage": "Seeing what is overdue, with whom, and what must be checked before chasing: open credits, unreconciled payments, disputes.",
+     "exemple": "EUR 30,000 of positive receivables, of which EUR 20,000 overdue (66.7 %), and EUR 5,000 of credits: EUR 25,000 net outstanding. With EUR 250,000 invoiced incl. VAT over a year, an estimated DSO of 36.5 days.",
+     "lecture": [
+      "Read the global net outstanding, the overdue receivables and the credits, then the control message: without “Contrôles internes OK”, no figure is shown.",
+      "Review the aged balance, the top 10 debtors, the upcoming due dates and the customers to review before dunning.",
+      "Compare the twelve month ends and the aged balance at the last month end; the estimated DSO and the delays of matched payments measure different populations."
+     ],
+     "surveiller": "Arrears, debtor concentration, unallocated credits and receivables without a due date; a negative net signals excess credits. A section whose check fails is hidden: do not rebuild partial figures.",
+     "variantes": [],
+     "capacite": "One company in EUR; 2,000 open lines and 2,000 reconciliations over 365 days, figures hidden at the limit.",
+     "a_savoir": "Position on the day the report is opened, no free historical date. Company and optional customer filters. No reminder is sent. Fictitious, non-native mock-up."
+    },
+    "de": {
+     "intitule": "Kundenforderungen",
+     "resume": "Offene Handelsforderungen zum heutigen Tag: Altersstruktur, wichtigste Schuldner, Fälligkeiten, geschätzte DSO, Zahlungsfristen und Verlauf.",
+     "usage": "Sehen, was überfällig ist, bei wem, und was vor einer Mahnung zu prüfen ist: offene Gutschriften, nicht ausgeglichene Zahlungen, Streitfälle.",
+     "exemple": "30.000 € positive Forderungen, davon 20.000 € überfällig (66,7 %), und 5.000 € Gutschriften: 25.000 € netto offen. Bei 250.000 € fakturiert inkl. MwSt. über ein Jahr eine geschätzte DSO von 36,5 Tagen.",
+     "lecture": [
+      "Den gesamten Nettosaldo, die überfälligen Forderungen und die Gutschriften lesen, dann die Kontrollmeldung: ohne „Contrôles internes OK“ wird keine Zahl angezeigt.",
+      "Altersstruktur, Top 10 der Schuldner, kommende Fälligkeiten und die vor einer Mahnung zu prüfenden Kunden ansehen.",
+      "Die zwölf Monatsenden und die Altersstruktur zum letzten Monatsende vergleichen; geschätzte DSO und Fristen der zugeordneten Zahlungen messen unterschiedliche Grundgesamtheiten."
+     ],
+     "surveiller": "Verzug, Konzentration der Schuldner, nicht zugeordnete Gutschriften und Forderungen ohne Fälligkeit; ein negativer Nettobetrag zeigt einen Gutschriftenüberschuss. Ein Abschnitt mit fehlgeschlagener Kontrolle wird ausgeblendet: keine Teilzahlen rekonstruieren.",
+     "variantes": [],
+     "capacite": "Ein Unternehmen in EUR; 2 000 offene Zeilen und 2 000 Ausgleiche über 365 Tage, an der Grenze werden die Zahlen ausgeblendet.",
+     "a_savoir": "Stand am Tag des Öffnens, kein freies historisches Datum. Filter Unternehmen und Kunde (wahlweise). Es wird keine Mahnung versandt. Fiktives, nicht natives Modell."
+    }
+   }
+  },
+  {
    "code": "AF-09",
-   "version": "V1.2",
-   "statut": "test",
+   "version": "V1.2.1",
+   "statut": null,
    "ancien_code": null,
    "dans_outil": false,
    "marques": [
@@ -815,6 +890,630 @@
      ],
      "capacite": "",
      "a_savoir": "Beide Varianten können nebeneinander installiert werden."
+    }
+   }
+  },
+  {
+   "code": "AF-10",
+   "version": "V1.0",
+   "statut": null,
+   "ancien_code": null,
+   "dans_outil": false,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-10-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Suivi du chiffre d’affaires",
+     "resume": "Chiffre d'affaires facturé net hors TVA, mois par mois et en cumul, comparé aux mêmes dates un an plus tôt, avec le détail des pièces.",
+     "usage": "Voir si le chiffre d'affaires de l'exercice progresse par rapport aux mêmes dates de l'an dernier, et quels mois ou quelles pièces l'expliquent.",
+     "exemple": "Du 1er juillet au 18 décembre : 105 500 € contre 101 000 € (+4,5 %) ; en septembre, une facture de 18 500 € et une note de crédit de −1 500 € donnent 17 000 €.",
+     "lecture": [
+      "Lire d'abord le message de contrôle sous les indicateurs : les chiffres ne s'interprètent que s'il indique OK.",
+      "Le tableau mensuel donne montants, cumuls, écart et variations ; un pourcentage reste vide si la base N-1 est nulle ou négative.",
+      "Les barres comparent les mois, les courbes les cumuls ; le détail liste les pièces par date puis numéro, avec le cumul."
+     ],
+     "surveiller": "Factures et notes de crédit clients comptabilisées, hors TVA : ce n'est pas le solde des comptes 70. Une seule société à la fois, sans consolidation.",
+     "variantes": [],
+     "capacite": "12 mois au plus ; les 3 000 pièces les plus récentes et 2 000 lignes de détail, plafonds non éprouvés.",
+     "a_savoir": "Sans filtre : exercice fiscal en cours jusqu'à aujourd'hui. Filtres facultatifs Société, Journal de ventes et Client."
+    },
+    "nl": {
+     "intitule": "Omzetopvolging",
+     "resume": "Gefactureerde netto-omzet exclusief btw, per maand en cumulatief, vergeleken met dezelfde data een jaar eerder, met het detail van de stukken.",
+     "usage": "Zien of de omzet van het boekjaar stijgt tegenover dezelfde data vorig jaar, en welke maanden of stukken dat verklaren.",
+     "exemple": "Van 1 juli tot 18 december: € 105.500 tegenover € 101.000 (+4,5 %); in september geven een factuur van € 18.500 en een creditnota van −€ 1.500 netto € 17.000.",
+     "lecture": [
+      "Lees eerst het controlebericht onder de indicatoren: de cijfers zijn pas bruikbaar als het OK aangeeft.",
+      "De maandtabel toont bedragen, cumuls, verschil en variaties; een percentage blijft leeg als de basis N-1 nul of negatief is.",
+      "De staven vergelijken de maanden, de lijnen de cumuls; het detail toont de stukken op datum en dan nummer, met het cumul."
+     ],
+     "surveiller": "Geboekte klantfacturen en creditnota's, exclusief btw: het is niet het saldo van de rekeningen 70. Eén bedrijf tegelijk, zonder consolidatie.",
+     "variantes": [],
+     "capacite": "Hoogstens 12 maanden; de 3 000 recentste stukken en 2 000 detailregels, grenzen niet beproefd.",
+     "a_savoir": "Zonder filter: lopend boekjaar tot vandaag. Facultatieve filters bedrijf, verkoopdagboek en klant."
+    },
+    "en": {
+     "intitule": "Turnover monitoring",
+     "resume": "Net invoiced turnover excluding VAT, month by month and cumulatively, compared with the same dates a year earlier, with the document detail.",
+     "usage": "Seeing whether the year's turnover is growing against the same dates last year, and which months or documents explain it.",
+     "exemple": "From 1 July to 18 December: EUR 105,500 against EUR 101,000 (+4.5 %); in September, an EUR 18,500 invoice and a −EUR 1,500 credit note give EUR 17,000.",
+     "lecture": [
+      "Read the control message below the indicators first: the figures are only usable when it says OK.",
+      "The monthly table gives amounts, running totals, difference and changes; a percentage stays blank when the N-1 base is zero or negative.",
+      "Bars compare months, lines compare running totals; the detail lists documents by date then number, with the running total."
+     ],
+     "surveiller": "Posted customer invoices and credit notes, excluding VAT: it is not the balance of accounts 70. One company at a time, no consolidation.",
+     "variantes": [],
+     "capacite": "At most 12 months; the 3,000 most recent documents and 2,000 detail rows, limits not proven.",
+     "a_savoir": "Without a filter: current fiscal year to today. Optional company, sales journal and customer filters."
+    },
+    "de": {
+     "intitule": "Umsatzentwicklung",
+     "resume": "Fakturierter Nettoumsatz ohne MwSt., Monat für Monat und kumuliert, verglichen mit denselben Daten ein Jahr früher, mit Belegdetail.",
+     "usage": "Sehen, ob der Umsatz des Geschäftsjahres gegenüber denselben Daten des Vorjahres wächst und welche Monate oder Belege das erklären.",
+     "exemple": "Vom 1. Juli bis 18. Dezember: 105.500 € gegenüber 101.000 € (+4,5 %); im September ergeben eine Rechnung von 18.500 € und eine Gutschrift von −1.500 € netto 17.000 €.",
+     "lecture": [
+      "Zuerst die Kontrollmeldung unter den Kennzahlen lesen: Die Zahlen sind nur verwendbar, wenn sie OK meldet.",
+      "Die Monatstabelle zeigt Beträge, Kumulierungen, Abweichung und Veränderungen; ein Prozentsatz bleibt leer, wenn die Basis N-1 null oder negativ ist.",
+      "Die Balken vergleichen die Monate, die Linien die Kumulierungen; das Detail listet die Belege nach Datum und Nummer, mit laufender Summe."
+     ],
+     "surveiller": "Gebuchte Kundenrechnungen und Gutschriften, ohne MwSt.: nicht der Saldo der Konten 70. Ein Unternehmen zugleich, ohne Konsolidierung.",
+     "variantes": [],
+     "capacite": "Höchstens 12 Monate; die 3 000 jüngsten Belege und 2 000 Detailzeilen, Grenzen nicht erprobt.",
+     "a_savoir": "Ohne Filter: laufendes Geschäftsjahr bis heute. Wahlweise Filter Unternehmen, Verkaufsjournal und Kunde."
+    }
+   }
+  },
+  {
+   "code": "AF-11",
+   "version": "V1.0",
+   "statut": null,
+   "ancien_code": null,
+   "dans_outil": false,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-11-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Suivi de la marge commerciale",
+     "resume": "Marge commerciale (CA 70 − coûts 60) en montant et en % du CA, mois par mois, comparée aux mêmes dates des deux années précédentes.",
+     "usage": "Repérer les mois où le taux de marge se dégrade par rapport aux deux années précédentes, puis en chercher la cause dans les achats et les stocks.",
+     "exemple": "Un taux cumulé de 39,0 % contre 41,4 % un an plus tôt (−2,4 points) : le détail mensuel montre les mois en cause, le diagnostic 04 aide à vérifier achats et 609.",
+     "lecture": [
+      "Les indicateurs et le tableau 01 comparent N, N-1 et N-2 ; les taux cumulés sont calculés sur les montants cumulés.",
+      "Quatre graphiques : taux et marge mensuels, marge cumulée, CA, coûts et marge.",
+      "Le diagnostic 04 distingue 60, 609 (déjà compris dans 60), 61 et 62 ; la section 05 montre le solde après charges 60 à 62."
+     ],
+     "surveiller": "Sans variation de stocks comptabilisée régulièrement, la marge mensuelle reste indicative. CA nul : taux non calculable (n.d.). Le solde après charges 60 à 62 n'est ni une marge commerciale ni un résultat net.",
+     "variantes": [],
+     "capacite": "Au plus 13 mois calendaires ; sans filtre, du début de l'exercice en cours à aujourd'hui.",
+     "a_savoir": "Une société, la société active dans Odoo. N-1 et N-2 : mêmes dates 12 et 24 mois plus tôt. Marge standard seule en V1.0 ; coûts directs supplémentaires et section 05 facultative prévus en V1.1. Maquette fictive, non native."
+    },
+    "nl": {
+     "intitule": "Opvolging van de commerciële marge",
+     "resume": "Commerciële marge (omzet 70 − kosten 60) in bedrag en in % van de omzet, per maand, vergeleken met dezelfde data van de twee vorige jaren.",
+     "usage": "De maanden opsporen waarin het margepercentage achteruitgaat tegenover de twee vorige jaren, en de oorzaak zoeken in aankopen en voorraden.",
+     "exemple": "Een gecumuleerd percentage van 39,0 % tegenover 41,4 % een jaar eerder (−2,4 punten): het maanddetail toont de betrokken maanden, diagnose 04 helpt aankopen en 609 na te gaan.",
+     "lecture": [
+      "De indicatoren en tabel 01 vergelijken N, N-1 en N-2; gecumuleerde percentages worden op de gecumuleerde bedragen berekend.",
+      "Vier grafieken: maandelijks percentage en marge, gecumuleerde marge, omzet, kosten en marge.",
+      "Diagnose 04 onderscheidt 60, 609 (al in 60 begrepen), 61 en 62; sectie 05 toont het saldo na kosten 60 tot 62."
+     ],
+     "surveiller": "Zonder regelmatig geboekte voorraadwijziging blijft de maandmarge indicatief. Omzet nul: percentage niet berekenbaar (n.d.). Het saldo na kosten 60 tot 62 is noch een commerciële marge, noch een nettoresultaat.",
+     "variantes": [],
+     "capacite": "Hoogstens 13 kalendermaanden; zonder filter van het begin van het lopende boekjaar tot vandaag.",
+     "a_savoir": "Eén bedrijf, het actieve bedrijf in Odoo. N-1 en N-2: dezelfde data 12 en 24 maanden eerder. Alleen standaardmarge in V1.0; bijkomende directe kosten en facultatieve sectie 05 gepland in V1.1. Fictieve, niet-native maquette."
+    },
+    "en": {
+     "intitule": "Commercial margin monitoring",
+     "resume": "Commercial margin (turnover 70 − costs 60) as an amount and as % of turnover, month by month, compared with the same dates of the two previous years.",
+     "usage": "Spotting the months in which the margin rate worsens compared with the two previous years, then looking for the cause in purchases and stock.",
+     "exemple": "A cumulative rate of 39.0 % against 41.4 % a year earlier (−2.4 points): the monthly detail shows the months concerned, diagnosis 04 helps check purchases and 609.",
+     "lecture": [
+      "The indicators and table 01 compare N, N-1 and N-2; cumulative rates are computed on cumulative amounts.",
+      "Four charts: monthly rate and margin, cumulative margin, turnover, costs and margin.",
+      "Diagnosis 04 separates 60, 609 (already in 60), 61 and 62; section 05 shows the balance after charges 60 to 62."
+     ],
+     "surveiller": "Without regularly recorded stock changes, the monthly margin is only indicative. Zero turnover: rate not computable (n.d.). The balance after charges 60 to 62 is neither a commercial margin nor a net result.",
+     "variantes": [],
+     "capacite": "At most 13 calendar months; without a filter, from the start of the current fiscal year to today.",
+     "a_savoir": "One company, the one active in Odoo. N-1 and N-2: the same dates 12 and 24 months earlier. Standard margin only in V1.0; extra direct costs and optional section 05 planned for V1.1. Fictitious, non-native mock-up."
+    },
+    "de": {
+     "intitule": "Überwachung der Handelsspanne",
+     "resume": "Handelsspanne (Umsatz 70 − Kosten 60) als Betrag und in % des Umsatzes, Monat für Monat, verglichen mit denselben Daten der zwei Vorjahre.",
+     "usage": "Die Monate erkennen, in denen sich die Spannenquote gegenüber den zwei Vorjahren verschlechtert, und die Ursache in Einkäufen und Beständen suchen.",
+     "exemple": "Eine kumulierte Quote von 39,0 % gegenüber 41,4 % ein Jahr zuvor (−2,4 Punkte): Das Monatsdetail zeigt die betroffenen Monate, Diagnose 04 hilft, Einkäufe und 609 zu prüfen.",
+     "lecture": [
+      "Die Kennzahlen und Tabelle 01 vergleichen N, N-1 und N-2; kumulierte Quoten werden auf kumulierten Beträgen berechnet.",
+      "Vier Diagramme: Monatsquote und -spanne, kumulierte Spanne, Umsatz, Kosten und Spanne.",
+      "Diagnose 04 trennt 60, 609 (bereits in 60), 61 und 62; Abschnitt 05 zeigt den Saldo nach Aufwendungen 60 bis 62."
+     ],
+     "surveiller": "Ohne regelmäßig gebuchte Bestandsveränderung bleibt die Monatsspanne ein Richtwert. Umsatz null: Quote nicht berechenbar (n.d.). Der Saldo nach Aufwendungen 60 bis 62 ist weder Handelsspanne noch Nettoergebnis.",
+     "variantes": [],
+     "capacite": "Höchstens 13 Kalendermonate; ohne Filter vom Beginn des laufenden Geschäftsjahres bis heute.",
+     "a_savoir": "Ein Unternehmen, das in Odoo aktive. N-1 und N-2: dieselben Daten 12 und 24 Monate früher. In V1.0 nur Standardspanne; zusätzliche direkte Kosten und wahlweiser Abschnitt 05 für V1.1 vorgesehen. Fiktives, nicht natives Modell."
+    }
+   }
+  },
+  {
+   "code": "AF-12",
+   "version": "V1.0",
+   "statut": null,
+   "ancien_code": null,
+   "dans_outil": false,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-12-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Suivi des emprunts et financements",
+     "resume": "Dettes financières, charges et, avec les échéanciers d'Odoo, échéances futures et rapprochement avec la comptabilité.",
+     "usage": "Visualiser l'évolution de la dette, sa répartition et le coût des financements ; avec les échéanciers natifs, anticiper les sorties contractuelles.",
+     "exemple": "96 000 € de dette, dont 24 000 € à court terme, et 5 424 € de charges 650 ; avec les échéanciers, 28 272 € d'échéances prévues sur douze mois.",
+     "lecture": [
+      "Consulter les indicateurs comptables et l'évolution mensuelle de la dette sur la période.",
+      "Vérifier les charges 650 et la ventilation long / court terme (170–174, 420–424, 43).",
+      "Avec les échéanciers : horizons cumulés, prochaine échéance, projection, rapprochement et détail des contrats."
+     ],
+     "surveiller": "Échéanciers incomplets, reclassements, soldes débiteurs et écarts de rapprochement ; le total 650 n'est pas forcément des intérêts seuls. Les prévisions sont contractuelles, pas des paiements bancaires constatés.",
+     "variantes": [
+      "Comptable : sans module Emprunts",
+      "Échéanciers : avec les échéanciers d'emprunts d'Odoo"
+     ],
+     "capacite": "Une société ; au plus 13 mois calendaires ; 20 contrats et 1 000 dates d'échéance (variante Échéanciers).",
+     "a_savoir": "Variante proposée d'après le module Emprunts d'Odoo (Enterprise). Seuls les contrats en cours sont pris. Maquette fictive, non native."
+    },
+    "nl": {
+     "intitule": "Opvolging van leningen en financieringen",
+     "resume": "Financiële schulden, kosten en, met de aflossingsschema's van Odoo, toekomstige vervaldagen en aansluiting met de boekhouding.",
+     "usage": "Het verloop van de schuld, de verdeling en de kosten van de financiering zien; met de aflossingsschema's de contractuele uitgaven vooruitzien.",
+     "exemple": "€ 96.000 schuld, waarvan € 24.000 op korte termijn, en € 5.424 kosten 650; met de aflossingsschema's € 28.272 vervaldagen over twaalf maanden.",
+     "lecture": [
+      "De boekhoudkundige indicatoren en het maandelijkse verloop van de schuld over de periode bekijken.",
+      "De kosten 650 en de opsplitsing lange / korte termijn nakijken (170–174, 420–424, 43).",
+      "Met de aflossingsschema's: gecumuleerde horizonten, volgende vervaldag, projectie, aansluiting en detail van de contracten."
+     ],
+     "surveiller": "Onvolledige aflossingsschema's, herclassificaties, debetsaldi en aansluitingsverschillen; het totaal 650 is niet noodzakelijk alleen interest. De prognoses zijn contractueel, geen vastgestelde bankbetalingen.",
+     "variantes": [
+      "Alleen boekhouding: zonder module Leningen",
+      "Aflossingsschema's: met de aflossingsschema's van Odoo"
+     ],
+     "capacite": "Eén bedrijf; hoogstens 13 kalendermaanden; 20 contracten en 1 000 vervaldata (variant met aflossingsschema's).",
+     "a_savoir": "Variant voorgesteld op basis van de module Leningen van Odoo (Enterprise). Alleen lopende contracten tellen. Fictieve, niet-native maquette."
+    },
+    "en": {
+     "intitule": "Loans and financing monitoring",
+     "resume": "Financial debts, charges and, with Odoo loan schedules, future instalments and reconciliation with the accounts.",
+     "usage": "Seeing how debt evolves, how it is split and what financing costs; with the native schedules, anticipating contractual outflows.",
+     "exemple": "EUR 96,000 of debt, of which EUR 24,000 short term, and EUR 5,424 of charges 650; with the schedules, EUR 28,272 of instalments over twelve months.",
+     "lecture": [
+      "Review the accounting indicators and the monthly trend of debt over the period.",
+      "Check charges 650 and the long / short term split (170–174, 420–424, 43).",
+      "With the schedules: cumulative horizons, next instalment, projection, reconciliation and contract detail."
+     ],
+     "surveiller": "Incomplete schedules, reclassifications, debit balances and reconciliation differences; the 650 total is not necessarily interest only. Forecasts are contractual, not recorded bank payments.",
+     "variantes": [
+      "Accounts only: without the Loans module",
+      "Loan schedules: with Odoo loan schedules"
+     ],
+     "capacite": "One company; at most 13 calendar months; 20 contracts and 1,000 instalment dates (loan schedules variant).",
+     "a_savoir": "Variant proposed from Odoo's Loans module (Enterprise). Only running contracts are taken. Fictitious, non-native mock-up."
+    },
+    "de": {
+     "intitule": "Überwachung von Darlehen und Finanzierungen",
+     "resume": "Finanzschulden, Aufwand und, mit den Odoo-Tilgungsplänen, künftige Raten und Abstimmung mit der Buchhaltung.",
+     "usage": "Entwicklung, Aufteilung und Kosten der Finanzierung sehen; mit den nativen Tilgungsplänen die vertraglichen Abflüsse vorhersehen.",
+     "exemple": "96.000 € Schulden, davon 24.000 € kurzfristig, und 5.424 € Aufwand 650; mit den Tilgungsplänen 28.272 € Raten über zwölf Monate.",
+     "lecture": [
+      "Die buchhalterischen Kennzahlen und die monatliche Entwicklung der Schulden im Zeitraum ansehen.",
+      "Aufwand 650 und Aufteilung lang- / kurzfristig prüfen (170–174, 420–424, 43).",
+      "Mit den Tilgungsplänen: kumulierte Horizonte, nächste Rate, Projektion, Abstimmung und Vertragsdetail."
+     ],
+     "surveiller": "Unvollständige Tilgungspläne, Umgliederungen, Sollsalden und Abstimmungsdifferenzen; die Summe 650 sind nicht unbedingt nur Zinsen. Die Prognosen sind vertraglich, keine festgestellten Bankzahlungen.",
+     "variantes": [
+      "Nur Buchhaltung: ohne Modul Darlehen",
+      "Tilgungspläne: mit den Odoo-Tilgungsplänen"
+     ],
+     "capacite": "Ein Unternehmen; höchstens 13 Kalendermonate; 20 Verträge und 1 000 Fälligkeitsdaten (Variante mit Tilgungsplänen).",
+     "a_savoir": "Variante anhand des Odoo-Moduls Darlehen (Enterprise) vorgeschlagen. Nur laufende Verträge zählen. Fiktives, nicht natives Modell."
+    }
+   }
+  },
+  {
+   "code": "AF-13",
+   "version": "V1.0",
+   "statut": null,
+   "ancien_code": "FR-01",
+   "dans_outil": false,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-13-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Suivi des dettes fournisseurs",
+     "resume": "Dettes fournisseurs ouvertes à ce jour : balance âgée, échéancier des paiements, principaux fournisseurs, historique et délais de paiement.",
+     "usage": "Voir ce qui est dû aux fournisseurs, ce qui est en retard et ce qui arrive à échéance, et mesurer les délais de paiement observés.",
+     "exemple": "6 000 € de dette brute et 600 € de soldes débiteurs, soit 5 400 € nets dont 2 800 € échus ; sur 5 000 € de règlements, 60 % payés à temps.",
+     "lecture": [
+      "Lire la dette brute, la dette nette, l'échu et le montant à payer sous 7 jours.",
+      "Parcourir la balance âgée (non échues à 121 jours et plus, sans échéance) et l'échéancier brut par horizon.",
+      "Examiner les principaux fournisseurs, la nature des soldes débiteurs, l'historique sur 12 fins de mois et les délais des règlements sur 365 jours."
+     ],
+     "surveiller": "Un blanc n'est pas un zéro : une section dont un contrôle échoue reste vide. L'échéancier n'est pas un ordre de paiement ; un mouvement financier ouvert peut être un acompte ou un double paiement. L'historique est reconstitué, pas archivé.",
+     "variantes": [],
+     "capacite": "Une société en EUR, situation du jour ; 2 000 lignes ouvertes et 2 000 règlements affectés sur 365 jours ; au seuil, les chiffres sont masqués.",
+     "a_savoir": "Filtres Société (obligatoire en base multisociété) et Fournisseur. Aucun paiement n'est préparé. Maquette fictive, non native."
+    },
+    "nl": {
+     "intitule": "Opvolging van leveranciersschulden",
+     "resume": "Openstaande leveranciersschulden vandaag: ouderdomsbalans, vervalkalender, belangrijkste leveranciers, historiek en betalingstermijnen.",
+     "usage": "Zien wat aan leveranciers verschuldigd is, wat achterstallig is en wat vervalt, en de vastgestelde betalingstermijnen meten.",
+     "exemple": "€ 6.000 brutoschuld en € 600 debetsaldi, dus € 5.400 netto waarvan € 2.800 vervallen; van € 5.000 betalingen werd 60 % tijdig betaald.",
+     "lecture": [
+      "De brutoschuld, de nettoschuld, het vervallen bedrag en het bedrag te betalen binnen 7 dagen lezen.",
+      "De ouderdomsbalans (niet vervallen tot 121 dagen en meer, zonder vervaldag) en de brutovervalkalender per horizon doorlopen.",
+      "De belangrijkste leveranciers, de aard van de debetsaldi, de historiek over 12 maandeinden en de betalingstermijnen over 365 dagen bekijken."
+     ],
+     "surveiller": "Een lege cel is geen nul: een sectie waarvan een controle mislukt, blijft leeg. De vervalkalender is geen betaalopdracht; een openstaande financiële beweging kan een voorschot of een dubbele betaling zijn. De historiek is gereconstrueerd, niet gearchiveerd.",
+     "variantes": [],
+     "capacite": "Eén bedrijf in EUR, toestand van vandaag; 2 000 openstaande regels en 2 000 afgeletterde betalingen over 365 dagen; bij de grens worden de cijfers verborgen.",
+     "a_savoir": "Filters Société (verplicht in een database met meerdere bedrijven) en Fournisseur. Er wordt geen betaling voorbereid. Fictieve, niet-native maquette."
+    },
+    "en": {
+     "intitule": "Supplier payables monitoring",
+     "resume": "Open supplier payables as of today: aged balance, payment schedule, main suppliers, history and payment delays.",
+     "usage": "Seeing what is owed to suppliers, what is overdue and what falls due, and measuring the payment delays observed.",
+     "exemple": "EUR 6,000 of gross payables and EUR 600 of debit balances, i.e. EUR 5,400 net of which EUR 2,800 overdue; of EUR 5,000 of payments, 60% paid on time.",
+     "lecture": [
+      "Read gross payables, net payables, the overdue amount and the amount to pay within 7 days.",
+      "Go through the aged balance (not due to 121 days and more, no due date) and the gross schedule by horizon.",
+      "Review the main suppliers, the nature of debit balances, the history over 12 month ends and the payment delays over 365 days."
+     ],
+     "surveiller": "A blank is not a zero: a section whose check fails stays empty. The schedule is not a payment order; an open financial movement may be an advance or a duplicate payment. The history is rebuilt, not archived.",
+     "variantes": [],
+     "capacite": "One company in EUR, position as of today; 2,000 open lines and 2,000 matched payments over 365 days; at the limit, figures are hidden.",
+     "a_savoir": "Société filter (required in a multi-company database) and Fournisseur filter. No payment is prepared. Fictitious, non-native mock-up."
+    },
+    "de": {
+     "intitule": "Überwachung der Lieferantenverbindlichkeiten",
+     "resume": "Offene Lieferantenverbindlichkeiten zum heutigen Tag: Altersstruktur, Zahlungsplan, wichtigste Lieferanten, Verlauf und Zahlungsfristen.",
+     "usage": "Sehen, was den Lieferanten geschuldet wird, was überfällig ist und was fällig wird, und die beobachteten Zahlungsfristen messen.",
+     "exemple": "6.000 € Bruttoverbindlichkeiten und 600 € Sollsalden, also 5.400 € netto, davon 2.800 € überfällig; von 5.000 € Zahlungen 60 % pünktlich.",
+     "lecture": [
+      "Bruttoverbindlichkeiten, Nettoverbindlichkeiten, den überfälligen Betrag und den innerhalb von 7 Tagen zu zahlenden Betrag lesen.",
+      "Die Altersstruktur (nicht fällig bis 121 Tage und mehr, ohne Fälligkeit) und den Brutto-Fälligkeitsplan nach Horizont durchgehen.",
+      "Die wichtigsten Lieferanten, die Art der Sollsalden, den Verlauf über 12 Monatsenden und die Zahlungsfristen über 365 Tage prüfen."
+     ],
+     "surveiller": "Eine leere Zelle ist keine Null: Ein Abschnitt mit fehlgeschlagener Kontrolle bleibt leer. Der Fälligkeitsplan ist kein Zahlungsauftrag; eine offene Finanzbewegung kann eine Anzahlung oder eine Doppelzahlung sein. Der Verlauf ist rekonstruiert, nicht archiviert.",
+     "variantes": [],
+     "capacite": "Ein Unternehmen in EUR, Stand heute; 2 000 offene Zeilen und 2 000 ausgeglichene Zahlungen über 365 Tage; an der Grenze werden die Zahlen ausgeblendet.",
+     "a_savoir": "Filter Société (Pflicht in einer Datenbank mit mehreren Unternehmen) und Fournisseur. Es wird keine Zahlung vorbereitet. Fiktives, nicht natives Modell."
+    }
+   }
+  },
+  {
+   "code": "AF-14",
+   "version": "V1.0",
+   "statut": null,
+   "ancien_code": null,
+   "dans_outil": false,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-14-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Analyse détaillée des charges comptables",
+     "resume": "Charges 60 à 65 et leur poids dans le chiffre d'affaires, sur trois périodes comparables, du global au détail par compte.",
+     "usage": "Suivre l'évolution des charges et leur poids dans le chiffre d'affaires, repérer les postes principaux et les variations significatives.",
+     "exemple": "Du 01/07 au 30/09 : 60 000 € de charges pour 90 000 € de chiffre d'affaires (66,67 %), contre 54 000 € un an plus tôt (+11,11 %).",
+     "lecture": [
+      "Lire les indicateurs et la synthèse N, N-1, N-2 sur des périodes comparables.",
+      "Suivre les charges mensuelles et les cumuls depuis le début de l'exercice fiscal, puis la ventilation par classe 60 à 65.",
+      "Examiner les 30 principaux comptes, les dix hausses et baisses et les comptes dont l'activité apparaît ou disparaît."
+     ],
+     "surveiller": "Le détail par compte est masqué si un contrôle échoue. Ratios masqués si le CA est nul ou négatif. 61 + 62 ne sont pas des frais fixes ; un avertissement de typage est à examiner.",
+     "variantes": [],
+     "capacite": "Une société ; période dans un seul exercice, 13 mois au plus ; 1 000 comptes et 100 comptes traités par identifiant.",
+     "a_savoir": "Écritures comptabilisées, comptes archivés inclus, classes 66 à 69 exclues. Fichier volumineux : le calcul peut prendre du temps. Maquette fictive, non native."
+    },
+    "nl": {
+     "intitule": "Gedetailleerde analyse van de boekhoudkundige kosten",
+     "resume": "Kosten 60 tot 65 en hun gewicht in de omzet, over drie vergelijkbare perioden, van het totaal tot het detail per rekening.",
+     "usage": "Het verloop van de kosten en hun gewicht in de omzet volgen, de belangrijkste posten en de opvallende variaties opsporen.",
+     "exemple": "Van 01/07 tot 30/09: 60 000 € kosten voor 90 000 € omzet (66,67 %), tegenover 54 000 € een jaar eerder (+11,11 %).",
+     "lecture": [
+      "De kerncijfers en het overzicht N, N-1, N-2 over vergelijkbare perioden lezen.",
+      "De maandelijkse kosten en de cumuls sinds het begin van het boekjaar volgen, daarna de opsplitsing per klasse 60 tot 65.",
+      "De 30 belangrijkste rekeningen, de tien stijgingen en dalingen en de rekeningen waarvan de activiteit verschijnt of verdwijnt bekijken."
+     ],
+     "surveiller": "Het detail per rekening wordt verborgen als een controle mislukt. Verhoudingen verborgen als de omzet nul of negatief is. 61 + 62 zijn geen vaste kosten; een typewaarschuwing moet nagekeken worden.",
+     "variantes": [],
+     "capacite": "Eén bedrijf; periode binnen één boekjaar, hoogstens 13 maanden; 1 000 rekeningen en 100 rekeningen behandeld per identificatienummer.",
+     "a_savoir": "Geboekte boekingen, gearchiveerde rekeningen inbegrepen, klassen 66 tot 69 uitgesloten. Groot bestand: de berekening kan tijd vragen. Fictieve, niet-native maquette."
+    },
+    "en": {
+     "intitule": "Detailed analysis of accounting expenses",
+     "resume": "Expenses 60 to 65 and their weight in turnover, over three comparable periods, from the overall picture to the per-account detail.",
+     "usage": "Following how expenses evolve and their weight in turnover, spotting the main items and significant changes.",
+     "exemple": "From 01/07 to 30/09: EUR 60,000 of expenses for EUR 90,000 of turnover (66.67%), against EUR 54,000 a year earlier (+11.11%).",
+     "lecture": [
+      "Read the key figures and the N, N-1, N-2 summary over comparable periods.",
+      "Follow monthly expenses and cumulative totals since the start of the fiscal year, then the breakdown by class 60 to 65.",
+      "Review the 30 main accounts, the ten increases and decreases and the accounts whose activity starts or stops."
+     ],
+     "surveiller": "The per-account detail is hidden if a check fails. Ratios hidden when turnover is zero or negative. 61 + 62 are not fixed costs; a type warning needs checking.",
+     "variantes": [],
+     "capacite": "One company; period within one fiscal year, at most 13 months; 1,000 accounts and 100 accounts handled by ID.",
+     "a_savoir": "Posted entries, archived accounts included, classes 66 to 69 excluded. Large file: computation may take time. Fictitious, non-native mock-up."
+    },
+    "de": {
+     "intitule": "Detaillierte Analyse der buchhalterischen Aufwendungen",
+     "resume": "Aufwendungen 60 bis 65 und ihr Gewicht im Umsatz, über drei vergleichbare Zeiträume, vom Gesamtbild bis zum Detail je Konto.",
+     "usage": "Die Entwicklung der Aufwendungen und ihr Gewicht im Umsatz verfolgen, die wichtigsten Posten und deutliche Veränderungen erkennen.",
+     "exemple": "Vom 01.07. bis 30.09.: 60.000 € Aufwendungen bei 90.000 € Umsatz (66,67 %), gegenüber 54.000 € ein Jahr zuvor (+11,11 %).",
+     "lecture": [
+      "Kennzahlen und Übersicht N, N-1, N-2 über vergleichbare Zeiträume lesen.",
+      "Monatliche Aufwendungen und Kumulierungen seit Beginn des Geschäftsjahres verfolgen, dann die Aufteilung nach Klasse 60 bis 65.",
+      "Die 30 wichtigsten Konten, die zehn Anstiege und Rückgänge und die Konten mit beginnender oder endender Aktivität prüfen."
+     ],
+     "surveiller": "Das Detail je Konto wird ausgeblendet, wenn eine Kontrolle fehlschlägt. Verhältnisse ausgeblendet bei Umsatz null oder negativ. 61 + 62 sind keine Fixkosten; eine Typwarnung ist zu prüfen.",
+     "variantes": [],
+     "capacite": "Ein Unternehmen; Zeitraum innerhalb eines Geschäftsjahres, höchstens 13 Monate; 1 000 Konten und 100 nach ID behandelte Konten.",
+     "a_savoir": "Gebuchte Buchungen, archivierte Konten inbegriffen, Klassen 66 bis 69 ausgeschlossen. Große Datei: Die Berechnung kann dauern. Fiktives, nicht natives Modell."
+    }
+   }
+  },
+  {
+   "code": "AF-15",
+   "version": "V1.0",
+   "statut": null,
+   "ancien_code": null,
+   "dans_outil": false,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-15-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Analyse des coûts et de la fiscalité du parc automobile",
+     "resume": "Coût du parc par véhicule, avantages de toute nature, base fiscale 1205 et dépenses non admises d'après les taux de la Flotte, comparés sur trois exercices.",
+     "usage": "Connaître le coût réel du parc automobile, véhicule par véhicule, et préparer avec prudence la base fiscale 1205 et les dépenses non admises.",
+     "exemple": "9 000 € de coût couvert, −1 200 € d'ATN : base fiscale nette de 7 800 € ; avec des taux de 50 % et 30 %, 3 060 € de dépenses non admises (exemple fictif).",
+     "lecture": [
+      "Lire la synthèse (coût couvert, ATN, base fiscale, DNA, véhicules, frais sans véhicule) et le message des contrôles comptable et fiscal.",
+      "Comparer les coûts mensuels de N, N-1 et N-2 et le cumul de N ; un exercice en cours ne se compare pas sans précaution à un exercice clôturé.",
+      "Examiner les natures, les véhicules et leur taux, les motorisations, la base 1205 et les DNA par compte, puis les contrôles."
+     ],
+     "surveiller": "Un taux absent n'est pas 0 % et bloque le total des DNA ; une absence de données n'est pas un zéro. Les changements de taux en cours d'exercice ne sont pas encore validés sur un dossier réel. Rapprocher du rapport natif des charges non déductibles avant tout usage fiscal.",
+     "variantes": [
+      "Une société",
+      "Multisociété : une société analysée à la fois, sans agrégation"
+     ],
+     "capacite": "30 véhicules, 30 taux, 60 comptes, 5 véhicules à taux changeant, 13 mois au plus.",
+     "a_savoir": "Sans filtre Période, l'exercice fiscal en cours, même décalé. Modules Flotte et catégories fiscales belges requis. Frais sans véhicule hors 1205 exclus. Maquette fictive, non native."
+    },
+    "nl": {
+     "intitule": "Analyse van de kosten en de fiscaliteit van het wagenpark",
+     "resume": "Wagenparkkosten per voertuig, voordelen van alle aard, fiscale basis 1205 en verworpen uitgaven volgens de tarieven van het Wagenpark, over drie boekjaren.",
+     "usage": "De werkelijke kosten van het wagenpark per voertuig kennen en de fiscale basis 1205 en de verworpen uitgaven voorzichtig voorbereiden.",
+     "exemple": "€ 9.000 opgenomen kosten, −€ 1.200 VAA: netto fiscale basis van € 7.800; met tarieven van 50 % en 30 %, € 3.060 verworpen uitgaven (fictief voorbeeld).",
+     "lecture": [
+      "Het overzicht lezen (opgenomen kosten, VAA, fiscale basis, VU, voertuigen, kosten zonder voertuig) en het bericht van de boekhoudkundige en fiscale controles.",
+      "De maandelijkse kosten van N, N-1 en N-2 en de cumul van N vergelijken; een lopend boekjaar niet zonder voorzichtigheid vergelijken met een afgesloten boekjaar.",
+      "De kostensoorten, de voertuigen en hun tarief, de aandrijvingen, de basis 1205 en de VU per rekening bekijken, daarna de controles."
+     ],
+     "surveiller": "Een ontbrekend tarief is geen 0 % en blokkeert het totaal van de VU; ontbrekende gegevens zijn geen nul. Tariefwijzigingen tijdens het boekjaar zijn nog niet gevalideerd op een echt dossier. Vóór elk fiscaal gebruik aansluiten met het eigen rapport van Odoo over de niet-aftrekbare kosten.",
+     "variantes": [
+      "Eén bedrijf",
+      "Meerdere bedrijven: één geanalyseerd bedrijf tegelijk, zonder samenvoeging"
+     ],
+     "capacite": "30 voertuigen, 30 tarieven, 60 rekeningen, 5 voertuigen met wisselend tarief, hoogstens 13 maanden.",
+     "a_savoir": "Zonder filter Période het lopende boekjaar, ook een verschoven boekjaar. Modules Wagenpark en Belgische fiscale categorieën vereist. Kosten zonder voertuig buiten 1205 uitgesloten. Fictieve, niet-native maquette."
+    },
+    "en": {
+     "intitule": "Fleet cost and tax analysis",
+     "resume": "Fleet cost per vehicle, benefits in kind, tax base 1205 and disallowed expenses from the Fleet rates, compared over three fiscal years.",
+     "usage": "Knowing the real cost of the vehicle fleet, vehicle by vehicle, and carefully preparing tax base 1205 and disallowed expenses.",
+     "exemple": "EUR 9,000 of covered cost, −EUR 1,200 of benefits in kind: net tax base of EUR 7,800; with rates of 50% and 30%, EUR 3,060 of disallowed expenses (fictitious example).",
+     "lecture": [
+      "Read the summary (covered cost, benefits in kind, tax base, disallowed expenses, vehicles, costs without a vehicle) and the accounting and tax check message.",
+      "Compare the monthly costs of N, N-1 and N-2 and the cumulative total for N; an ongoing year cannot be compared with a closed one without care.",
+      "Review the natures, the vehicles and their rate, the engine types, base 1205 and disallowed expenses by account, then the checks."
+     ],
+     "surveiller": "A missing rate is not 0% and blocks the total of disallowed expenses; missing data is not a zero. Rate changes during the year are not yet validated on a real file. Reconcile with Odoo's own non-deductible expenses report before any tax use.",
+     "variantes": [
+      "Single company",
+      "Multi-company: one company analysed at a time, no aggregation"
+     ],
+     "capacite": "30 vehicles, 30 rates, 60 accounts, 5 vehicles with a changing rate, at most 13 months.",
+     "a_savoir": "Without a Période filter, the current fiscal year, including non-calendar years. Fleet and Belgian tax category modules required. Costs without a vehicle outside 1205 excluded. Fictitious, non-native mock-up."
+    },
+    "de": {
+     "intitule": "Analyse der Kosten und der Besteuerung des Fuhrparks",
+     "resume": "Fuhrparkkosten je Fahrzeug, Sachbezüge, Steuerbasis 1205 und nicht abzugsfähige Ausgaben nach den Fuhrpark-Sätzen, verglichen über drei Geschäftsjahre.",
+     "usage": "Die tatsächlichen Kosten des Fuhrparks je Fahrzeug kennen und die Steuerbasis 1205 und die nicht abzugsfähigen Ausgaben vorsichtig vorbereiten.",
+     "exemple": "9.000 € erfasste Kosten, −1.200 € Sachbezüge: Nettosteuerbasis von 7.800 €; bei Sätzen von 50 % und 30 % 3.060 € nicht abzugsfähige Ausgaben (fiktives Beispiel).",
+     "lecture": [
+      "Die Übersicht lesen (erfasste Kosten, Sachbezüge, Steuerbasis, nicht abzugsfähige Ausgaben, Fahrzeuge, Kosten ohne Fahrzeug) und die Meldung der buchhalterischen und steuerlichen Kontrollen.",
+      "Die monatlichen Kosten von N, N-1 und N-2 und die Kumulierung von N vergleichen; ein laufendes Geschäftsjahr nicht ohne Vorsicht mit einem abgeschlossenen vergleichen.",
+      "Kostenarten, Fahrzeuge und ihren Satz, Antriebsarten, Basis 1205 und nicht abzugsfähige Ausgaben je Konto prüfen, dann die Kontrollen."
+     ],
+     "surveiller": "Ein fehlender Satz ist nicht 0 % und sperrt die Summe der nicht abzugsfähigen Ausgaben; fehlende Daten sind keine Null. Satzänderungen während des Geschäftsjahres sind noch nicht an einer echten Akte validiert. Vor jeder steuerlichen Verwendung mit dem Odoo-eigenen Bericht über nicht abzugsfähige Aufwendungen abstimmen.",
+     "variantes": [
+      "Ein Unternehmen",
+      "Mehrere Unternehmen: jeweils ein analysiertes Unternehmen, ohne Zusammenfassung"
+     ],
+     "capacite": "30 Fahrzeuge, 30 Sätze, 60 Konten, 5 Fahrzeuge mit wechselndem Satz, höchstens 13 Monate.",
+     "a_savoir": "Ohne Filter Période das laufende Geschäftsjahr, auch ein abweichendes. Module Fuhrpark und belgische Steuerkategorien erforderlich. Kosten ohne Fahrzeug außerhalb 1205 ausgeschlossen. Fiktives, nicht natives Modell."
+    }
+   }
+  },
+  {
+   "code": "AF-16",
+   "version": "V1.0",
+   "statut": null,
+   "ancien_code": null,
+   "dans_outil": false,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "AF-16-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Concentration et évolution du portefeuille clients",
+     "resume": "Concentration du chiffre d'affaires, renouvellement des clients et évolution du portefeuille, avec comparaison automatique N / N-1.",
+     "usage": "Mesurer la dépendance vis-à-vis des principaux clients et comprendre les variations du chiffre d'affaires facturé net HTVA.",
+     "exemple": "CA de 94 000 € contre 90 000 €, 5 clients actifs contre 4 ; le premier pèse 47,9 % ; deux entrants, dont un réactivé.",
+     "lecture": [
+      "Contrôler la société, la période et le chiffre d'affaires.",
+      "Examiner le Top 20, les parts du premier client, du Top 10 et du Top 20, puis les hausses et les baisses.",
+      "Identifier les nouveaux clients, les réactivés et les clients sans facture récente, puis comparer les mois N et N-1."
+     ],
+     "surveiller": "180 jours fixes ; l'historique est celui présent dans Odoo. Une absence de facture n'est pas une perte définitive. Un contrôle en échec masque la section : ne pas reconstituer de chiffres.",
+     "variantes": [],
+     "capacite": "Une société ; 3 500 factures et 500 notes de crédit sur tout l'historique ; clients parmi les 500 premiers partenaires de la base.",
+     "a_savoir": "Factures et notes de crédit clients comptabilisées, par partenaire commercial ; ni comptes 70, ni encaissements. Période facultative, 12 mois au plus. Maquette fictive, non native."
+    },
+    "nl": {
+     "intitule": "Concentratie en evolutie van de klantenportefeuille",
+     "resume": "Concentratie van de omzet, vernieuwing van de klanten en evolutie van de portefeuille, met automatische vergelijking N / N-1.",
+     "usage": "De afhankelijkheid van de belangrijkste klanten meten en de variaties van de gefactureerde netto-omzet exclusief btw begrijpen.",
+     "exemple": "Omzet van 94 000 € tegenover 90 000 €, 5 actieve klanten tegenover 4; de grootste weegt 47,9 %; twee nieuwkomers, waarvan één heractiveerd.",
+     "lecture": [
+      "Het bedrijf, de periode en de omzet controleren.",
+      "De top 20, het aandeel van de grootste klant, de top 10 en de top 20 bekijken, daarna de stijgingen en dalingen.",
+      "Nieuwe, heractiveerde klanten en klanten zonder recente factuur opsporen, daarna de maanden N en N-1 vergelijken."
+     ],
+     "surveiller": "Vast 180 dagen; de historiek is die in Odoo. Een ontbrekende factuur is geen definitief verlies. Een mislukte controle verbergt de sectie: geen cijfers reconstrueren.",
+     "variantes": [],
+     "capacite": "Eén bedrijf; 3 500 facturen en 500 creditnota's over de volledige historiek; klanten onder de eerste 500 partners van de database.",
+     "a_savoir": "Geboekte klantfacturen en creditnota's, per commerciële partner; geen rekeningen 70, geen ontvangsten. Periode facultatief, hoogstens 12 maanden. Fictieve, niet-native maquette."
+    },
+    "en": {
+     "intitule": "Customer portfolio concentration and trends",
+     "resume": "Turnover concentration, customer renewal and portfolio trends, with an automatic N / N-1 comparison.",
+     "usage": "Measuring dependence on the main customers and understanding changes in net invoiced turnover excluding VAT.",
+     "exemple": "Turnover of EUR 94,000 against EUR 90,000, 5 active customers against 4; the largest weighs 47.9%; two incoming, one of them reactivated.",
+     "lecture": [
+      "Check the company, the period and the turnover.",
+      "Review the top 20, the share of the largest customer, the top 10 and the top 20, then the increases and decreases.",
+      "Identify new, reactivated and recently uninvoiced customers, then compare the months of N and N-1."
+     ],
+     "surveiller": "Fixed 180 days; history is what Odoo holds. A missing invoice is not a definitive loss. A failed check hides the section: do not rebuild figures.",
+     "variantes": [],
+     "capacite": "One company; 3,500 invoices and 500 credit notes over the whole history; customers among the first 500 partners of the database.",
+     "a_savoir": "Posted customer invoices and credit notes, by commercial partner; not accounts 70, not receipts. Optional period, at most 12 months. Fictitious, non-native mock-up."
+    },
+    "de": {
+     "intitule": "Konzentration und Entwicklung des Kundenportfolios",
+     "resume": "Umsatzkonzentration, Erneuerung der Kunden und Entwicklung des Portfolios, mit automatischem Vergleich N / N-1.",
+     "usage": "Die Abhängigkeit von den wichtigsten Kunden messen und die Veränderungen des fakturierten Nettoumsatzes ohne MwSt. verstehen.",
+     "exemple": "Umsatz von 94.000 € gegenüber 90.000 €, 5 aktive Kunden gegenüber 4; der größte wiegt 47,9 %; zwei neu hinzugekommene, davon ein reaktivierter.",
+     "lecture": [
+      "Unternehmen, Zeitraum und Umsatz prüfen.",
+      "Die Top 20, den Anteil des größten Kunden, der Top 10 und der Top 20 prüfen, dann die Anstiege und Rückgänge.",
+      "Neue, reaktivierte und kürzlich nicht fakturierte Kunden erkennen, dann die Monate von N und N-1 vergleichen."
+     ],
+     "surveiller": "Fest 180 Tage; die Historie ist die in Odoo vorhandene. Eine fehlende Rechnung ist kein endgültiger Verlust. Eine fehlgeschlagene Kontrolle blendet den Abschnitt aus: keine Zahlen rekonstruieren.",
+     "variantes": [],
+     "capacite": "Ein Unternehmen; 3 500 Rechnungen und 500 Gutschriften über die gesamte Historie; Kunden unter den ersten 500 Partnern der Datenbank.",
+     "a_savoir": "Gebuchte Kundenrechnungen und Gutschriften, je kommerziellem Partner; keine Konten 70, keine Zahlungseingänge. Zeitraum wahlweise, höchstens 12 Monate. Fiktives, nicht natives Modell."
+    }
+   }
+  },
+  {
+   "code": "IM-01",
+   "version": "V1.0",
+   "statut": null,
+   "ancien_code": null,
+   "dans_outil": false,
+   "marques": [
+    "Auren",
+    "Moore"
+   ],
+   "maquette": "IM-01-Auren.png",
+   "maquette_version": null,
+   "textes": {
+    "fr": {
+     "intitule": "Tableau de bord des immobilisations",
+     "resume": "Immobilisations, investissements et amortissements à venir, avec le rapprochement du registre des fiches Odoo et de la comptabilité.",
+     "usage": "Suivre le patrimoine immobilisé et anticiper les dotations, en rapprochant les fiches d'immobilisation d'Odoo de la comptabilité.",
+     "exemple": "30 000 € d'acquisitions et 6 000 € de sorties font passer le brut de 300 000 à 324 000 € ; la VNC passe de 190 000 à 202 000 € et les 162 000 € restant à amortir sont couverts par l'échéancier.",
+     "lecture": [
+      "Vérifier la société active et la période effective, puis lire la VNC et les mouvements par catégorie (PCMN 20 à 27).",
+      "Consulter le registre des fiches : acquisitions et sorties datées, biens entièrement amortis.",
+      "Examiner les dotations prévues par exercice, l'écart entre résiduel et échéancier, les comparatifs N-1 et les contrôles."
+     ],
+     "surveiller": "Les débits comptables ne sont pas tous des investissements ; le registre des fiches est actuel, pas historique. Un écart entre fiches et comptabilité peut révéler un dossier incomplet : il est montré, pas corrigé. Les prévisions n'incluent pas les investissements futurs.",
+     "variantes": [],
+     "capacite": "Une société ; 400 comptes de classe 2, 400 fiches, 10 000 échéances (alerte à 8 000) ; au-delà, les chiffres concernés sont masqués.",
+     "a_savoir": "Module Immobilisations d'Odoo (Enterprise) requis. Filtre Période dans un seul exercice, jusqu'à 24 mois. Exceptions de classement reprises à la mise à jour. Maquette fictive, non native."
+    },
+    "nl": {
+     "intitule": "Dashboard vaste activa",
+     "resume": "Vaste activa, investeringen en komende afschrijvingen, met de aansluiting tussen het register van de Odoo-activa en de boekhouding.",
+     "usage": "Het vaste vermogen volgen en de afschrijvingen vooruitzien, door de activa in Odoo aan te sluiten met de boekhouding.",
+     "exemple": "€ 30.000 aanschaffingen en € 6.000 buitengebruikstellingen brengen de brutowaarde van € 300.000 op € 324.000; de NBW gaat van € 190.000 naar € 202.000 en de nog af te schrijven € 162.000 is gedekt door het schema.",
+     "lecture": [
+      "Het actieve bedrijf en de werkelijke periode nakijken, dan de NBW en de bewegingen per categorie lezen (MAR 20 tot 27).",
+      "Het register van de activa raadplegen: gedateerde aanschaffingen en buitengebruikstellingen, volledig afgeschreven goederen.",
+      "De geplande afschrijvingen per boekjaar, het verschil tussen restwaarde en schema, de vergelijking N-1 en de controles bekijken."
+     ],
+     "surveiller": "Debetbewegingen zijn niet allemaal investeringen; het register van de activa is actueel, niet historisch. Een verschil tussen activa en boekhouding kan op een onvolledig dossier wijzen: het wordt getoond, niet gecorrigeerd. De prognoses bevatten geen toekomstige investeringen.",
+     "variantes": [],
+     "capacite": "Eén bedrijf; 400 rekeningen van klasse 2, 400 activa, 10 000 vervaldagen (waarschuwing vanaf 8 000); daarboven worden de betrokken cijfers verborgen.",
+     "a_savoir": "Module Activa van Odoo (Enterprise) vereist. Filter Période binnen één boekjaar, tot 24 maanden. Indelingsuitzonderingen overgenomen bij het bijwerken. Fictieve, niet-native maquette."
+    },
+    "en": {
+     "intitule": "Fixed assets dashboard",
+     "resume": "Fixed assets, investments and upcoming depreciation, with the reconciliation of the Odoo asset register and the accounts.",
+     "usage": "Following fixed assets and anticipating depreciation charges, reconciling Odoo's asset records with the accounts.",
+     "exemple": "EUR 30,000 of acquisitions and EUR 6,000 of disposals take gross value from EUR 300,000 to EUR 324,000; NBV goes from EUR 190,000 to EUR 202,000 and the EUR 162,000 still to depreciate is covered by the schedule.",
+     "lecture": [
+      "Check the active company and the effective period, then read NBV and movements by category (Belgian chart 20 to 27).",
+      "Consult the asset register: dated acquisitions and disposals, fully depreciated assets.",
+      "Review planned depreciation by fiscal year, the gap between residual value and schedule, the prior-year comparison and the checks."
+     ],
+     "surveiller": "Accounting debits are not all investments; the asset register is current, not historical. A gap between assets and accounts may reveal an incomplete file: it is shown, not corrected. Forecasts do not include future investments.",
+     "variantes": [],
+     "capacite": "One company; 400 class 2 accounts, 400 assets, 10,000 scheduled entries (warning from 8,000); beyond that, the figures concerned are hidden.",
+     "a_savoir": "Odoo Assets module (Enterprise) required. Period filter within one fiscal year, up to 24 months. Classification exceptions carried over on update. Fictitious, non-native mock-up."
+    },
+    "de": {
+     "intitule": "Dashboard Anlagevermögen",
+     "resume": "Anlagevermögen, Investitionen und künftige Abschreibungen, mit der Abstimmung des Odoo-Anlagenregisters mit der Buchhaltung.",
+     "usage": "Das Anlagevermögen verfolgen und Abschreibungen vorhersehen, indem die Odoo-Anlagen mit der Buchhaltung abgestimmt werden.",
+     "exemple": "30.000 € Zugänge und 6.000 € Abgänge bringen den Bruttowert von 300.000 auf 324.000 €; der NBW steigt von 190.000 auf 202.000 €, und die noch abzuschreibenden 162.000 € sind durch den Plan gedeckt.",
+     "lecture": [
+      "Das aktive Unternehmen und den tatsächlichen Zeitraum prüfen, dann NBW und Bewegungen je Kategorie lesen (belgischer Kontenrahmen 20 bis 27).",
+      "Das Anlagenregister ansehen: datierte Zugänge und Abgänge, voll abgeschriebene Güter.",
+      "Geplante Abschreibungen je Geschäftsjahr, Differenz zwischen Restwert und Plan, Vorjahresvergleich und Kontrollen prüfen."
+     ],
+     "surveiller": "Sollbuchungen sind nicht alle Investitionen; das Anlagenregister ist aktuell, nicht historisch. Eine Differenz zwischen Anlagen und Buchhaltung kann auf einen unvollständigen Bestand hinweisen: Sie wird gezeigt, nicht korrigiert. Die Prognosen enthalten keine künftigen Investitionen.",
+     "variantes": [],
+     "capacite": "Ein Unternehmen; 400 Konten der Klasse 2, 400 Anlagen, 10 000 Planbuchungen (Warnung ab 8 000); darüber werden die betroffenen Zahlen ausgeblendet.",
+     "a_savoir": "Odoo-Modul Anlagen (Enterprise) erforderlich. Filter Période innerhalb eines Geschäftsjahres, bis 24 Monate. Zuordnungsausnahmen werden bei der Aktualisierung übernommen. Fiktives, nicht natives Modell."
     }
    }
   }
