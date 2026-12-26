@@ -2,36 +2,162 @@
  "reference": "Odoo-16",
  "nom": "Outils DB",
  "modeEmploi": {
-  "version": "1.22.1",
-  "adresse": "https://github.com/bfc-ext/bfc-ext.github.io/releases/download/odoo-16-1.22.1/",
+  "version": "1.24.0",
+  "adresse": "https://github.com/bfc-ext/bfc-ext.github.io/releases/download/odoo-16-1.24.0/",
   "fichiers": {
-   "fr": "EXTN-Odoo-16_-_Mode-emploi-Outils-DB-Odoo_1_22_1.pdf",
-   "nl": "EXTN-Odoo-16_-_Mode-emploi-Outils-DB-Odoo_1_22_1_NL.pdf",
-   "en": "EXTN-Odoo-16_-_Mode-emploi-Outils-DB-Odoo_1_22_1_EN.pdf",
-   "de": "EXTN-Odoo-16_-_Mode-emploi-Outils-DB-Odoo_1_22_1_DE.pdf"
+   "fr": "EXTN-Odoo-16_-_Mode-emploi-Outils-DB-Odoo_1_24_0.pdf",
+   "nl": "EXTN-Odoo-16_-_Mode-emploi-Outils-DB-Odoo_1_24_0_NL.pdf",
+   "en": "EXTN-Odoo-16_-_Mode-emploi-Outils-DB-Odoo_1_24_0_EN.pdf",
+   "de": "EXTN-Odoo-16_-_Mode-emploi-Outils-DB-Odoo_1_24_0_DE.pdf"
   }
  },
  "versions": [
+  {
+   "version": "1.24.0",
+   "date": "2026-12-26",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Rapports comptables : dix nouveaux tableaux de bord à installer dans le dossier — créances clients, chiffre d'affaires, marge commerciale, emprunts, dettes fournisseurs, charges, parc automobile, portefeuille clients, immobilisations et résultat sur une période.",
+     "Les tableaux déjà installés dans une version plus ancienne sont signalés et se mettent à jour en gardant leur place et leurs accès.",
+     "Le mode d'emploi décrit chaque nouveau rapport, avec une maquette annotée, dans les quatre langues."
+    ],
+    "nl": [
+     "Boekhoudrapporten: tien nieuwe dashboards om in het dossier te installeren — klantenvorderingen, omzet, handelsmarge, leningen, leveranciersschulden, kosten, wagenpark, klantenportefeuille, vaste activa en resultaat over een periode.",
+     "Dashboards die al in een oudere versie geïnstalleerd zijn, worden gemeld en worden bijgewerkt met behoud van hun plaats en toegang.",
+     "De handleiding beschrijft elk nieuw rapport, met een geannoteerde maquette, in de vier talen."
+    ],
+    "en": [
+     "Accounting reports: ten new dashboards to install in the file — customer receivables, turnover, sales margin, loans, supplier payables, expenses, vehicle fleet, customer portfolio, fixed assets and result for a period.",
+     "Dashboards already installed in an older version are flagged and are updated while keeping their place and access.",
+     "The user guide describes each new report, with an annotated mock-up, in all four languages."
+    ],
+    "de": [
+     "Buchhaltungsberichte: zehn neue Dashboards zur Installation im Dossier — Kundenforderungen, Umsatz, Handelsmarge, Darlehen, Lieferantenverbindlichkeiten, Aufwendungen, Fuhrpark, Kundenportfolio, Anlagevermögen und Ergebnis über einen Zeitraum.",
+     "Bereits in einer älteren Version installierte Dashboards werden gemeldet und unter Beibehaltung ihres Platzes und ihrer Zugriffe aktualisiert.",
+     "Die Bedienungsanleitung beschreibt jeden neuen Bericht mit einer kommentierten Skizze, in den vier Sprachen."
+    ]
+   }
+  },
+  {
+   "version": "1.23.4",
+   "date": "2026-12-22",
+   "corrective": true,
+   "textes": {
+    "fr": [
+     "Postes ouverts et Cotisations dirigeants : le pied des rapports porte le nom de l'entité de votre bureau et le téléphone dans la langue du rapport ; la fenêtre des pièces jointes de Postes ouverts suit la langue de l'outil."
+    ],
+    "nl": [
+     "Openstaande posten en Bijdragen bedrijfsleiders: de voettekst van de rapporten vermeldt de entiteit van uw kantoor en het telefoonnummer in de taal van het rapport; het venster met de bijlagen van Openstaande posten volgt de taal van de tool."
+    ],
+    "en": [
+     "Open items and Directors' contributions: the report footer shows your office's entity and the telephone in the report's language; the Open items attachments window follows the tool's language."
+    ],
+    "de": [
+     "Offene Posten und Beiträge der Unternehmensleiter: Die Fußzeile der Berichte nennt die Einheit Ihres Büros und das Telefon in der Sprache des Berichts; das Fenster der Anhänge von Offene Posten folgt der Sprache des Werkzeugs."
+    ]
+   }
+  },
+  {
+   "version": "1.23.3",
+   "date": "2026-12-22",
+   "corrective": true,
+   "textes": {
+    "fr": [
+     "Calcul VAI - ISOC : le pied du rapport porte le nom de l'entité dont dépend votre bureau."
+    ],
+    "nl": [
+     "Berekening VA - VenB: de voettekst van het rapport vermeldt de entiteit waarvan uw kantoor afhangt."
+    ],
+    "en": [
+     "Advance tax (corporate): the report footer shows the entity your office belongs to."
+    ],
+    "de": [
+     "Vorauszahlungen (Gesellschaften): Die Fußzeile des Berichts nennt die Einheit, zu der Ihr Büro gehört."
+    ]
+   }
+  },
+  {
+   "version": "1.23.2",
+   "date": "2026-12-22",
+   "corrective": true,
+   "textes": {
+    "fr": [
+     "Calcul VAI - IPP : le pied des rapports porte le nom de l'entité dont dépend votre bureau et n'est plus coupé au milieu d'un numéro de téléphone."
+    ],
+    "nl": [
+     "Berekening VA - PB: de voettekst van de rapporten vermeldt de entiteit waarvan uw kantoor afhangt en wordt niet meer midden in een telefoonnummer afgebroken."
+    ],
+    "en": [
+     "Advance tax (IPP): the report footer shows the entity your office belongs to and is no longer split in the middle of a telephone number."
+    ],
+    "de": [
+     "Vorauszahlungen (IPP): Die Fußzeile der Berichte nennt die Einheit, zu der Ihr Büro gehört, und wird nicht mehr mitten in einer Telefonnummer umbrochen."
+    ]
+   }
+  },
+  {
+   "version": "1.23.1",
+   "date": "2026-12-22",
+   "corrective": true,
+   "textes": {
+    "fr": [
+     "Annexe IPP : le pied des rapports porte le nom de l'entité dont dépend votre bureau, et le libellé du téléphone suit la langue du rapport."
+    ],
+    "nl": [
+     "Bijlage PB: de voettekst van de rapporten vermeldt de entiteit waarvan uw kantoor afhangt, en het label van het telefoonnummer volgt de taal van het rapport."
+    ],
+    "en": [
+     "Tax schedule (IPP): the report footer shows the entity your office belongs to, and the telephone label follows the language of the report."
+    ],
+    "de": [
+     "Steueranlage (IPP): Die Fußzeile der Berichte nennt die Einheit, zu der Ihr Büro gehört, und die Bezeichnung der Telefonnummer folgt der Sprache des Berichts."
+    ]
+   }
+  },
+  {
+   "version": "1.23.0",
+   "date": "2026-12-22",
+   "corrective": false,
+   "textes": {
+    "fr": [
+     "Rapports financiers : nouvel onglet « Analyse financière », avec un rapport pour le dirigeant, un pour l'expert-comptable et un complet ; un clic sur une valeur montre sa formule et ses comptes.",
+     "« PDF au choix… » et « Exporter Excel… » : vous cochez les rapports et les pages à produire ; le choix est retenu pour la fois suivante et peut être enregistré comme favori.",
+     "Le pied des rapports porte le nom de l'entité dont dépend votre bureau (Moore Services Financiers, Moore Finance & Tax ou Moore Law)."
+    ],
+    "nl": [
+     "Financiële rapporten: nieuw tabblad „Financiële analyse”, met een rapport voor de bedrijfsleider, een voor de accountant en een volledig rapport; een klik op een waarde toont de formule en de rekeningen.",
+     "„Pdf naar keuze…” en „Exporteren naar Excel…”: u vinkt de rapporten en pagina's aan die u wilt; de keuze wordt bewaard voor de volgende keer en kan als favoriet worden opgeslagen.",
+     "De voettekst van de rapporten vermeldt de entiteit waarvan uw kantoor afhangt (Moore Services Financiers, Moore Finance & Tax of Moore Law)."
+    ],
+    "en": [
+     "Financial reports: new “Financial analysis” tab, with a report for management, one for the accountant and a complete one; clicking a value shows its formula and accounts.",
+     "“PDF of selected reports…” and “Export to Excel…”: tick the reports and pages you want; the choice is kept for next time and can be saved as a favourite.",
+     "The report footer shows the entity your office belongs to (Moore Services Financiers, Moore Finance & Tax or Moore Law)."
+    ],
+    "de": [
+     "Finanzberichte: neuer Reiter „Finanzanalyse“, mit einem Bericht für die Geschäftsführung, einem für den Buchhalter und einem vollständigen; ein Klick auf einen Wert zeigt Formel und Konten.",
+     "„PDF nach Auswahl…“ und „Nach Excel exportieren…“: Sie haken die gewünschten Berichte und Seiten an; die Auswahl bleibt für das nächste Mal erhalten und lässt sich als Favorit speichern.",
+     "Die Fußzeile der Berichte nennt die Einheit, zu der Ihr Büro gehört (Moore Services Financiers, Moore Finance & Tax oder Moore Law)."
+    ]
+   }
+  },
   {
    "version": "1.22.1",
    "date": "2026-12-13",
    "corrective": true,
    "textes": {
     "fr": [
-     "Le mode d'emploi existe maintenant en néerlandais, en anglais et en allemand, à télécharger depuis la page des nouveautés.",
-     "Suivi d'utilisation suit lui aussi la langue du navigateur ; les tailles de fichiers s'affichent en Ko ou en KB selon la langue."
+     "Le mode d'emploi existe maintenant en néerlandais, en anglais et en allemand, à télécharger depuis la page des nouveautés ; Suivi d'utilisation suit lui aussi la langue du navigateur."
     ],
     "nl": [
-     "De handleiding bestaat nu ook in het Nederlands, Engels en Duits, te downloaden via de pagina met de nieuwigheden.",
-     "Gebruiksopvolging volgt nu ook de taal van de browser; bestandsgroottes worden in KB getoond."
+     "De handleiding bestaat nu ook in het Nederlands, Engels en Duits, te downloaden via de pagina met de nieuwigheden; Gebruiksopvolging volgt nu ook de taal van de browser."
     ],
     "en": [
-     "The user guide is now available in Dutch, English and German, to download from the what's new page.",
-     "Usage tracking also follows the browser's language; file sizes are shown in KB."
+     "The user guide is now available in Dutch, English and German, to download from the what's new page; Usage tracking also follows the browser's language."
     ],
     "de": [
-     "Die Bedienungsanleitung gibt es jetzt auch auf Niederländisch, Englisch und Deutsch, zum Herunterladen auf der Seite mit den Neuerungen.",
-     "Die Nutzungsverfolgung folgt nun ebenfalls der Sprache des Browsers; Dateigrößen werden in KB angezeigt."
+     "Die Bedienungsanleitung gibt es jetzt auch auf Niederländisch, Englisch und Deutsch, zum Herunterladen auf der Seite mit den Neuerungen; die Nutzungsverfolgung folgt ebenfalls der Sprache des Browsers."
     ]
    }
   },

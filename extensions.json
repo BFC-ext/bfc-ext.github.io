@@ -1,5 +1,5 @@
 {
- "_note": "Liste des extensions du site. Ajouter une extension : une entrée ici, et son dossier à côté (index.html du modèle, nouveautes.json, confidentialite/ si la politique y est hébergée) ; ses PDF vont dans une Release <dossier>-<version>. « politique » : l'adresse de sa politique de confidentialité, celle déclarée au store.",
+ "_note": "Liste des extensions du site. Ajouter une extension : une entrée ici, et son dossier à côté (index.html du modèle, nouveautes.json, confidentialite/ si la politique y est hébergée) ; ses PDF vont dans une Release <dossier>-<version>. « politique » : l'adresse de sa politique de confidentialité, celle déclarée au store. « videos » : vidéos YouTube présentées sur l'accueil, chacune dans un cadre (titre et texte en quatre langues, langue parlée, extension concernée) ; la vidéo ne se charge depuis YouTube qu'au clic sur « Lire ».",
  "formulaire": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=EN7OfF8ZXEqHq2vNdI7_YYVPremhGTVOlUBqqv-FxmVURUZCOVZTUTZDNENIRDRSSURYVDdCQ0RDVi4u",
  "extensions": [
   {
@@ -31,6 +31,25 @@
    "dossier": "ap-10",
    "nom": "Outils AP Multi",
    "politique": "https://bfc-ext.github.io/ap-10/confidentialite/"
+  }
+ ],
+ "videos": [
+  {
+   "youtube": "j9tu79ijlEY",
+   "extension": "odoo-16",
+   "langue_video": "fr",
+   "titre": {
+    "fr": "Utiliser Outils DB sur une base Odoo externe",
+    "nl": "Outils DB gebruiken op een externe Odoo-database",
+    "en": "Using Outils DB on an external Odoo database",
+    "de": "Outils DB mit einer externen Odoo-Datenbank verwenden"
+   },
+   "texte": {
+    "fr": "Démonstration pas à pas, en vidéo.",
+    "nl": "Stapsgewijze demonstratie op video.",
+    "en": "Step-by-step video walkthrough.",
+    "de": "Schritt-für-Schritt-Vorführung im Video."
+   }
   }
  ]
 }
