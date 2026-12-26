@@ -736,7 +736,7 @@
    "version": "V1.0",
    "statut": null,
    "ancien_code": null,
-   "dans_outil": false,
+   "dans_outil": true,
    "marques": [
     "Auren",
     "Moore"
@@ -811,7 +811,7 @@
    "version": "V1.2.1",
    "statut": null,
    "ancien_code": null,
-   "dans_outil": false,
+   "dans_outil": true,
    "marques": [
     "Auren",
     "Moore"
@@ -898,7 +898,7 @@
    "version": "V1.0",
    "statut": null,
    "ancien_code": null,
-   "dans_outil": false,
+   "dans_outil": true,
    "marques": [
     "Auren",
     "Moore"
@@ -973,7 +973,7 @@
    "version": "V1.0",
    "statut": null,
    "ancien_code": null,
-   "dans_outil": false,
+   "dans_outil": true,
    "marques": [
     "Auren",
     "Moore"
@@ -1048,7 +1048,7 @@
    "version": "V1.0",
    "statut": null,
    "ancien_code": null,
-   "dans_outil": false,
+   "dans_outil": true,
    "marques": [
     "Auren",
     "Moore"
@@ -1135,7 +1135,7 @@
    "version": "V1.0",
    "statut": null,
    "ancien_code": "FR-01",
-   "dans_outil": false,
+   "dans_outil": true,
    "marques": [
     "Auren",
     "Moore"
@@ -1210,7 +1210,7 @@
    "version": "V1.0",
    "statut": null,
    "ancien_code": null,
-   "dans_outil": false,
+   "dans_outil": true,
    "marques": [
     "Auren",
     "Moore"
@@ -1285,7 +1285,7 @@
    "version": "V1.0",
    "statut": null,
    "ancien_code": null,
-   "dans_outil": false,
+   "dans_outil": true,
    "marques": [
     "Auren",
     "Moore"
@@ -1372,7 +1372,7 @@
    "version": "V1.0",
    "statut": null,
    "ancien_code": null,
-   "dans_outil": false,
+   "dans_outil": true,
    "marques": [
     "Auren",
     "Moore"
@@ -1447,7 +1447,7 @@
    "version": "V1.0",
    "statut": null,
    "ancien_code": null,
-   "dans_outil": false,
+   "dans_outil": true,
    "marques": [
     "Auren",
     "Moore"
