@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<!--
+  Apprentissage des outils : https://bfc-ext.github.io/apprentissage/
+  Page commune du site bfc-ext.github.io. Lit apprentissage.json (outils, textes et vidéos en
+  quatre langues) et ../extensions.json (noms des extensions, formulaire).
+    apprentissage/                              la liste, par extension ;
+    apprentissage/?code=odoo-16-sauvegarde      un outil et sa vidéo.
+  Rien n'est chargé depuis YouTube avant le clic sur « Lire la vidéo » (youtube-nocookie.com).
+  Autonome : ni script ni police chargés d'ailleurs.
+  Paramètres : ?lang=fr|nl|en|de (sinon la langue du navigateur, sinon le français), ?code=<code>.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apprentissage des outils</title>
+<link rel="icon" href="../icone.png">
+<style>
+  :root {
+    --paper: #fbfbfa; --panel: #ffffff; --ink: #1d1e1c; --ink-soft: #6b6f72;
+    --line: #e4e6e7; --line-strong: #ccd1d4; --accent: #1780b4; --accent-bright: #157caf;
+    --on-accent: #ffffff; --ok: #147a5c; --warn: #a8721a; --err: #b23a4e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #15181a; --panel: #1c2023; --ink: #eceeed; --ink-soft: #99a1a6;
+      --line: #2a3033; --line-strong: #3b4348; --accent: #4fb8ea; --accent-bright: #6cc7f2;
+      --on-accent: #10151a; --ok: #46bd97; --warn: #d9a648; --err: #e8708a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 15px/1.55 Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .page { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; }
+  .fil { margin: 0 0 12px; font-size: 14px; }
+  .fil a { color: var(--accent); text-decoration: none; }
+  .fil a:hover { text-decoration: underline; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  header img { height: 34px; width: auto; display: block; }
+  header a.logo { display: block; border-radius: 4px; }
+  .titre { flex: 1 1 260px; }
+  h1 { margin: 0; font-size: 22px; line-height: 1.25; }
+  .sous-titre { margin: 2px 0 0; color: var(--ink-soft); font-size: 13px; }
+  label.langue { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+  select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 8px; }
+  a:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .intro { margin: 20px 0 0; }
+  .intro p { margin: 0 0 6px; }
+  .intro a, .fiche a, footer a { color: var(--accent); }
+  .note { color: var(--ink-soft); font-size: 13px; }
+  ul.liste { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+  a.carte { display: block; text-decoration: none; color: var(--ink); background: var(--panel);
+    border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; }
+  a.carte:hover { border-color: var(--accent); }
+  .entete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .code { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--accent); }
+  .nom { font-weight: 600; font-size: 16px; }
+  .resume { display: block; margin-top: 4px; font-size: 14px; color: var(--ink-soft); }
+  .marque { font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 6px; border: 1px solid var(--line-strong); color: var(--ink-soft); white-space: nowrap; }
+  .marque.test { border-color: var(--warn); color: var(--warn); }
+  .chiffres { font-variant-numeric: tabular-nums; }
+  /* Fiche */
+  .fiche h1 { font-size: 22px; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); }
+  .chapo { font-size: 16px; margin: 18px 0 0; }
+  figure { margin: 20px 0 0; }
+  figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  figcaption { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+  .fiche h2 { font-size: 17px; margin: 28px 0 6px; }
+  .fiche p { margin: 0 0 8px; }
+  .fiche ol, .fiche ul { margin: 0; padding-left: 22px; }
+  .fiche li { margin: 3px 0; }
+  .exemple { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: 10px 14px; margin: 10px 0 0; }
+  .exemple strong { font-weight: 600; }
+  .attention { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 6px; padding: 10px 14px; }
+  nav.suite { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; font-size: 14px; }
+  nav.suite a { color: var(--accent); text-decoration: none; }
+  nav.suite a:hover { text-decoration: underline; }
+  .erreur { color: var(--err); }
+  footer { margin-top: 36px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); }
+  footer p { margin: 4px 0; }
+  [hidden] { display: none !important; }
+  /* Apprentissage */
+  h2.groupe { margin: 28px 0 0; font-size: 17px; }
+  h2.groupe a { margin-left: 10px; font-size: 13px; font-weight: 400; color: var(--accent); }
+  h2.groupe + ul.liste { margin-top: 10px; }
+  .fiche p.chapo { margin-top: 18px; }
+  .fiche .ecran { max-width: none; margin-top: 18px; }
+  .ecran { position: relative; width: 100%; max-width: 560px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden; background: #1d1e1c; }
+  .ecran iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  button.lire { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; cursor: pointer; color: #fff; font: inherit; font-weight: 600;
+    background: linear-gradient(135deg, #1d2a33, #11171b); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  button.lire .rond { width: 56px; height: 56px; border-radius: 50%; background: #157caf; display: flex; align-items: center; justify-content: center; }
+  button.lire .rond::after { content: ""; margin-left: 6px; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #fff; }
+  button.lire:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+  button.lire small { font-weight: 400; font-size: 12px; color: #c9d0d4; padding: 0 12px; text-align: center; }
+  .langues { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 12px 0 0; font-size: 13px; color: var(--ink-soft); }
+  .langues button { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+  .langues button:hover { border-color: var(--accent); }
+  .langues button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .langues a { margin-left: auto; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="fil"><a id="filHaut" href="../"></a></p>
+  <header>
+    <a class="logo" href="../" id="logoAccueil"><picture>
+      <source srcset="../auren-logo-sombre.png" media="(prefers-color-scheme: dark)">
+      <img src="../auren-logo.png" alt="Auren" width="122" height="34">
+    </picture></a>
+    <div class="titre">
+      <h1 id="titre"></h1>
+      <p class="sous-titre" id="sousTitre"></p>
+    </div>
+    <label class="langue"><span id="libLangue"></span>
+      <select id="langue">
+        <option value="fr">Français</option>
+        <option value="nl">Nederlands</option>
+        <option value="de">Deutsch</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </header>
+
+  <main id="contenu"></main>
+
+  <footer>
+    <p><a id="retour" href="#" target="_blank" rel="noopener"></a> · <a id="accueil" href="../"></a></p>
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var T = {
+    fr: { titre: "Apprentissage des outils", sousTitre: "De courtes vidéos, outil par outil", intro: "Choisissez un outil : sa vidéo montre comment l'utiliser, étape par étape. Les vidéos n'ont pas de son, les explications sont écrites à l'écran.", langue: "Langue",
+          tous: "Tous les outils", accueil: "Accueil du site", retour: "Signaler une erreur ou proposer une idée", duree: "Vidéo d'environ {d}", lire: "Lire la vidéo", charge: "La vidéo se charge depuis YouTube au moment du clic.", youtube: "Ouvrir sur YouTube", langueVideo: "Langue de la vidéo :", dans: "Dans cette vidéo", pageExt: "Page de l'extension", introuvable: "Cet outil ne figure pas dans la liste.", erreur: "Impossible de lire la liste des outils." },
+    nl: { titre: "Tools leren gebruiken", sousTitre: "Korte video's, tool per tool", intro: "Kies een tool: de video toont stap voor stap hoe u ze gebruikt. De video's hebben geen geluid, de uitleg staat op het scherm.", langue: "Taal",
+          tous: "Alle tools", accueil: "Startpagina", retour: "Een fout melden of een idee voorstellen", duree: "Video van ongeveer {d}", lire: "Video afspelen", charge: "De video wordt pas bij het klikken van YouTube geladen.", youtube: "Openen op YouTube", langueVideo: "Taal van de video:", dans: "In deze video", pageExt: "Pagina van de extensie", introuvable: "Deze tool staat niet in de lijst.", erreur: "De lijst met tools kan niet worden gelezen." },
+    en: { titre: "Learning the tools", sousTitre: "Short videos, tool by tool", intro: "Choose a tool: its video shows how to use it, step by step. The videos have no sound; the explanations are written on screen.", langue: "Language",
+          tous: "All tools", accueil: "Site home page", retour: "Report a problem or suggest an idea", duree: "Video, about {d}", lire: "Play the video", charge: "The video loads from YouTube only when you click.", youtube: "Open on YouTube", langueVideo: "Video language:", dans: "In this video", pageExt: "Extension page", introuvable: "This tool is not in the list.", erreur: "The list of tools cannot be read." },
+    de: { titre: "Werkzeuge kennenlernen", sousTitre: "Kurze Videos, Werkzeug für Werkzeug", intro: "Wählen Sie ein Werkzeug: Das Video zeigt Schritt für Schritt, wie Sie es verwenden. Die Videos haben keinen Ton, die Erklärungen stehen auf dem Bildschirm.", langue: "Sprache",
+          tous: "Alle Werkzeuge", accueil: "Startseite", retour: "Fehler melden oder Idee vorschlagen", duree: "Video, etwa {d}", lire: "Video abspielen", charge: "Das Video wird erst beim Klicken von YouTube geladen.", youtube: "Auf YouTube öffnen", langueVideo: "Sprache des Videos:", dans: "In diesem Video", pageExt: "Seite der Erweiterung", introuvable: "Dieses Werkzeug steht nicht in der Liste.", erreur: "Die Liste der Werkzeuge kann nicht gelesen werden." }
+  };
+  var NOMS = { fr: "Français", nl: "Nederlands", de: "Deutsch", en: "English" };
+  var params = new URLSearchParams(location.search);
+  var nav = (navigator.language || "fr").slice(0, 2).toLowerCase();
+  var langue = T[params.get("lang")] ? params.get("lang") : (T[nav] ? nav : "fr");
+  var donnees = null, commun = {}, erreur = false, langueVideo = null; // langueVideo : choix du lecteur, sinon celle de la page
+  var $ = function (id) { return document.getElementById(id); };
+  var t = function (k, v) { return T[langue][k].replace(/\{(\w)\}/g, function (_, x) { return v && x in v ? v[x] : ""; }); };
+  var tx = function (o) { return o[langue] || o.fr; };
+  var duree = function (s) { return Math.floor(s / 60) + " min" + (s % 60 ? " " + s % 60 + " s" : ""); };
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+  function lien(code) {
+    var p = new URLSearchParams(); p.set("lang", langue); if (code) p.set("code", code);
+    return "?" + p.toString();
+  }
+  function extension(d) { return (commun.extensions || []).filter(function (e) { return e.dossier === d; })[0] || { dossier: d, nom: d, reference: "" }; }
+
+  function rendreListe(m) {
+    document.title = $("titre").textContent = t("titre");
+    $("sousTitre").textContent = t("sousTitre");
+    $("filHaut").textContent = "‹ " + t("accueil");
+    $("filHaut").href = "../?lang=" + langue;
+    var intro = el("div", "intro"); intro.appendChild(el("p", null, t("intro"))); m.appendChild(intro);
+    var listes = {};
+    donnees.outils.forEach(function (o) {
+      if (!listes[o.extension]) {
+        var x = extension(o.extension), h = el("h2", "groupe", x.nom + (x.reference ? " (" + x.reference + ")" : "")), p = el("a", null, t("pageExt") + " ›");
+        p.href = "../" + x.dossier + "/?lang=" + langue; h.appendChild(p); m.appendChild(h);
+        m.appendChild(listes[o.extension] = el("ul", "liste"));
+      }
+      var li = el("li"), a = el("a", "carte"), e = el("span", "entete");
+      a.href = lien(o.code);
+      e.appendChild(el("span", "nom", tx(o.nom))); e.appendChild(el("span", "note", t("duree", { d: duree(o.duree) })));
+      a.appendChild(e); a.appendChild(el("span", "resume", tx(o.resume)));
+      li.appendChild(a); listes[o.extension].appendChild(li);
+    });
+  }
+
+  function rendreOutil(m, o) {
+    var x = extension(o.extension), lv = langueVideo && o.videos[langueVideo] ? langueVideo : (o.videos[langue] ? langue : "fr"), id = o.videos[lv];
+    document.title = tx(o.nom) + " – " + x.nom;
+    $("titre").textContent = tx(o.titre);
+    $("sousTitre").textContent = x.nom + " · " + tx(o.nom);
+    $("filHaut").textContent = "‹ " + t("tous");
+    $("filHaut").href = lien(null);
+    m.className = "fiche";
+    m.appendChild(el("p", "chapo", tx(o.resume)));
+
+    // Le lecteur YouTube n'est inséré qu'au clic.
+    var e = el("div", "ecran"), b = el("button", "lire");
+    b.type = "button"; b.appendChild(el("span", "rond")); b.appendChild(el("span", null, t("lire"))); b.appendChild(el("small", null, t("charge")));
+    b.addEventListener("click", function () {
+      var f = el("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&hl=" + lv;
+      f.title = tx(o.titre); f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      e.replaceChild(f, b);
+    });
+    e.appendChild(b); m.appendChild(e);
+
+    var c = el("div", "langues"); c.appendChild(el("span", null, t("langueVideo")));
+    ["fr", "nl", "de", "en"].filter(function (l) { return o.videos[l]; }).forEach(function (l) {
+      var k = el("button", null, NOMS[l]); k.type = "button"; k.lang = l; k.dataset.langue = l; k.setAttribute("aria-pressed", String(l === lv));
+      k.addEventListener("click", function () { langueVideo = l; rendre(); document.querySelector('[data-langue="' + l + '"]').focus(); });
+      c.appendChild(k);
+    });
+    var y = el("a", null, t("youtube") + " ›"); y.href = "https://youtu.be/" + encodeURIComponent(id); y.target = "_blank"; y.rel = "noopener";
+    c.appendChild(y); m.appendChild(c);
+
+    m.appendChild(el("h2", null, t("dans")));
+    m.appendChild(el("p", "note", t("duree", { d: duree(o.duree) })));
+    var ol = el("ol"); o.points.forEach(function (p) { ol.appendChild(el("li", null, tx(p))); }); m.appendChild(ol);
+
+    var i = donnees.outils.indexOf(o), s = el("nav", "suite");
+    [[i - 1, "‹ ", ""], [i + 1, "", " ›"]].forEach(function (v) {
+      var n = donnees.outils[v[0]], a = el(n ? "a" : "span", null, n ? v[1] + tx(n.nom) + v[2] : "");
+      if (n) a.href = lien(n.code);
+      s.appendChild(a);
+    });
+    m.appendChild(s);
+  }
+
+  function rendre() {
+    document.documentElement.lang = langue;
+    $("langue").value = langue;
+    $("libLangue").textContent = t("langue");
+    $("retour").textContent = t("retour");
+    $("retour").href = commun.formulaire || "#";
+    $("accueil").textContent = $("logoAccueil").title = t("accueil");
+    $("accueil").href = $("logoAccueil").href = "../?lang=" + langue;
+    var m = $("contenu"), code = params.get("code"); m.innerHTML = ""; m.className = "";
+    if (erreur) { m.appendChild(el("p", "erreur", t("erreur"))); return; }
+    if (!donnees) return;
+    var o = code && donnees.outils.filter(function (x) { return x.code === code; })[0];
+    if (o) return rendreOutil(m, o);
+    if (code) m.appendChild(el("p", "erreur", t("introuvable")));
+    rendreListe(m);
+  }
+
+  $("langue").addEventListener("change", function (e) {
+    langue = e.target.value; langueVideo = null;
+    params.set("lang", langue);
+    history.replaceState(null, "", "?" + params.toString());
+    rendre();
+  });
+
+  rendre();
+  Promise.all([
+    fetch("apprentissage.json", { cache: "no-cache" }).then(function (r) { return r.json(); }),
+    fetch("../extensions.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).catch(function () { return {}; })
+  ]).then(function (r) { donnees = r[0]; commun = r[1]; rendre(); }).catch(function () { erreur = true; rendre(); });
+})();
+</script>
+</body>
+</html>

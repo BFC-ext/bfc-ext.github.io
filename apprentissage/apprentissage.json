@@ -1,0 +1,109 @@
+{
+ "_note": "Apprentissage des outils. Ajouter un outil : une entrée dans « outils » (extension : son dossier dans extensions.json ; textes en fr, nl, en, de ; duree en secondes, environ ; videos : identifiant YouTube par langue, la partie après youtu.be/). Une langue sans vidéo montre la française.",
+ "outils": [
+  {
+   "code": "odoo-16-sauvegarde",
+   "extension": "odoo-16",
+   "duree": 75,
+   "nom": {
+    "fr": "Sauvegarde",
+    "nl": "Back-up",
+    "en": "Backup",
+    "de": "Sicherung"
+   },
+   "titre": {
+    "fr": "Sauvegarder un dossier Odoo",
+    "nl": "Een back-up maken van een Odoo-dossier",
+    "en": "Back up an Odoo database",
+    "de": "Ein Odoo-Dossier sichern"
+   },
+   "resume": {
+    "fr": "Télécharger la sauvegarde complète d'une base Odoo Online et la retrouver au bon endroit.",
+    "nl": "De volledige back-up van een Odoo Online-database downloaden en op de juiste plaats terugvinden.",
+    "en": "Download the full backup of an Odoo Online database and find it in the right place.",
+    "de": "Die vollständige Sicherung einer Odoo-Online-Datenbank herunterladen und am richtigen Ort wiederfinden."
+   },
+   "points": [
+    {
+     "fr": "Ouvrir le dossier dans un onglet, puis l'outil Sauvegarde dans le panneau.",
+     "nl": "Het dossier openen in een tabblad en daarna de tool Back-up in het paneel.",
+     "en": "Open the database in a tab, then the Backup tool in the panel.",
+     "de": "Das Dossier in einem Tab öffnen, dann das Werkzeug Sicherung im Panel."
+    },
+    {
+     "fr": "Garder l'emplacement prévu ou en choisir un autre.",
+     "nl": "De standaardlocatie behouden of een andere kiezen.",
+     "en": "Keep the default location or choose another one.",
+     "de": "Den Standardort beibehalten oder einen anderen wählen."
+    },
+    {
+     "fr": "Télécharger la sauvegarde et retrouver le fichier.",
+     "nl": "De back-up downloaden en het bestand terugvinden.",
+     "en": "Download the backup and find the file.",
+     "de": "Die Sicherung herunterladen und die Datei wiederfinden."
+    }
+   ],
+   "videos": {
+    "fr": "KIa9Bv195NU",
+    "nl": "0RCgAhE4LaE",
+    "en": "vB0ZpL9qtdo",
+    "de": "vB0ZpL9qtdo"
+   }
+  },
+  {
+   "code": "odoo-16-archives",
+   "extension": "odoo-16",
+   "duree": 120,
+   "nom": {
+    "fr": "Archives comptables",
+    "nl": "Boekhoudarchief",
+    "en": "Accounting archive",
+    "de": "Buchhaltungsarchiv"
+   },
+   "titre": {
+    "fr": "Préparer les archives comptables",
+    "nl": "Het boekhoudarchief voorbereiden",
+    "en": "Prepare the accounting archive",
+    "de": "Das Buchhaltungsarchiv vorbereiten"
+   },
+   "resume": {
+    "fr": "Produire les documents comptables d'un dossier, en PDF ou en Excel, pour les périodes voulues.",
+    "nl": "De boekhoudkundige documenten van een dossier aanmaken, in PDF of Excel, voor de gewenste periodes.",
+    "en": "Produce a database's accounting documents, in PDF or Excel, for the periods you want.",
+    "de": "Die Buchhaltungsunterlagen eines Dossiers als PDF oder Excel für die gewünschten Zeiträume erstellen."
+   },
+   "points": [
+    {
+     "fr": "Choisir le découpage et la période.",
+     "nl": "De indeling en de periode kiezen.",
+     "en": "Choose how to split the documents, and the period.",
+     "de": "Aufteilung und Zeitraum wählen."
+    },
+    {
+     "fr": "Prendre tous les documents ou seulement certains, en PDF, en Excel ou les deux.",
+     "nl": "Alle documenten nemen of slechts enkele, in PDF, Excel of allebei.",
+     "en": "Take all the documents or only some, in PDF, Excel or both.",
+     "de": "Alle Unterlagen oder nur einige wählen, als PDF, Excel oder beides."
+    },
+    {
+     "fr": "Changer le modèle du bilan et du compte de résultats dans les réglages avancés.",
+     "nl": "Het model van de balans en de resultatenrekening wijzigen in de geavanceerde instellingen.",
+     "en": "Change the balance sheet and profit and loss formats in the advanced settings.",
+     "de": "Das Schema der Bilanz und der Gewinn- und Verlustrechnung in den erweiterten Einstellungen ändern."
+    },
+    {
+     "fr": "Choisir la destination et préparer les documents.",
+     "nl": "De bestemming kiezen en de documenten voorbereiden.",
+     "en": "Choose the destination and prepare the documents.",
+     "de": "Das Ziel wählen und die Unterlagen vorbereiten."
+    }
+   ],
+   "videos": {
+    "fr": "KVjdRIFFdFM",
+    "nl": "V_fNlHDNcvE",
+    "en": "H-qcsTfx5I4",
+    "de": "gMHjhw5Rq44"
+   }
+  }
+ ]
+}
