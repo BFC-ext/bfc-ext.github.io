@@ -1,0 +1,22 @@
+Dépôt GitHub bfc-ext.github.io — envoi du 01/01/2027, Suivi comptable Odoo 1.19.0
+
+Déposer le contenu de ce dossier à la racine du dépôt, en remplaçant :
+
+  odoo-1/                       la page de l'extension, ses nouveautés (1.19.0) et
+                                les modes d'emploi PDF dans les quatre langues
+  apprentissage/apprentissage.json   la liste des vidéos, avec la onzième entrée
+                                (Suivi comptable). La page apprentissage/index.html
+                                ne change pas : ne pas la redéposer.
+
+Rien d'autre n'est à déposer. En particulier, ne déposez PAS d'accueil (index.html),
+d'extensions.json ni de logos venus d'un envoi antérieur à celui du 01/01/2027 :
+l'accueil en ligne porte l'encart d'apprentissage et les boutons « n vidéos », que
+les anciens fichiers n'ont pas.
+
+Le bouton « 1 vidéo » sur la carte de Suivi comptable apparaît de lui-même : le
+nombre est compté dans apprentissage.json.
+
+Adresses après dépôt :
+  https://bfc-ext.github.io/odoo-1/
+  https://bfc-ext.github.io/odoo-1/confidentialite/
+  https://bfc-ext.github.io/apprentissage/?code=odoo-1

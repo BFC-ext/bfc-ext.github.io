@@ -3,6 +3,43 @@
  "nom": "Suivi comptable Odoo",
  "versions": [
   {
+   "version": "1.19.0",
+   "date": "2027-01-01",
+   "textes": {
+    "fr": [
+     "Un bouton « Vidéo » au pied de la fenêtre et du rapport : il ouvre la démonstration de l'extension, dans la langue affichée."
+    ],
+    "nl": [
+     "Een knop « Video » onderaan het venster en het rapport: hij opent de demonstratie van de extensie, in de getoonde taal."
+    ],
+    "en": [
+     "A “Video” button at the foot of the window and the report: it opens the extension's walkthrough, in the language on screen."
+    ],
+    "de": [
+     "Eine Schaltfläche „Video“ am Fuß des Fensters und des Berichts: Sie öffnet die Vorführung der Erweiterung in der angezeigten Sprache."
+    ]
+   }
+  },
+  {
+   "version": "1.18.1",
+   "date": "2026-12-31",
+   "corrective": true,
+   "textes": {
+    "fr": [
+     "L'analyse automatique suit maintenant les étiquettes retenues dans la fenêtre, et non plus tout le parc. Les Réglages rappellent, sous les heures, ce qui sera analysé."
+    ],
+    "nl": [
+     "De automatische analyse volgt nu de in het venster gekozen labels, en niet meer alle databases. De Instellingen herinneren onder de uren aan wat geanalyseerd wordt."
+    ],
+    "en": [
+     "The automatic analysis now follows the tags kept in the window, instead of covering the whole estate. Settings recall, below the times, what will be analysed."
+    ],
+    "de": [
+     "Die automatische Analyse folgt jetzt den im Fenster gewählten Stichwörtern statt den gesamten Bestand zu erfassen. Die Einstellungen nennen unter den Zeiten, was analysiert wird."
+    ]
+   }
+  },
+  {
    "version": "1.18.0",
    "date": "2026-12-22",
    "corrective": false,
@@ -424,12 +461,12 @@
   }
  ],
  "modeEmploi": {
-  "version": "1.18.0",
+  "version": "1.19.0",
   "fichiers": {
-   "fr": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_18_0.pdf",
-   "nl": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_18_0_NL.pdf",
-   "en": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_18_0_EN.pdf",
-   "de": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_18_0_DE.pdf"
+   "fr": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_19_0.pdf",
+   "nl": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_19_0_NL.pdf",
+   "en": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_19_0_EN.pdf",
+   "de": "EXTN-Odoo-1_-_Mode-emploi-Suivi-comptable-Odoo_1_19_0_DE.pdf"
   }
  },
  "equipe": "Fabian BOSTEM - Alain HACON - Robert GUIAUX - Loïc GIOT - Bertrand NOEZ"

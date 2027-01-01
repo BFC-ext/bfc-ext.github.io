@@ -104,6 +104,562 @@
     "en": "R_q7_9Aa2Mc",
     "de": "wasjXl1Sj-c"
    }
+  },
+  {
+   "code": "odoo-16-fournisseurs",
+   "extension": "odoo-16",
+   "duree": 135,
+   "nom": {
+    "fr": "Automatisation fournisseurs",
+    "nl": "Automatisering leveranciers",
+    "en": "Vendor automation",
+    "de": "Lieferantenautomatisierung"
+   },
+   "titre": {
+    "fr": "Automatiser les factures fournisseurs",
+    "nl": "Leveranciersfacturen automatiseren",
+    "en": "Automate vendor bills",
+    "de": "Lieferantenrechnungen automatisieren"
+   },
+   "resume": {
+    "fr": "Trouver les fournisseurs dont les factures passent toujours sans changement et laisser Odoo les comptabiliser seul.",
+    "nl": "De leveranciers vinden van wie de facturen altijd zonder wijziging doorgaan, en Odoo ze zelf laten boeken.",
+    "en": "Find the vendors whose bills always go through unchanged, and let Odoo post them on its own.",
+    "de": "Lieferanten finden, deren Rechnungen immer ohne Änderung durchlaufen, und sie von Odoo selbst buchen lassen."
+   },
+   "points": [
+    {
+     "fr": "Comprendre le but : automatiser le dossier au maximum et garder son temps pour les factures à contrôler.",
+     "nl": "Het doel begrijpen: het dossier zoveel mogelijk automatiseren en tijd overhouden voor de facturen die controle vragen.",
+     "en": "Understand the goal: automate the file as far as possible and keep your time for the bills that need checking.",
+     "de": "Das Ziel verstehen: das Dossier so weit wie möglich automatisieren und Zeit für die zu prüfenden Rechnungen behalten."
+    },
+    {
+     "fr": "Lire le résultat : fournisseurs éligibles, acceptables, partiels ou déjà automatiques.",
+     "nl": "Het resultaat lezen: leveranciers die in aanmerking komen, aanvaardbaar, gedeeltelijk in orde of al automatisch zijn.",
+     "en": "Read the result: vendors that are eligible, acceptable, partial or already automatic.",
+     "de": "Das Ergebnis lesen: geeignete, vertretbare, teilweise konforme oder bereits automatische Lieferanten."
+    },
+    {
+     "fr": "Vérifier un fournisseur facture par facture, et écarter celui qui n'a rien à faire dans la liste.",
+     "nl": "Een leverancier factuur per factuur nakijken, en weglaten wie niet in de lijst thuishoort.",
+     "en": "Check a vendor bill by bill, and leave out any that does not belong in the list.",
+     "de": "Einen Lieferanten Rechnung für Rechnung prüfen und ausschließen, wer nicht in die Liste gehört."
+    },
+    {
+     "fr": "Passer les fournisseurs choisis en « Toujours », puis contrôler dans Odoo.",
+     "nl": "De gekozen leveranciers op \"Altijd\" zetten en daarna in Odoo controleren.",
+     "en": "Switch the chosen vendors to \"Always\", then check in Odoo.",
+     "de": "Die gewählten Lieferanten auf „Immer“ setzen und dann in Odoo prüfen."
+    }
+   ],
+   "videos": {
+    "fr": "6sP1-_nP5sM",
+    "nl": "BuSVlD55A-Y",
+    "en": "6BUVuStT434",
+    "de": "1z1eIsJ0EVY"
+   }
+  },
+  {
+   "code": "odoo-16-journaux",
+   "extension": "odoo-16",
+   "duree": 115,
+   "nom": {
+    "fr": "Analyse journaux",
+    "nl": "Analyse dagboeken",
+    "en": "Journal analysis",
+    "de": "Journalanalyse"
+   },
+   "titre": {
+    "fr": "Mesurer le volume d'un dossier",
+    "nl": "Het volume van een dossier meten",
+    "en": "Measure the volume of a file",
+    "de": "Das Volumen eines Dossiers messen"
+   },
+   "resume": {
+    "fr": "Compter les pièces par journal et par exercice : l'importance du dossier, son budget et son évolution.",
+    "nl": "De boekingen tellen per dagboek en per boekjaar: de omvang van het dossier, het budget en de evolutie.",
+    "en": "Count the entries per journal and per fiscal year: the size of the file, its budget and its trend.",
+    "de": "Die Buchungen je Journal und Geschäftsjahr zählen: Umfang, Budget und Entwicklung des Dossiers."
+   },
+   "points": [
+    {
+     "fr": "Comparer de deux à cinq exercices, en pièces ou en lignes d'écriture.",
+     "nl": "Twee tot vijf boekjaren vergelijken, in boekingen of in boekingsregels.",
+     "en": "Compare two to five fiscal years, in journal entries or journal items.",
+     "de": "Zwei bis fünf Geschäftsjahre vergleichen, in Journalbuchungen oder Buchungszeilen."
+    },
+    {
+     "fr": "Repérer ce qui reste en brouillon, à réviser ou à rapprocher.",
+     "nl": "Zien wat nog in concept staat, te controleren of af te punten is.",
+     "en": "Spot what is still in draft, to check or to reconcile.",
+     "de": "Erkennen, was noch im Entwurf, zu prüfen oder abzustimmen ist."
+    },
+    {
+     "fr": "Trouver les journaux qui ne servent plus et les archiver dans Odoo.",
+     "nl": "Dagboeken vinden die niet meer worden gebruikt en ze in Odoo archiveren.",
+     "en": "Find the journals no longer in use and archive them in Odoo.",
+     "de": "Nicht mehr genutzte Journale finden und in Odoo archivieren."
+    },
+    {
+     "fr": "Exporter le tableau pour l'ouvrir dans Excel.",
+     "nl": "De tabel exporteren om ze in Excel te openen.",
+     "en": "Export the table to open it in Excel.",
+     "de": "Die Tabelle exportieren und in Excel öffnen."
+    }
+   ],
+   "videos": {
+    "fr": "MxlpW-rLdBc",
+    "nl": "EfM7c0P7TMM",
+    "en": "wJQ71Ph4d8Q",
+    "de": "Hfy80PpaRk8"
+   }
+  },
+  {
+   "code": "odoo-16-clotures",
+   "extension": "odoo-16",
+   "duree": 120,
+   "nom": {
+    "fr": "Clôtures",
+    "nl": "Afsluitingen",
+    "en": "Closings",
+    "de": "Abschlüsse"
+   },
+   "titre": {
+    "fr": "Détecter et corriger les problèmes de verrouillage",
+    "nl": "Problemen met vergrendeling opsporen en rechtzetten",
+    "en": "Find and fix locking problems",
+    "de": "Probleme mit Sperren erkennen und beheben"
+   },
+   "resume": {
+    "fr": "Trouver les verrous absents ou en retard et les corriger dans Odoo, avant qu'une période terminée ne soit modifiée.",
+    "nl": "Ontbrekende of achterstallige vergrendelingen vinden en in Odoo rechtzetten, voordat een afgesloten periode gewijzigd wordt.",
+    "en": "Find missing or late locks and fix them in Odoo, before a finished period gets changed.",
+    "de": "Fehlende oder verspätete Sperren finden und in Odoo beheben, bevor ein abgeschlossener Zeitraum geändert wird."
+   },
+   "points": [
+    {
+     "fr": "Comparer la date posée dans Odoo à la date exigée, pour l'exercice et la TVA.",
+     "nl": "De ingestelde datum in Odoo vergelijken met de vereiste datum, voor het boekjaar en de btw.",
+     "en": "Compare the date set in Odoo with the date required, for the fiscal year and VAT.",
+     "de": "Das in Odoo gesetzte Datum mit dem erforderlichen vergleichen, für Geschäftsjahr und MwSt."
+    },
+    {
+     "fr": "Contrôler la période avant de la verrouiller.",
+     "nl": "De periode controleren voor u ze vergrendelt.",
+     "en": "Check the period before locking it.",
+     "de": "Den Zeitraum prüfen, bevor er gesperrt wird."
+    },
+    {
+     "fr": "Poser les dates dans Odoo, puis relire le dossier.",
+     "nl": "De datums in Odoo instellen en het dossier opnieuw lezen.",
+     "en": "Set the dates in Odoo, then read the database again.",
+     "de": "Die Daten in Odoo setzen und das Dossier neu lesen."
+    },
+    {
+     "fr": "Connaître la prochaine échéance.",
+     "nl": "De volgende vervaldag kennen.",
+     "en": "Know the next deadline.",
+     "de": "Die nächste Frist kennen."
+    }
+   ],
+   "videos": {
+    "fr": "dDQG0hB91os",
+    "nl": "E4ZiLKoQt1s",
+    "en": "sFu2i9pvChY",
+    "de": "A1qQ7fymgNM"
+   }
+  },
+  {
+   "code": "odoo-16-ipp",
+   "extension": "odoo-16",
+   "duree": 155,
+   "nom": {
+    "fr": "Annexe IPP",
+    "nl": "Bijlage PB",
+    "en": "Tax schedule (IPP)",
+    "de": "Steueranlage (IPP)"
+   },
+   "titre": {
+    "fr": "Préparer l'annexe de la déclaration à l'impôt des personnes physiques",
+    "nl": "De bijlage bij de aangifte personenbelasting voorbereiden",
+    "en": "Prepare the schedule for the personal income tax return",
+    "de": "Die Anlage zur Einkommensteuererklärung vorbereiten"
+   },
+   "resume": {
+    "fr": "Sortir l'annexe nécessaire à la déclaration fiscale d'un indépendant : recettes et frais, code par code.",
+    "nl": "De bijlage maken die nodig is voor de belastingaangifte van een zelfstandige: ontvangsten en kosten, code per code.",
+    "en": "Produce the schedule needed for a self-employed person's tax return: income and expenses, code by code.",
+    "de": "Die Anlage erstellen, die für die Steuererklärung eines Selbständigen nötig ist: Einnahmen und Ausgaben, Code für Code."
+   },
+   "points": [
+    {
+     "fr": "Compléter dans Odoo les informations qui manquent, à partir des liens de l'outil.",
+     "nl": "De ontbrekende gegevens in Odoo aanvullen via de links van de tool.",
+     "en": "Complete the information missing in Odoo, using the tool's links.",
+     "de": "Fehlende Angaben in Odoo über die Links des Werkzeugs ergänzen."
+    },
+    {
+     "fr": "Changer un pourcentage professionnel pour l'annexe seulement, sans corriger Odoo.",
+     "nl": "Een beroepspercentage wijzigen, alleen voor de bijlage, zonder Odoo aan te passen.",
+     "en": "Change a business percentage for the schedule only, without correcting Odoo.",
+     "de": "Einen beruflichen Anteil nur für die Anlage ändern, ohne Odoo zu korrigieren."
+    },
+    {
+     "fr": "Contrôler les frais compte par compte et voiture par voiture, avec leurs dépenses non admises.",
+     "nl": "De kosten controleren per rekening en per wagen, met hun verworpen uitgaven.",
+     "en": "Check expenses account by account and car by car, with their disallowed expenses.",
+     "de": "Die Ausgaben je Konto und je Auto prüfen, mit ihren nicht abzugsfähigen Ausgaben."
+    },
+    {
+     "fr": "Exporter l'annexe en PDF, en Excel ou en CSV.",
+     "nl": "De bijlage exporteren naar PDF, Excel of CSV.",
+     "en": "Export the schedule to PDF, Excel or CSV.",
+     "de": "Die Anlage als PDF, Excel oder CSV exportieren."
+    }
+   ],
+   "videos": {
+    "fr": "CIjmlcx5oA4",
+    "nl": "KK4CQgN5LhU",
+    "en": "H7QdQ2Pvzc4",
+    "de": "WGA5YBjsz0E"
+   }
+  },
+  {
+   "code": "odoo-16-silverfin-amortissements",
+   "extension": "odoo-16",
+   "duree": 115,
+   "nom": {
+    "fr": "Vers Silverfin : amortissements",
+    "nl": "Naar Silverfin: afschrijvingen",
+    "en": "To Silverfin: depreciation",
+    "de": "Nach Silverfin: Abschreibungen"
+   },
+   "titre": {
+    "fr": "Envoyer les amortissements d'Odoo vers Silverfin",
+    "nl": "Afschrijvingen van Odoo naar Silverfin sturen",
+    "en": "Send depreciation from Odoo to Silverfin",
+    "de": "Abschreibungen von Odoo nach Silverfin senden"
+   },
+   "resume": {
+    "fr": "Réconcilier automatiquement les investissements : l'outil lit Odoo et remplit le détail de chaque compte dans Silverfin.",
+    "nl": "De investeringen automatisch afstemmen: de tool leest Odoo en vult in Silverfin de detaillering van elke rekening in.",
+    "en": "Reconcile fixed assets automatically: the tool reads Odoo and fills in the detail of each account in Silverfin.",
+    "de": "Die Investitionen automatisch abgleichen: Das Werkzeug liest Odoo und füllt in Silverfin die Details jedes Kontos aus."
+   },
+   "points": [
+    {
+     "fr": "Ouvrir le même client dans Odoo et dans Silverfin ; l'outil contrôle les numéros d'entreprise.",
+     "nl": "Dezelfde klant openen in Odoo en in Silverfin; de tool controleert de ondernemingsnummers.",
+     "en": "Open the same client in Odoo and in Silverfin; the tool checks the company numbers.",
+     "de": "Denselben Kunden in Odoo und in Silverfin öffnen; das Werkzeug prüft die Unternehmensnummern."
+    },
+    {
+     "fr": "Créer un fichier par compte à partir des immobilisations d'Odoo.",
+     "nl": "Eén bestand per rekening aanmaken op basis van de vaste activa in Odoo.",
+     "en": "Create one file per account from the fixed assets in Odoo.",
+     "de": "Aus den Anlagen in Odoo eine Datei je Konto erstellen."
+    },
+    {
+     "fr": "Simuler avant d'écrire, et voir au journal ce qui partirait.",
+     "nl": "Simuleren vóór het wegschrijven, en in het logboek zien wat verstuurd zou worden.",
+     "en": "Simulate before writing, and see in the log what would be sent.",
+     "de": "Vor dem Schreiben simulieren und im Protokoll sehen, was gesendet würde."
+    },
+    {
+     "fr": "Importer dans Silverfin ; les lignes déjà présentes sont remplacées.",
+     "nl": "Importeren in Silverfin; bestaande regels worden vervangen.",
+     "en": "Import into Silverfin; lines already there are replaced.",
+     "de": "In Silverfin importieren; vorhandene Zeilen werden ersetzt."
+    }
+   ],
+   "videos": {
+    "fr": "W0P0DaBi7HA",
+    "nl": "XG5OWyHrmJo",
+    "en": "OuOVWTPQVi4",
+    "de": "jHFEi0_Jzts"
+   }
+  },
+  {
+   "code": "odoo-16-silverfin-flotte",
+   "extension": "odoo-16",
+   "duree": 160,
+   "nom": {
+    "fr": "Vers Silverfin : flotte",
+    "nl": "Naar Silverfin: wagenpark",
+    "en": "To Silverfin: fleet",
+    "de": "Nach Silverfin: Fuhrpark"
+   },
+   "titre": {
+    "fr": "Flotte : aligner les véhicules et répartir les charges",
+    "nl": "Wagenpark: voertuigen gelijkzetten en kosten verdelen",
+    "en": "Fleet: align the vehicles and allocate the costs",
+    "de": "Fuhrpark: Fahrzeuge abgleichen und Kosten verteilen"
+   },
+   "resume": {
+    "fr": "Avoir les mêmes véhicules dans Odoo et dans Silverfin, puis attribuer chaque charge à la bonne voiture.",
+    "nl": "Dezelfde voertuigen hebben in Odoo en in Silverfin, en daarna elke kost aan de juiste wagen toewijzen.",
+    "en": "Have the same vehicles in Odoo and in Silverfin, then assign every cost to the right car.",
+    "de": "Dieselben Fahrzeuge in Odoo und in Silverfin haben, dann jede Ausgabe dem richtigen Auto zuordnen."
+   },
+   "points": [
+    {
+     "fr": "Reprendre les véhicules manquants, dans les deux sens : seulement les éléments communs aux deux flottes et traités de la même façon.",
+     "nl": "Ontbrekende voertuigen overnemen, in beide richtingen: alleen wat beide wagenparken gemeen hebben en op dezelfde manier behandelen.",
+     "en": "Copy missing vehicles, in either direction: only what both fleets have in common and treat the same way.",
+     "de": "Fehlende Fahrzeuge übernehmen, in beide Richtungen: nur, was beide Fuhrparks gemeinsam haben und gleich behandeln."
+    },
+    {
+     "fr": "Compléter à la main le reste, comme le type de propriété ou le poids.",
+     "nl": "De rest met de hand aanvullen, zoals het type eigendom of het gewicht.",
+     "en": "Complete the rest by hand, such as the type of ownership or the weight.",
+     "de": "Den Rest von Hand ergänzen, etwa Eigentumsart oder Gewicht."
+    },
+    {
+     "fr": "Corriger dans Odoo les charges sans véhicule : elles bloquent l'envoi.",
+     "nl": "Kosten zonder voertuig in Odoo verbeteren: ze blokkeren het wegschrijven.",
+     "en": "Fix in Odoo the costs without a vehicle: they block the transfer.",
+     "de": "Ausgaben ohne Fahrzeug in Odoo berichtigen: Sie sperren die Übertragung."
+    },
+    {
+     "fr": "Écrire les charges dans Silverfin, voiture par voiture ; le détail déjà présent est remplacé.",
+     "nl": "De kosten in Silverfin wegschrijven, wagen per wagen; bestaande detailregels worden vervangen.",
+     "en": "Write the costs to Silverfin, car by car; the detail already there is replaced.",
+     "de": "Die Ausgaben in Silverfin schreiben, Auto für Auto; vorhandene Details werden ersetzt."
+    }
+   ],
+   "videos": {
+    "fr": "oT3AqZa7WBA",
+    "nl": "_sSvUBFI-gQ",
+    "en": "E4RoU1YV99o",
+    "de": "aT1weCA40ZY"
+   }
+  },
+  {
+   "code": "odoo-16-vai-ipp",
+   "extension": "odoo-16",
+   "duree": 295,
+   "nom": {
+    "fr": "Calcul VAI - IPP",
+    "nl": "Berekening VA - PB",
+    "en": "Advance tax (IPP)",
+    "de": "Vorauszahlungen (IPP)"
+   },
+   "titre": {
+    "fr": "Estimer le versement anticipé et les cotisations sociales d'un indépendant",
+    "nl": "De voorafbetaling en de sociale bijdragen van een zelfstandige ramen",
+    "en": "Estimate a self-employed person's advance tax and social contributions",
+    "de": "Steuervorauszahlung und Sozialbeiträge eines Selbständigen schätzen"
+   },
+   "resume": {
+    "fr": "Estimer l'impôt et les cotisations de l'année à partir des chiffres d'Odoo, et voir si les montants provisoires suffisent.",
+    "nl": "De belasting en de bijdragen van het jaar ramen op basis van de cijfers in Odoo, en zien of de voorlopige bedragen volstaan.",
+    "en": "Estimate the year's tax and contributions from the figures in Odoo, and see whether the provisional amounts are enough.",
+    "de": "Steuer und Beiträge des Jahres anhand der Zahlen aus Odoo schätzen und sehen, ob die vorläufigen Beträge reichen."
+   },
+   "points": [
+    {
+     "fr": "Choisir une période de 3, 6, 9 ou 12 mois, ou des dates libres : le résultat est ramené à l'année.",
+     "nl": "Een periode van 3, 6, 9 of 12 maanden kiezen, of vrije datums: het resultaat wordt omgerekend naar een jaar.",
+     "en": "Choose a period of 3, 6, 9 or 12 months, or any dates: the result is scaled to a full year.",
+     "de": "Einen Zeitraum von 3, 6, 9 oder 12 Monaten oder freie Daten wählen: Das Ergebnis wird auf das Jahr hochgerechnet."
+    },
+    {
+     "fr": "Changer un pourcentage professionnel : il reste en mémoire et vaut aussi dans l'Annexe IPP.",
+     "nl": "Een beroepspercentage wijzigen: het blijft bewaard en geldt ook in de Bijlage PB.",
+     "en": "Change a business percentage: it is remembered and also applies in the Tax schedule (IPP).",
+     "de": "Einen beruflichen Anteil ändern: Er bleibt gespeichert und gilt auch in der Steueranlage (IPP)."
+    },
+    {
+     "fr": "Estimer l'impôt au taux moyen, ou reprendre le montant d'une simulation de la déclaration.",
+     "nl": "De belasting ramen met het gemiddelde tarief, of het bedrag van een simulatie van de aangifte overnemen.",
+     "en": "Estimate the tax at the average rate, or use the amount from a simulation of the tax return.",
+     "de": "Die Steuer zum Durchschnittssatz schätzen oder den Betrag einer Simulation der Erklärung übernehmen."
+    },
+    {
+     "fr": "Comparer les cotisations estimées aux provisoires, saisies à la main ou cochées dans les écritures.",
+     "nl": "De geraamde bijdragen vergelijken met de voorlopige, met de hand ingevuld of aangevinkt in de boekingen.",
+     "en": "Compare the estimated contributions with the provisional ones, entered by hand or ticked in the entries.",
+     "de": "Die geschätzten Beiträge mit den vorläufigen vergleichen, von Hand eingegeben oder in den Buchungen angekreuzt."
+    }
+   ],
+   "videos": {
+    "fr": "2LHgn4YmUBY",
+    "nl": "IfitVaqwNTc",
+    "en": "Sakrv4jQC4s",
+    "de": "m8y49eGTB00"
+   }
+  },
+  {
+   "code": "odoo-16-vai-isoc",
+   "extension": "odoo-16",
+   "duree": 290,
+   "nom": {
+    "fr": "Calcul VAI - ISOC",
+    "nl": "Berekening VA - VenB",
+    "en": "Advance tax (corporate)",
+    "de": "Vorauszahlungen (Gesellschaften)"
+   },
+   "titre": {
+    "fr": "Estimer l'impôt d'une société et ses versements anticipés",
+    "nl": "De belasting en de voorafbetalingen van een vennootschap ramen",
+    "en": "Estimate a company's tax and its advance payments",
+    "de": "Steuer und Vorauszahlungen einer Gesellschaft schätzen"
+   },
+   "resume": {
+    "fr": "Estimer l'impôt de l'année à partir des chiffres d'Odoo, et savoir combien verser, et pour quand.",
+    "nl": "De belasting van het jaar ramen op basis van de cijfers in Odoo, en weten hoeveel te betalen, en tegen wanneer.",
+    "en": "Estimate the year's tax from the figures in Odoo, and know how much to pay, and by when.",
+    "de": "Die Steuer des Jahres anhand der Zahlen aus Odoo schätzen und wissen, wie viel zu zahlen ist, und bis wann."
+   },
+   "points": [
+    {
+     "fr": "Voir le résultat de la période et les dépenses non admises, par rubrique et voiture par voiture.",
+     "nl": "Het resultaat van de periode en de verworpen uitgaven zien, per rubriek en wagen per wagen.",
+     "en": "See the result for the period and the disallowed expenses, by category and car by car.",
+     "de": "Das Ergebnis des Zeitraums und die verworfenen Ausgaben sehen, je Rubrik und Auto für Auto."
+    },
+    {
+     "fr": "Reprendre pertes et reports à la main, ou lire la déclaration précédente (XBRL ou PDF).",
+     "nl": "Verliezen en overgedragen aftrekken met de hand invullen, of de vorige aangifte lezen (XBRL of pdf).",
+     "en": "Enter losses and deductions carried forward by hand, or read the previous return (XBRL or PDF).",
+     "de": "Verluste und vorgetragene Abzüge von Hand eingeben oder die vorherige Erklärung lesen (XBRL oder PDF)."
+    },
+    {
+     "fr": "Rattacher chaque versement à son échéance, et voir le solde estimé à verser.",
+     "nl": "Elke betaling aan haar vervaldag koppelen, en het geraamd te betalen saldo zien.",
+     "en": "Link each payment to its deadline, and see the estimated balance to pay.",
+     "de": "Jede Zahlung ihrer Frist zuordnen und den geschätzten zu zahlenden Saldo sehen."
+    },
+    {
+     "fr": "Calculer la majoration, et le minimum à verser pour l'éviter.",
+     "nl": "De vermeerdering berekenen, en het minimum om ze te vermijden.",
+     "en": "Calculate the surcharge, and the minimum to pay to avoid it.",
+     "de": "Die Erhöhung berechnen und das Minimum, um sie zu vermeiden."
+    }
+   ],
+   "videos": {
+    "fr": "EWXPSQbJkqc",
+    "nl": "yMX7aAHTWeM",
+    "en": "5vdaaTCB02k",
+    "de": "7Gvs1eHLtgg"
+   }
+  },
+  {
+   "code": "odoo-16-cotisations-dirigeants",
+   "extension": "odoo-16",
+   "duree": 361,
+   "nom": {
+    "fr": "Cotisations dirigeants",
+    "nl": "Bijdragen bedrijfsleiders",
+    "en": "Directors' contributions",
+    "de": "Beiträge der Unternehmensleiter"
+   },
+   "titre": {
+    "fr": "Estimer la régularisation des cotisations sociales des dirigeants",
+    "nl": "De regularisatie van de sociale bijdragen van bedrijfsleiders ramen",
+    "en": "Estimate the regularisation of directors' social contributions",
+    "de": "Regularisierung der Sozialbeiträge von Unternehmensleitern schätzen"
+   },
+   "resume": {
+    "fr": "Savoir à l'avance si la caisse sociale réclamera un supplément à un dirigeant ou le remboursera.",
+    "nl": "Vooraf weten of het sociaal fonds een bijbetaling zal vragen aan een bedrijfsleider of hem zal terugbetalen.",
+    "en": "Know in advance whether the social fund will ask a director for more or pay a refund.",
+    "de": "Im Voraus wissen, ob die Sozialkasse von einem Unternehmensleiter eine Nachzahlung verlangt oder ihm etwas erstattet."
+   },
+   "points": [
+    {
+     "fr": "Partir de la société : son numéro d'entreprise permet de trouver ses dirigeants à la BCE.",
+     "nl": "Vertrekken van de vennootschap: via haar ondernemingsnummer vindt u haar bedrijfsleiders in de KBO.",
+     "en": "Start from the company: its number lets you find its directors in the Belgian company register (CBE).",
+     "de": "Von der Gesellschaft ausgehen: Über ihre Unternehmensnummer finden Sie ihre Unternehmensleiter in der ZDU."
+    },
+    {
+     "fr": "Taper les montants à la main, sans rien cocher dans Odoo.",
+     "nl": "De bedragen met de hand invullen, zonder iets aan te vinken in Odoo.",
+     "en": "Type the amounts by hand, without ticking anything in Odoo.",
+     "de": "Die Beträge von Hand eingeben, ohne in Odoo etwas anzukreuzen."
+    },
+    {
+     "fr": "Ou reprendre les écritures des comptes 618 et les attribuer à chaque dirigeant.",
+     "nl": "Of de boekingen van de rekeningen 618 overnemen en aan elke bedrijfsleider toewijzen.",
+     "en": "Or use the entries of the 618 accounts and assign them to each director.",
+     "de": "Oder die Buchungen der Konten 618 übernehmen und jedem Unternehmensleiter zuordnen."
+    },
+    {
+     "fr": "Obtenir un résultat par dirigeant, en PDF ou en Excel.",
+     "nl": "Een resultaat per bedrijfsleider krijgen, in pdf of Excel.",
+     "en": "Get a result per director, in PDF or Excel.",
+     "de": "Ein Ergebnis je Unternehmensleiter erhalten, als PDF oder Excel."
+    }
+   ],
+   "videos": {
+    "fr": "0KT1WbLS6Vs",
+    "nl": "zoG58IZJ4KI",
+    "en": "GIXhsg9Rduw",
+    "de": "oLHw75-YU7o"
+   }
+  },
+  {
+   "code": "odoo-1",
+   "extension": "odoo-1",
+   "duree": 187,
+   "nom": {
+    "fr": "Suivi comptable",
+    "nl": "Boekhoudkundige opvolging",
+    "en": "Accounting monitor",
+    "de": "Buchhaltungsübersicht"
+   },
+   "titre": {
+    "fr": "Suivre le travail comptable sur toutes vos bases Odoo",
+    "nl": "Het boekhoudkundige werk opvolgen in al uw Odoo-databanken",
+    "en": "Track the accounting work across all your Odoo databases",
+    "de": "Die Buchhaltungsarbeit in allen Ihren Odoo-Datenbanken verfolgen"
+   },
+   "resume": {
+    "fr": "Un tableau, une ligne par dossier : brouillons, pièces à réviser, transactions à rapprocher et Inbox, sur tout le parc.",
+    "nl": "Eén tabel, één regel per dossier: ontwerpen, stukken na te zien, aan te sluiten transacties en Inbox, over het hele bestand.",
+    "en": "One table, one line per database: drafts, entries to check, transactions to reconcile and Inbox, across the whole portfolio.",
+    "de": "Eine Tabelle, eine Zeile je Datenbank: Entwürfe, zu prüfende Belege, abzustimmende Transaktionen und Inbox, über den ganzen Bestand."
+   },
+   "points": [
+    {
+     "fr": "Analyser relit la liste des bases sur le portail, puis interroge chacune avec la session déjà ouverte.",
+     "nl": "Analyseren leest de lijst van databanken op het portaal en bevraagt daarna elke databank met de reeds geopende sessie.",
+     "en": "Analyse re-reads the list of databases on the portal, then queries each one with the session already open.",
+     "de": "Analysieren liest die Liste der Datenbanken im Portal neu ein und fragt dann jede mit der bereits offenen Sitzung ab."
+    },
+    {
+     "fr": "Lire le tableau : deux chiffres par colonne, un troisième pour Banque et Carte, et la colonne Inbox.",
+     "nl": "De tabel lezen: twee cijfers per kolom, een derde voor Bank en Kaart, en de kolom Inbox.",
+     "en": "Read the table: two figures per column, a third for Bank and Card, and the Inbox column.",
+     "de": "Die Tabelle lesen: zwei Zahlen je Spalte, eine dritte für Bank und Karte, und die Spalte Inbox."
+    },
+    {
+     "fr": "Choisir ses dossiers par la recherche et par les étiquettes du portail, à quatre états.",
+     "nl": "Uw dossiers kiezen via de zoekfunctie en via de labels van het portaal, met vier standen.",
+     "en": "Select your databases with the search field and the portal tags, which have four states.",
+     "de": "Die Dossiers über die Suche und die Stichwörter des Portals mit vier Zuständen auswählen."
+    },
+    {
+     "fr": "Ouvrir le rapport : chiffres clés, courbes sur deux semaines à un an, tri, liens vers les bases, exports.",
+     "nl": "Het rapport openen: kerncijfers, curven over twee weken tot een jaar, sortering, links naar de databanken, exports.",
+     "en": "Open the report: key figures, curves from two weeks to a year, sorting, links to the databases, exports.",
+     "de": "Den Bericht öffnen: Kennzahlen, Kurven über zwei Wochen bis ein Jahr, Sortierung, Links zu den Datenbanken, Exporte."
+    },
+    {
+     "fr": "Régler les deux analyses automatiques quotidiennes, qui reprennent les étiquettes retenues.",
+     "nl": "De twee dagelijkse automatische analyses instellen, die de gekozen labels overnemen.",
+     "en": "Set the two daily automatic analyses, which take the selected tags.",
+     "de": "Die beiden täglichen automatischen Analysen einstellen, die die gewählten Stichwörter übernehmen."
+    }
+   ],
+   "videos": {
+    "fr": "k7suAvNrRcE",
+    "nl": "aC4u-oc23Co",
+    "en": "j9TsqVZmAi4",
+    "de": "8WDCA6tWw5Y"
+   }
   }
  ]
 }
